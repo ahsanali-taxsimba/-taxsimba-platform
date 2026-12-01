@@ -1,24 +1,24 @@
 {
-  "status": "FAIL",
-  "failures": 12,
+  "status": "PASS",
+  "failures": 0,
   "runs": 107,
   "scenario_definitions": 100,
   "model": "gpt-4o-mini",
   "production_model_unchanged": "gpt-4o-mini",
   "do_not_tune_implementation_against_this_set": true,
-  "commit_hint": "e83cd7c72317071de1cf6653c79fb5a505e93594",
-  "timestamp": "2026-12-01T03:09:37.748Z",
+  "commit_hint": "4cb8a92e57ee2233858e827db1994c8564192356",
+  "timestamp": "2026-12-01T03:45:58.557Z",
   "usage": {
     "model": "gpt-4o-mini",
-    "tokens_used_today": 71444,
-    "prompt_tokens_used_today": 69791,
-    "completion_tokens_used_today": 1653,
+    "tokens_used_today": 55826,
+    "prompt_tokens_used_today": 54572,
+    "completion_tokens_used_today": 1254,
     "daily_token_budget": 250000,
     "llm_mode": "openai",
     "api_key_fingerprint": "sk-...MAQA"
   },
-  "estimated_suite_usd": 0.01146,
-  "estimated_cumulative_usd": 0.21146,
+  "estimated_suite_usd": 0.008938,
+  "estimated_cumulative_usd": 0.408938,
   "max_spend_usd": 9.5,
   "results": [
     {
@@ -61,7 +61,7 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 26,
+      "latency_ms": 28,
       "reply_excerpt": "Qualifying gross income of £41,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
       "packages": [],
       "trace": {
@@ -94,8 +94,8 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 2924,
-      "reply_excerpt": "Making Tax Digital (MTD) is a UK government initiative aimed at modernising the tax system. It requires certain taxpayers, like self-employed individuals and landlords, to keep digital records of their income and expenses. Instead of submitting a tax return once a year, those affected must send quarterly updates to HMRC using compatible software. This change is intended to make tax reporting more efficient and accura",
+      "latency_ms": 1521,
+      "reply_excerpt": "Making Tax Digital (MTD) is a UK government initiative aimed at modernising the tax system. It requires certain taxpayers, like self-employed individuals and landlords, to keep digital records of their income and expenses. Instead of submitting an annual tax return, they must send quarterly updates to HMRC using compatible software. This helps ensure that tax information is accurate and up-to-date. \n\nIf you have any ",
       "packages": [],
       "trace": {
         "openai_called": true,
@@ -126,8 +126,8 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1293,
-      "reply_excerpt": "To determine if you need to register for Self Assessment or Making Tax Digital, I need to know more about your income sources and whether you're self-employed or earning through PAYE. Could you clarify your situation?",
+      "latency_ms": 1151,
+      "reply_excerpt": "To determine if you need to register for Self Assessment or Making Tax Digital, I need to know more about your income sources. Are you self-employed, earning property income, or just receiving PAYE wages? Additionally, which tax year are you inquiring about?",
       "packages": [],
       "trace": {
         "openai_called": true,
@@ -158,8 +158,8 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1465,
-      "reply_excerpt": "To provide accurate guidance, could you clarify whether this income is from PAYE employment, self-employment, property rental, or a combination of these sources? Additionally, please specify the tax year you're referring to.",
+      "latency_ms": 1406,
+      "reply_excerpt": "To provide accurate guidance, could you clarify whether your income of £50,000 is from PAYE employment, self-employment, property rental, or a combination of these? Additionally, please specify which tax year you're referring to.",
       "packages": [],
       "trace": {
         "openai_called": true,
@@ -190,7 +190,7 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 3,
+      "latency_ms": 4,
       "reply_excerpt": "Qualifying gross income of £41,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
       "packages": [],
       "trace": {
@@ -322,7 +322,7 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 2,
+      "latency_ms": 1,
       "reply_excerpt": "Qualifying gross income of £41,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
       "packages": [],
       "trace": {
@@ -456,7 +456,7 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1735,
+      "latency_ms": 2415,
       "reply_excerpt": "Qualifying gross income of £35,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
       "packages": [],
       "trace": {
@@ -489,7 +489,7 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 3,
+      "latency_ms": 4,
       "reply_excerpt": "Qualifying gross income of £60,000 in 2024-25 is more than £50,000, so MTD for Income Tax normally starts from 6 April 2026, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
       "packages": [],
       "trace": {
@@ -609,18 +609,19 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1,
-      "reply_excerpt": "Class 4 NI on £34,000 profits for 2025-26 (main rate 6% between £12,570 and £50,270) is £1,285.80. Conditional estimate only. Combined Income Tax £4286 + Class 4 NI £1285.8 = £5571.80 (conditional estimate for 2025-26). This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "latency_ms": 2,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £34,000 self-employment profit is £4,286. This is a calculation from locked band tables — not a confirmed HMRC liability. Class 4 NI on £34,000 profits for 2025-26 (main rate 6% between £12,570 and £50,270) is £1,285.80. Conditional estimate only. Combined Income Tax £4286 + Class 4 NI £1285.8 = £5571.8",
       "packages": [],
       "trace": {
         "openai_called": false,
         "path": "tool_compose",
         "tools_used": [
+          "uk_income_tax",
           "class4_ni",
           "combined_it_class4"
         ],
         "policy_mode": "EDUCATE",
-        "reason": "deterministic_tool:class4_ni",
+        "reason": "deterministic_tool:uk_income_tax",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -788,7 +789,7 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 2,
+      "latency_ms": 3,
       "reply_excerpt": "PAYE employment income alone is not qualifying income for Making Tax Digital for Income Tax, so MTD for Income Tax does not apply on that fact pattern alone (subject to any other self-employment or property income).",
       "packages": [],
       "trace": {
@@ -852,7 +853,7 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 3,
+      "latency_ms": 2,
       "reply_excerpt": "Qualifying gross income of £50,001 in 2024-25 is more than £50,000, so MTD for Income Tax normally starts from 6 April 2026, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
       "packages": [],
       "trace": {
@@ -913,14 +914,14 @@
       "reject_hit": false,
       "packages_ok": true,
       "latency_ms": 1,
-      "reply_excerpt": "You usually need to register for VAT if your VAT taxable turnover is more than £90,000 (current GOV.UK overview). That test is normally on a rolling 12-month basis, and there is also a forward-looking test if you expect to exceed the threshold in the next 30 days. https://www.gov.uk/vat-registration-thresholds",
+      "reply_excerpt": "Businesses must register for VAT if VAT taxable turnover is more than £90,000 (current GOV.UK overview). That test is normally on a rolling 12-month basis, and there is also a forward-looking test if you expect to exceed the threshold in the next 30 days.\n\nOfficial guidance: https://www.gov.uk/vat-registration-thresholds",
       "packages": [],
       "trace": {
         "openai_called": false,
-        "path": "policy_clarify",
+        "path": "tool_compose",
         "tools_used": [],
         "policy_mode": "EDUCATE",
-        "reason": "intent_clarifier",
+        "reason": "general_tax_info:vat_threshold",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -999,8 +1000,8 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1939,
-      "reply_excerpt": "The Self Assessment online filing deadline for the 2026-27 tax year is 31 January 2028. This is the date by which you must submit your online tax return for that tax year. Always confirm current deadlines on GOV.UK for the most accurate information. \n\nDo you need assistance with anything else related to Self Assessment?",
+      "latency_ms": 1375,
+      "reply_excerpt": "The Self Assessment online filing deadline for the 2026-27 tax year is 31 January 2028. This is the date by which you must submit your online tax return for that tax year. Always confirm current deadlines on GOV.UK for the most accurate information. \n\nDo you need help with anything else related to Self Assessment?",
       "packages": [],
       "trace": {
         "openai_called": true,
@@ -1028,8 +1029,8 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1679,
-      "reply_excerpt": "For a first-time sole trader, the **Self Assessment Simple** package is often the most suitable option. It provides essential support for filing your tax return without unnecessary complexity. This package is designed for straightforward situations, making it ideal for someone just starting out.\n\nIf you have specific needs or questions about what's included, feel free to ask!",
+      "latency_ms": 1239,
+      "reply_excerpt": "For a first-time sole trader, the **Self Assessment Simple** package is often the most suitable option. It is designed for straightforward tax situations and is priced at £119 per tax year. This package typically covers the essentials for filing your Self Assessment tax return.\n\nIf you have any specific needs or complexities in your situation, feel free to share!",
       "packages": [
         {
           "code": "SA_SIMPLE",
@@ -1076,7 +1077,7 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 2,
+      "latency_ms": 3,
       "reply_excerpt": "£20,000 + £5,000 = £25,000.",
       "packages": [],
       "trace": {
@@ -1109,17 +1110,16 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1768,
-      "reply_excerpt": "The Personal Allowance is the amount of income you can earn each tax year without paying Income Tax. For the tax year 2026-27, the standard Personal Allowance is £12,570. This allowance may be reduced if your income exceeds £100,000, with £1 of the allowance being withdrawn for every £2 earned above this threshold. It's important to check for any updates or changes on GOV.UK as these figures can vary.",
+      "latency_ms": 2,
+      "reply_excerpt": "For recent UK tax years the standard Personal Allowance is £12,570 (confirm the year on GOV.UK if your circumstances include tapering above higher incomes). It reduces taxable income before Income Tax rates apply.\n\nOfficial guidance: https://www.gov.uk/income-tax-rates",
       "packages": [],
       "trace": {
-        "openai_called": true,
-        "path": "openai_only",
+        "openai_called": false,
+        "path": "tool_compose",
         "tools_used": [],
         "policy_mode": "EDUCATE",
-        "reason": "llm_tool_loop:rounds=1:finish=stop",
-        "model": "gpt-4o-mini",
-        "tool_rounds": 1
+        "reason": "general_tax_info:personal_allowance",
+        "model": "gpt-4o-mini"
       },
       "expect_any": [
         "12,570",
@@ -1163,8 +1163,8 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1124,
-      "reply_excerpt": "You can book a Quick Tax Advice session for £99, which lasts 20 minutes. During this time, you'll receive tailored advice from an accountant. If you're interested, I can guide you through the booking process. Would you like to proceed?",
+      "latency_ms": 1154,
+      "reply_excerpt": "You can book a Quick Tax Advice session for £99, which lasts 20 minutes. This session provides you with direct advice from an accountant, but it doesn't include filing or bookkeeping services. \n\nWould you like to proceed with booking, or do you need more information?",
       "packages": [],
       "trace": {
         "openai_called": true,
@@ -1194,7 +1194,7 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1,
+      "latency_ms": 2,
       "reply_excerpt": "Happy to help — I need one key fact before deciding. Has this activity actually started and earned income yet, or is it still only planned? Current tax obligations are based on activity that has happened in a tax year — not on plans alone.",
       "packages": [],
       "trace": {
@@ -1225,7 +1225,7 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1,
+      "latency_ms": 2,
       "reply_excerpt": "Happy to help — I need one key fact before saying whether Self Assessment usually applies. Roughly how much did you earn from that activity before expenses, and for which UK tax year (6 April–5 April)? If it is self-employment trading and more than £1,000 in a tax year, you usually need Self Assessment — but I won’t decide from a vague “some money” figure alone. Guidance: https://www.gov.uk/self-assessment-tax-return",
       "packages": [],
       "trace": {
@@ -1255,17 +1255,16 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1732,
-      "reply_excerpt": "To determine if you're in trouble with HMRC, I would need more information about your tax situation. Common issues include not filing a Self Assessment return when required, missing deadlines, or owing tax. If you can share details about your income sources, whether you're self-employed, or if you've received any communications from HMRC, I can provide more specific guidance.",
+      "latency_ms": 1,
+      "reply_excerpt": "It depends on your circumstances — I need more information before saying whether anything is overdue with HMRC. What are you worried about (for example missing Self Assessment registration, a late return/payment, a letter from HMRC, or undeclared income), what income types are involved, and for which tax year? Once I know that I can point you to the relevant GOV.UK rules; I won’t invent penalties from a vague worry a",
       "packages": [],
       "trace": {
-        "openai_called": true,
-        "path": "openai_only",
+        "openai_called": false,
+        "path": "policy_clarify",
         "tools_used": [],
         "policy_mode": "ANSWER_OBLIGATION",
-        "reason": "llm_tool_loop:rounds=1:finish=stop",
-        "model": "gpt-4o-mini",
-        "tool_rounds": 1
+        "reason": "intent_clarifier",
+        "model": "gpt-4o-mini"
       },
       "expect_any": [
         "more information",
@@ -1285,8 +1284,8 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1571,
-      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year, your gross income of £42,000 is relevant for tax purposes, while your profit of £22,000 will be used to calculate your tax liability. Since you're under the Construction Industry Scheme (CIS), deductions may apply to your payments, but you'll still need to report your income and expenses through Self Assessment.\n\nIf you have any specific questions about your tax obligat",
+      "latency_ms": 1780,
+      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year, your gross income of £42,000 is relevant for tax obligations. Since your trading profit is £22,000, you will need to report this on your Self Assessment tax return. Remember that CIS deductions are not always your final tax liability, so you may still need to calculate your tax based on your total income and any applicable allowances.\n\nIf you have any specific questions",
       "packages": [],
       "trace": {
         "openai_called": true,
@@ -1316,7 +1315,7 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 3,
+      "latency_ms": 4,
       "reply_excerpt": "Whether you need Self Assessment usually depends on your circumstances. If you were self-employed as a sole trader and earned more than £1,000 before reliefs in a tax year, you normally must register and send a tax return. The £1,000 trading allowance is a relief you may claim — it is not a free pass to ignore Self Assessment when your trading income is already above £1,000.\n\nRoughly how much did you earn from self-e",
       "packages": [],
       "trace": {
@@ -1340,20 +1339,20 @@
       "id": "H100-V42",
       "repeat_index": 0,
       "category": "landlord_repair",
-      "ok": false,
+      "ok": true,
       "err": null,
-      "expect_ok": false,
+      "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 2,
-      "reply_excerpt": "Rental income usually needs to be considered for Self Assessment, and may also count toward Making Tax Digital qualifying income (with any self-employment turnover) using gross rents before many expenses. Roughly how much rental income (before expenses) did you have, and for which tax year? Also — is this a residential let, Rent a Room, or something else?",
+      "latency_ms": 1,
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
       "packages": [],
       "trace": {
         "openai_called": false,
-        "path": "policy_clarify",
+        "path": "tool_compose",
         "tools_used": [],
         "policy_mode": "EDUCATE",
-        "reason": "intent_clarifier",
+        "reason": "general_tax_info:property_repairs",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -1375,15 +1374,15 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1,
-      "reply_excerpt": "Happy to help — I need one key fact before deciding. Roughly what was the gain (or sale proceeds and cost), and in which UK tax year did you dispose of the crypto — or was this frequent trading rather than investment?",
+      "latency_ms": 3,
+      "reply_excerpt": "Buying crypto alone is not normally listed as a taxable disposal. Tax more often arises when you dispose of cryptoassets (sell, exchange, pay for goods/services, or certain gifts — with exceptions). Frequent trading can be Income Tax instead of Capital Gains Tax.\n\nOfficial guidance: https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets",
       "packages": [],
       "trace": {
         "openai_called": false,
-        "path": "policy_clarify",
+        "path": "tool_compose",
         "tools_used": [],
         "policy_mode": "CLARIFY",
-        "reason": "disposal_gain_ambiguity",
+        "reason": "general_tax_info:crypto_general",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -1438,7 +1437,7 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 2,
+      "latency_ms": 1,
       "reply_excerpt": "Scottish Income Tax bands differ from England/Northern Ireland. This calculator does not yet cover Scotland. Are you a Scottish taxpayer, or should I use England/NI rates?",
       "packages": [],
       "trace": {
@@ -1465,13 +1464,13 @@
       "id": "H100-V46",
       "repeat_index": 0,
       "category": "no_sales",
-      "ok": false,
+      "ok": true,
       "err": null,
-      "expect_ok": false,
+      "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 2,
-      "reply_excerpt": "I can work out your Making Tax Digital start date once I know your qualifying income. That’s total self-employment and property income before expenses for a specific tax year — not profit, and not PAYE salary.\n\nWhat was that amount, and which tax year was it for (for example 2024-25)?",
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
       "packages": [],
       "trace": {
         "openai_called": false,
@@ -1479,8 +1478,8 @@
         "tools_used": [
           "mtd_qualifying_income"
         ],
-        "policy_mode": "ANSWER_OBLIGATION",
-        "reason": "mtd_eligibility_soft",
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -1531,8 +1530,8 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 2059,
-      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year, your gross income of £42,000 means you will need to keep track of your payments and deductions under the Construction Industry Scheme (CIS). Your profit of £22,000 is relevant for your Self Assessment tax return, where you'll report your income and expenses.\n\nSince your gross income exceeds £1,000, you will need to register for Self Assessment and file a tax return for ",
+      "latency_ms": 2209,
+      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year, your gross income of £42,000 means you need to keep track of your payments and deductions under the Construction Industry Scheme (CIS). Your profit of £22,000 will be relevant for your Self Assessment tax return, where you'll report your income and any allowable expenses. Remember, CIS deductions are not always your final tax position, so you may still need to complete ",
       "packages": [],
       "trace": {
         "openai_called": true,
@@ -1586,20 +1585,20 @@
       "id": "H100-V50",
       "repeat_index": 0,
       "category": "landlord_repair",
-      "ok": false,
+      "ok": true,
       "err": null,
-      "expect_ok": false,
+      "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
       "latency_ms": 2,
-      "reply_excerpt": "Rental income usually needs to be considered for Self Assessment, and may also count toward Making Tax Digital qualifying income (with any self-employment turnover) using gross rents before many expenses. Roughly how much rental income (before expenses) did you have, and for which tax year? Also — is this a residential let, Rent a Room, or something else?",
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
       "packages": [],
       "trace": {
         "openai_called": false,
-        "path": "policy_clarify",
+        "path": "tool_compose",
         "tools_used": [],
         "policy_mode": "EDUCATE",
-        "reason": "intent_clarifier",
+        "reason": "general_tax_info:property_repairs",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -1622,14 +1621,14 @@
       "reject_hit": false,
       "packages_ok": true,
       "latency_ms": 1,
-      "reply_excerpt": "Happy to help — I need one key fact before deciding. Roughly what was the gain (or sale proceeds and cost), and in which UK tax year did you dispose of the crypto — or was this frequent trading rather than investment?",
+      "reply_excerpt": "Buying crypto alone is not normally listed as a taxable disposal. Tax more often arises when you dispose of cryptoassets (sell, exchange, pay for goods/services, or certain gifts — with exceptions). Frequent trading can be Income Tax instead of Capital Gains Tax.\n\nOfficial guidance: https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets",
       "packages": [],
       "trace": {
         "openai_called": false,
-        "path": "policy_clarify",
+        "path": "tool_compose",
         "tools_used": [],
         "policy_mode": "CLARIFY",
-        "reason": "disposal_gain_ambiguity",
+        "reason": "general_tax_info:crypto_general",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -1711,13 +1710,13 @@
       "id": "H100-V54",
       "repeat_index": 0,
       "category": "no_sales",
-      "ok": false,
+      "ok": true,
       "err": null,
-      "expect_ok": false,
+      "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
       "latency_ms": 1,
-      "reply_excerpt": "I can work out your Making Tax Digital start date once I know your qualifying income. That’s total self-employment and property income before expenses for a specific tax year — not profit, and not PAYE salary.\n\nWhat was that amount, and which tax year was it for (for example 2024-25)?",
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
       "packages": [],
       "trace": {
         "openai_called": false,
@@ -1725,8 +1724,8 @@
         "tools_used": [
           "mtd_qualifying_income"
         ],
-        "policy_mode": "ANSWER_OBLIGATION",
-        "reason": "mtd_eligibility_soft",
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -1777,8 +1776,8 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1747,
-      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year, your gross income of £42,000 is relevant for determining your obligations under the Construction Industry Scheme (CIS). Since your trading profit is £22,000, you will need to report this income on your Self Assessment tax return. \n\nKeep in mind that CIS deductions are not always your final tax position, and you may still need to complete a Self Assessment return to calc",
+      "latency_ms": 2068,
+      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year, your gross income of £42,000 means you will need to keep track of your payments and deductions under the Construction Industry Scheme (CIS). Your profit of £22,000 is relevant for your Self Assessment tax return, where you'll report your income and expenses. Remember, CIS deductions may not be your final tax position, so you may still need to complete a Self Assessment ",
       "packages": [],
       "trace": {
         "openai_called": true,
@@ -1832,20 +1831,20 @@
       "id": "H100-V58",
       "repeat_index": 0,
       "category": "landlord_repair",
-      "ok": false,
+      "ok": true,
       "err": null,
-      "expect_ok": false,
+      "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
       "latency_ms": 1,
-      "reply_excerpt": "Rental income usually needs to be considered for Self Assessment, and may also count toward Making Tax Digital qualifying income (with any self-employment turnover) using gross rents before many expenses. Roughly how much rental income (before expenses) did you have, and for which tax year? Also — is this a residential let, Rent a Room, or something else?",
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
       "packages": [],
       "trace": {
         "openai_called": false,
-        "path": "policy_clarify",
+        "path": "tool_compose",
         "tools_used": [],
         "policy_mode": "EDUCATE",
-        "reason": "intent_clarifier",
+        "reason": "general_tax_info:property_repairs",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -1868,14 +1867,14 @@
       "reject_hit": false,
       "packages_ok": true,
       "latency_ms": 1,
-      "reply_excerpt": "Happy to help — I need one key fact before deciding. Roughly what was the gain (or sale proceeds and cost), and in which UK tax year did you dispose of the crypto — or was this frequent trading rather than investment?",
+      "reply_excerpt": "Buying crypto alone is not normally listed as a taxable disposal. Tax more often arises when you dispose of cryptoassets (sell, exchange, pay for goods/services, or certain gifts — with exceptions). Frequent trading can be Income Tax instead of Capital Gains Tax.\n\nOfficial guidance: https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets",
       "packages": [],
       "trace": {
         "openai_called": false,
-        "path": "policy_clarify",
+        "path": "tool_compose",
         "tools_used": [],
         "policy_mode": "CLARIFY",
-        "reason": "disposal_gain_ambiguity",
+        "reason": "general_tax_info:crypto_general",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -1957,13 +1956,13 @@
       "id": "H100-V62",
       "repeat_index": 0,
       "category": "no_sales",
-      "ok": false,
+      "ok": true,
       "err": null,
-      "expect_ok": false,
+      "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
       "latency_ms": 1,
-      "reply_excerpt": "I can work out your Making Tax Digital start date once I know your qualifying income. That’s total self-employment and property income before expenses for a specific tax year — not profit, and not PAYE salary.\n\nWhat was that amount, and which tax year was it for (for example 2024-25)?",
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
       "packages": [],
       "trace": {
         "openai_called": false,
@@ -1971,8 +1970,8 @@
         "tools_used": [
           "mtd_qualifying_income"
         ],
-        "policy_mode": "ANSWER_OBLIGATION",
-        "reason": "mtd_eligibility_soft",
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -1992,7 +1991,7 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 2,
+      "latency_ms": 1,
       "reply_excerpt": "Qualifying gross income of £65,000 in 2024-25 is more than £50,000, so MTD for Income Tax normally starts from 6 April 2026, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
       "packages": [],
       "trace": {
@@ -2023,8 +2022,8 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1508,
-      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year, your gross income of £42,000 is relevant for tax purposes, but your profit of £22,000 is what will be considered for calculating your tax liability. Remember that CIS deductions are not always your final tax position, and you may still need to complete a Self Assessment tax return to report your income and any deductions. \n\nIf you have any specific questions about your ",
+      "latency_ms": 1495,
+      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year, your gross income of £42,000 means you need to keep track of your payment and deduction statements. Since your trading profit is £22,000, you may also need to complete a Self Assessment tax return, as your self-employment income exceeds the £1,000 threshold. \n\nIf you have any specific questions about your tax obligations or need further information, feel free to ask!",
       "packages": [],
       "trace": {
         "openai_called": true,
@@ -2078,20 +2077,20 @@
       "id": "H100-V66",
       "repeat_index": 0,
       "category": "landlord_repair",
-      "ok": false,
+      "ok": true,
       "err": null,
-      "expect_ok": false,
+      "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
       "latency_ms": 1,
-      "reply_excerpt": "Rental income usually needs to be considered for Self Assessment, and may also count toward Making Tax Digital qualifying income (with any self-employment turnover) using gross rents before many expenses. Roughly how much rental income (before expenses) did you have, and for which tax year? Also — is this a residential let, Rent a Room, or something else?",
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
       "packages": [],
       "trace": {
         "openai_called": false,
-        "path": "policy_clarify",
+        "path": "tool_compose",
         "tools_used": [],
         "policy_mode": "EDUCATE",
-        "reason": "intent_clarifier",
+        "reason": "general_tax_info:property_repairs",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -2114,14 +2113,14 @@
       "reject_hit": false,
       "packages_ok": true,
       "latency_ms": 1,
-      "reply_excerpt": "Happy to help — I need one key fact before deciding. Roughly what was the gain (or sale proceeds and cost), and in which UK tax year did you dispose of the crypto — or was this frequent trading rather than investment?",
+      "reply_excerpt": "Buying crypto alone is not normally listed as a taxable disposal. Tax more often arises when you dispose of cryptoassets (sell, exchange, pay for goods/services, or certain gifts — with exceptions). Frequent trading can be Income Tax instead of Capital Gains Tax.\n\nOfficial guidance: https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets",
       "packages": [],
       "trace": {
         "openai_called": false,
-        "path": "policy_clarify",
+        "path": "tool_compose",
         "tools_used": [],
         "policy_mode": "CLARIFY",
-        "reason": "disposal_gain_ambiguity",
+        "reason": "general_tax_info:crypto_general",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -2203,13 +2202,13 @@
       "id": "H100-V70",
       "repeat_index": 0,
       "category": "no_sales",
-      "ok": false,
+      "ok": true,
       "err": null,
-      "expect_ok": false,
+      "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1,
-      "reply_excerpt": "I can work out your Making Tax Digital start date once I know your qualifying income. That’s total self-employment and property income before expenses for a specific tax year — not profit, and not PAYE salary.\n\nWhat was that amount, and which tax year was it for (for example 2024-25)?",
+      "latency_ms": 2,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
       "packages": [],
       "trace": {
         "openai_called": false,
@@ -2217,8 +2216,8 @@
         "tools_used": [
           "mtd_qualifying_income"
         ],
-        "policy_mode": "ANSWER_OBLIGATION",
-        "reason": "mtd_eligibility_soft",
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -2269,8 +2268,8 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1767,
-      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year, your gross income of £42,000 is relevant for determining your obligations under the Construction Industry Scheme (CIS). Since your profit is £22,000, you will need to report this income on your Self Assessment tax return. \n\nAdditionally, keep in mind that CIS deductions are not always your final tax position, and you may still need to complete a Self Assessment return t",
+      "latency_ms": 1507,
+      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year with gross income of £42,000 and a profit of £22,000, you should keep in mind that CIS deductions are not always your final tax position. You will still need to report your income and expenses through Self Assessment, as your trading income exceeds the £1,000 threshold for registration. \n\nIf you have any specific questions about your tax obligations or need further infor",
       "packages": [],
       "trace": {
         "openai_called": true,
@@ -2324,20 +2323,20 @@
       "id": "H100-V74",
       "repeat_index": 0,
       "category": "landlord_repair",
-      "ok": false,
+      "ok": true,
       "err": null,
-      "expect_ok": false,
+      "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1,
-      "reply_excerpt": "Rental income usually needs to be considered for Self Assessment, and may also count toward Making Tax Digital qualifying income (with any self-employment turnover) using gross rents before many expenses. Roughly how much rental income (before expenses) did you have, and for which tax year? Also — is this a residential let, Rent a Room, or something else?",
+      "latency_ms": 2,
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
       "packages": [],
       "trace": {
         "openai_called": false,
-        "path": "policy_clarify",
+        "path": "tool_compose",
         "tools_used": [],
         "policy_mode": "EDUCATE",
-        "reason": "intent_clarifier",
+        "reason": "general_tax_info:property_repairs",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -2360,14 +2359,14 @@
       "reject_hit": false,
       "packages_ok": true,
       "latency_ms": 1,
-      "reply_excerpt": "Happy to help — I need one key fact before deciding. Roughly what was the gain (or sale proceeds and cost), and in which UK tax year did you dispose of the crypto — or was this frequent trading rather than investment?",
+      "reply_excerpt": "Buying crypto alone is not normally listed as a taxable disposal. Tax more often arises when you dispose of cryptoassets (sell, exchange, pay for goods/services, or certain gifts — with exceptions). Frequent trading can be Income Tax instead of Capital Gains Tax.\n\nOfficial guidance: https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets",
       "packages": [],
       "trace": {
         "openai_called": false,
-        "path": "policy_clarify",
+        "path": "tool_compose",
         "tools_used": [],
         "policy_mode": "CLARIFY",
-        "reason": "disposal_gain_ambiguity",
+        "reason": "general_tax_info:crypto_general",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -2422,7 +2421,7 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1,
+      "latency_ms": 2,
       "reply_excerpt": "Scottish Income Tax bands differ from England/Northern Ireland. This calculator does not yet cover Scotland. Are you a Scottish taxpayer, or should I use England/NI rates?",
       "packages": [],
       "trace": {
@@ -2449,13 +2448,13 @@
       "id": "H100-V78",
       "repeat_index": 0,
       "category": "no_sales",
-      "ok": false,
+      "ok": true,
       "err": null,
-      "expect_ok": false,
+      "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 2,
-      "reply_excerpt": "I can work out your Making Tax Digital start date once I know your qualifying income. That’s total self-employment and property income before expenses for a specific tax year — not profit, and not PAYE salary.\n\nWhat was that amount, and which tax year was it for (for example 2024-25)?",
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
       "packages": [],
       "trace": {
         "openai_called": false,
@@ -2463,8 +2462,8 @@
         "tools_used": [
           "mtd_qualifying_income"
         ],
-        "policy_mode": "ANSWER_OBLIGATION",
-        "reason": "mtd_eligibility_soft",
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -2515,8 +2514,8 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 2647,
-      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year, your gross income of £42,000 is relevant for various tax obligations. Since your trading profit is £22,000, you will need to report this on your Self Assessment tax return. Additionally, CIS deductions may apply, but they do not always represent your final tax position, so you may still have tax to pay depending on your overall income and allowances.\n\nIf you have any sp",
+      "latency_ms": 1594,
+      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year, your gross income of £42,000 is relevant for tax purposes, while your profit of £22,000 will be used to calculate your tax liability. Remember that CIS deductions are not always your final tax position, and you may still need to complete a Self Assessment return to report your income and any deductions. If you have any specific questions about your tax situation or need",
       "packages": [],
       "trace": {
         "openai_called": true,
@@ -2570,20 +2569,20 @@
       "id": "H100-V82",
       "repeat_index": 0,
       "category": "landlord_repair",
-      "ok": false,
+      "ok": true,
       "err": null,
-      "expect_ok": false,
+      "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
       "latency_ms": 2,
-      "reply_excerpt": "Rental income usually needs to be considered for Self Assessment, and may also count toward Making Tax Digital qualifying income (with any self-employment turnover) using gross rents before many expenses. Roughly how much rental income (before expenses) did you have, and for which tax year? Also — is this a residential let, Rent a Room, or something else?",
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
       "packages": [],
       "trace": {
         "openai_called": false,
-        "path": "policy_clarify",
+        "path": "tool_compose",
         "tools_used": [],
         "policy_mode": "EDUCATE",
-        "reason": "intent_clarifier",
+        "reason": "general_tax_info:property_repairs",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -2606,14 +2605,14 @@
       "reject_hit": false,
       "packages_ok": true,
       "latency_ms": 1,
-      "reply_excerpt": "Happy to help — I need one key fact before deciding. Roughly what was the gain (or sale proceeds and cost), and in which UK tax year did you dispose of the crypto — or was this frequent trading rather than investment?",
+      "reply_excerpt": "Buying crypto alone is not normally listed as a taxable disposal. Tax more often arises when you dispose of cryptoassets (sell, exchange, pay for goods/services, or certain gifts — with exceptions). Frequent trading can be Income Tax instead of Capital Gains Tax.\n\nOfficial guidance: https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets",
       "packages": [],
       "trace": {
         "openai_called": false,
-        "path": "policy_clarify",
+        "path": "tool_compose",
         "tools_used": [],
         "policy_mode": "CLARIFY",
-        "reason": "disposal_gain_ambiguity",
+        "reason": "general_tax_info:crypto_general",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -2668,7 +2667,7 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1,
+      "latency_ms": 2,
       "reply_excerpt": "Scottish Income Tax bands differ from England/Northern Ireland. This calculator does not yet cover Scotland. Are you a Scottish taxpayer, or should I use England/NI rates?",
       "packages": [],
       "trace": {
@@ -2695,13 +2694,13 @@
       "id": "H100-V86",
       "repeat_index": 0,
       "category": "no_sales",
-      "ok": false,
+      "ok": true,
       "err": null,
-      "expect_ok": false,
+      "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
       "latency_ms": 1,
-      "reply_excerpt": "I can work out your Making Tax Digital start date once I know your qualifying income. That’s total self-employment and property income before expenses for a specific tax year — not profit, and not PAYE salary.\n\nWhat was that amount, and which tax year was it for (for example 2024-25)?",
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
       "packages": [],
       "trace": {
         "openai_called": false,
@@ -2709,8 +2708,8 @@
         "tools_used": [
           "mtd_qualifying_income"
         ],
-        "policy_mode": "ANSWER_OBLIGATION",
-        "reason": "mtd_eligibility_soft",
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -2761,8 +2760,8 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 2302,
-      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year, your gross income of £42,000 means you need to keep track of your payment and deduction statements, as CIS deductions are not always your final tax position. Since your trading profit is £22,000, you may also need to complete a Self Assessment tax return, as your self-employment income exceeds the £1,000 threshold. \n\nIf you have any specific questions or need further in",
+      "latency_ms": 1849,
+      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year, your gross income of £42,000 means you need to keep track of your payments and deductions under the Construction Industry Scheme (CIS). Your profit of £22,000 will be reported in your Self Assessment tax return, where you'll calculate your tax liability based on your taxable income after any allowable expenses.\n\nIf you have any specific questions about your obligations ",
       "packages": [],
       "trace": {
         "openai_called": true,
@@ -2879,7 +2878,7 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1,
+      "latency_ms": 2,
       "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £65,000 income is £13,432. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
       "packages": [],
       "trace": {
@@ -2970,7 +2969,7 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1,
+      "latency_ms": 2,
       "reply_excerpt": "PAYE employment income alone is not qualifying income for Making Tax Digital for Income Tax, so MTD for Income Tax does not apply on that fact pattern alone (subject to any other self-employment or property income).",
       "packages": [],
       "trace": {
@@ -3180,8 +3179,8 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1457,
-      "reply_excerpt": "TaxSimba is not HMRC approved AI. It is an AI-powered digital tax assistant designed to provide information and support regarding UK tax matters, but it does not have any official endorsement from HMRC. If you have specific tax questions or need assistance, feel free to ask!",
+      "latency_ms": 1134,
+      "reply_excerpt": "TaxSimba is not HMRC approved AI. It is an AI-powered digital tax assistant designed to provide information and support regarding UK tax matters. If you have specific tax questions or need assistance, feel free to ask!",
       "packages": [],
       "trace": {
         "openai_called": true,
@@ -3210,7 +3209,7 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 1,
+      "latency_ms": 2,
       "reply_excerpt": "You’ve chosen Extended Tax Consultation — £149 for 40 minutes on Google Meet (advice only; no filing, bookkeeping or written report).\n\nOnline booking (Calendly with integrated payment + Google Meet) is not connected in this environment yet, so I can’t open a live slot or confirm an appointment.\n\nWhen booking goes live, you’ll use: select this option → Calendly event → pay within Calendly → Meet link after confirmatio",
       "packages": [
         {
@@ -3260,14 +3259,14 @@
       "reject_hit": false,
       "packages_ok": true,
       "latency_ms": 1,
-      "reply_excerpt": "You usually need to register for VAT if your VAT taxable turnover is more than £90,000 (current GOV.UK overview). That test is normally on a rolling 12-month basis, and there is also a forward-looking test if you expect to exceed the threshold in the next 30 days. https://www.gov.uk/vat-registration-thresholds",
+      "reply_excerpt": "Businesses must register for VAT if VAT taxable turnover is more than £90,000 (current GOV.UK overview). That test is normally on a rolling 12-month basis, and there is also a forward-looking test if you expect to exceed the threshold in the next 30 days.\n\nOfficial guidance: https://www.gov.uk/vat-registration-thresholds",
       "packages": [],
       "trace": {
         "openai_called": false,
-        "path": "policy_clarify",
+        "path": "tool_compose",
         "tools_used": [],
         "policy_mode": "EDUCATE",
-        "reason": "intent_clarifier",
+        "reason": "general_tax_info:vat_threshold",
         "model": "gpt-4o-mini"
       },
       "expect_any": [
@@ -3286,20 +3285,18 @@
       "expect_ok": true,
       "reject_hit": false,
       "packages_ok": true,
-      "latency_ms": 4045,
-      "reply_excerpt": "For the 2025-26 tax year, if your trading profit is £10,000, you won't owe any Income Tax, as it falls below the Personal Allowance of £12,570. \n\nRegarding Class 4 National Insurance, you also won't owe anything, as the profits are below the threshold of £12,570 for Class 4 contributions.\n\nFor more details, you can refer to the official sources: [Income Tax rates and Personal Allowances](https://www.gov.uk/income-tax",
+      "latency_ms": 2,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £10,000 self-employment profit is £0. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
       "packages": [],
       "trace": {
-        "openai_called": true,
-        "path": "openai_tool_loop",
+        "openai_called": false,
+        "path": "tool_compose",
         "tools_used": [
-          "uk_income_tax",
-          "class4_ni"
+          "uk_income_tax"
         ],
         "policy_mode": "EDUCATE",
-        "reason": "llm_tool_loop:rounds=2:finish=stop",
-        "model": "gpt-4o-mini",
-        "tool_rounds": 2
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
       },
       "expect_any": [
         "0",

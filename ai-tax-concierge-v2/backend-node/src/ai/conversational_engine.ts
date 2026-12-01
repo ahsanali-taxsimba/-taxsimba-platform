@@ -29,6 +29,7 @@ import {
 import { scrubCustomerReply } from "../catalog/public.js";
 import { applyGroundingGuard } from "../knowledge/grounding.js";
 import { answerAmbiguousIntent } from "../knowledge/intent_clarifier.js";
+import { answerGeneralTaxInfo } from "../knowledge/general_tax_info.js";
 import { decidePolicy } from "../knowledge/decision_policy.js";
 import {
   callbackHonestyReply,
@@ -235,6 +236,7 @@ export class ConversationalEngine {
     let toolResults = runToolsForTurn(request.message, facts);
 
     const policy = decidePolicy(request.message, historyForRules);
+    const generalTaxInfo = answerGeneralTaxInfo(request.message);
     const ambiguous = answerAmbiguousIntent(
       request.message,
       historyForRules,
@@ -471,6 +473,16 @@ export class ConversationalEngine {
       reply = mtdOps;
       confidence = "high";
       trace = { ...trace, path: "tool_compose", reason: "mtd_operations" };
+    } else if (generalTaxInfo?.handled) {
+      // General tax information (repairs, MTD phases, allowances, etc.) must
+      // answer directly — never divert into eligibility income probes or sales.
+      reply = generalTaxInfo.customer_reply;
+      confidence = generalTaxInfo.confidence;
+      trace = {
+        ...trace,
+        path: "tool_compose",
+        reason: `general_tax_info:${generalTaxInfo.topic}`,
+      };
     } else if (policyClarify) {
       // Decision-policy clarification must beat SA/MTD eligibility assertions
       // when facts are insufficient for a safe obligation conclusion.

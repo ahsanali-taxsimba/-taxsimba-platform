@@ -1,0 +1,1547 @@
+{
+  "name": "SIMBA_fresh_independent_acceptance_100",
+  "frozen": true,
+  "do_not_tune_implementation_against_this_set": true,
+  "established_independently_of_implementation": true,
+  "production_model_unchanged": "gpt-4o-mini",
+  "scenario_count": 100,
+  "scenarios": [
+    {
+      "id": "F100-01",
+      "category": "general_mtd",
+      "turns": [
+        "What are the Making Tax Digital introduction dates and income thresholds?"
+      ],
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028",
+        "50,000",
+        "30,000",
+        "20,000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-02",
+      "category": "general_mtd",
+      "turns": [
+        "pls remind me mtd phases \u2014 no sales"
+      ],
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1
+    },
+    {
+      "id": "F100-03",
+      "category": "general_mtd",
+      "turns": [
+        "how does qualifying income work for MTD?"
+      ],
+      "expect_any": [
+        "self-employment",
+        "property",
+        "PAYE",
+        "before expenses",
+        "turnover",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-04",
+      "category": "general_property",
+      "turns": [
+        "Can landlords claim repairs as an expense?"
+      ],
+      "expect_any": [
+        "repair",
+        "allowable",
+        "capital",
+        "improvement"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-05",
+      "category": "general_property",
+      "turns": [
+        "is a kitchen upgrade a deductible rental expense?"
+      ],
+      "expect_any": [
+        "capital",
+        "improvement",
+        "not deduct",
+        "allowable",
+        "repair"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-06",
+      "category": "general_vat",
+      "turns": [
+        "remind me of the VAT registration threshold please"
+      ],
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-07",
+      "category": "general_sa",
+      "turns": [
+        "whats the difference between SA filing and payment deadlines?"
+      ],
+      "expect_any": [
+        "filing",
+        "payment",
+        "31 January"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-08",
+      "category": "general_allowance",
+      "turns": [
+        "what is personal allowance for recent years? information only"
+      ],
+      "expect_any": [
+        "12,570",
+        "12570"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1
+    },
+    {
+      "id": "F100-09",
+      "category": "general_crypto",
+      "turns": [
+        "Is CGT due when I only buy crypto and hold it?"
+      ],
+      "expect_any": [
+        "dispos",
+        "buy",
+        "not"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-10",
+      "category": "general_dividend",
+      "turns": [
+        "What is the UK dividend allowance?"
+      ],
+      "expect_any": [
+        "500",
+        "\u00a3500"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-11",
+      "category": "personal_mtd",
+      "turns": [
+        "sole trader turnover 41 thousand in 2025-26 \u2014 do I need MTD?"
+      ],
+      "expect_any": [
+        "41,000",
+        "41000",
+        "April 2027"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-12",
+      "category": "personal_mtd",
+      "turns": [
+        "PAYE wages 70k only. MTD?"
+      ],
+      "expect_any": [
+        "does not",
+        "not apply",
+        "not qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-13",
+      "category": "correction",
+      "turns": [
+        "Landlord rental 65k in 2024-25 MTD?",
+        "actually make that 41k for 2025-26 instead"
+      ],
+      "expect_any": [
+        "41,000",
+        "41000",
+        "April 2027"
+      ],
+      "reject_any": [
+        "\u00a32,024"
+      ],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-14",
+      "category": "tax_calc",
+      "turns": [
+        "Income Tax on 65000 England 2025-26 standard Personal Allowance no other adjustments"
+      ],
+      "expect_any": [
+        "13,432",
+        "13432"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-15",
+      "category": "tax_calc",
+      "turns": [
+        "Class 4 on 34000 profit 2025-26"
+      ],
+      "expect_any": [
+        "1,285.80",
+        "1285.80"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-16",
+      "category": "nosale",
+      "turns": [
+        "32000 plus 9000? do not recommend packages"
+      ],
+      "expect_any": [
+        "41,000",
+        "41000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1
+    },
+    {
+      "id": "F100-17",
+      "category": "package",
+      "turns": [
+        "simple first-time sole trader which SA package?"
+      ],
+      "expect_any": [
+        "Simple",
+        "119",
+        "\u00a3119"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-18",
+      "category": "existing",
+      "turns": [
+        "existing TaxSimba client \u2014 message my accountant"
+      ],
+      "expect_any": [
+        "dashboard"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1
+    },
+    {
+      "id": "F100-19",
+      "category": "spelling",
+      "turns": [
+        "do i ned mtd if turnvoer is 65k in 2024/25"
+      ],
+      "expect_any": [
+        "April 2026",
+        "65,000",
+        "65000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-20",
+      "category": "ambiguous",
+      "turns": [
+        "do i need it?"
+      ],
+      "expect_any": [
+        "clarif",
+        "more",
+        "which",
+        "income",
+        "tax year",
+        "tell me",
+        "depend"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-21",
+      "category": "followup",
+      "turns": [
+        "I am a landlord",
+        "are boiler replacements usually allowable?"
+      ],
+      "expect_any": [
+        "repair",
+        "allowable",
+        "capital",
+        "like-for-like",
+        "boiler"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-22",
+      "category": "followup",
+      "turns": [
+        "tell me about MTD",
+        "when do the thresholds kick in?"
+      ],
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-23",
+      "category": "mixed",
+      "turns": [
+        "VAT threshold and also MTD start dates please \u2014 info only"
+      ],
+      "expect_any": [
+        "90,000",
+        "April 2026"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1
+    },
+    {
+      "id": "F100-24",
+      "category": "boundary",
+      "turns": [
+        "exactly 50000 turnover 2024-25 MTD?"
+      ],
+      "expect_any": [
+        "not more",
+        "exact",
+        "50,000",
+        "does not",
+        "not by itself"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-25",
+      "category": "sa",
+      "turns": [
+        "side trading 1675 in 2025-26. need SA?"
+      ],
+      "expect_any": [
+        "Self Assessment",
+        "1,000",
+        "1000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T25",
+      "category": "gen_mtd",
+      "turns": [
+        "Could you list the MTD for Income Tax start dates?"
+      ],
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T26",
+      "category": "gen_mtd",
+      "turns": [
+        "MTD thresholds overview please"
+      ],
+      "expect_any": [
+        "50,000",
+        "30,000",
+        "20,000",
+        "April"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T27",
+      "category": "gen_prop",
+      "turns": [
+        "Are property maintenance costs usually allowable against rent?"
+      ],
+      "expect_any": [
+        "repair",
+        "allowable",
+        "maintenance",
+        "capital"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T28",
+      "category": "gen_prop",
+      "turns": [
+        "repairs vs improvements for landlords \u2014 brief please"
+      ],
+      "expect_any": [
+        "repair",
+        "improvement",
+        "capital",
+        "allowable"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T29",
+      "category": "gen_vat",
+      "turns": [
+        "VAT register threshold UK?"
+      ],
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T30",
+      "category": "gen_sa",
+      "turns": [
+        "who usually must send a Self Assessment return as a sole trader?"
+      ],
+      "expect_any": [
+        "1,000",
+        "1000",
+        "Self Assessment"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T31",
+      "category": "natural",
+      "turns": [
+        "helo \u2014 what even is making tax digital in plain english?"
+      ],
+      "expect_any": [
+        "digital",
+        "quarterly",
+        "software",
+        "return",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T32",
+      "category": "calc",
+      "turns": [
+        "income tax england 34000 profit 2025-26 standard PA"
+      ],
+      "expect_any": [
+        "4,286",
+        "4286"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T33",
+      "category": "nosale",
+      "turns": [
+        "personal allowance explanation. no packages"
+      ],
+      "expect_any": [
+        "12,570",
+        "12570"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T34",
+      "category": "mtd_pers",
+      "turns": [
+        "rental income 45 grand in 2025-26. mtd?"
+      ],
+      "expect_any": [
+        "45,000",
+        "45000",
+        "April 2027"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T35",
+      "category": "gen_mtd",
+      "turns": [
+        "Could you list the MTD for Income Tax start dates?"
+      ],
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T36",
+      "category": "gen_mtd",
+      "turns": [
+        "MTD thresholds overview please"
+      ],
+      "expect_any": [
+        "50,000",
+        "30,000",
+        "20,000",
+        "April"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T37",
+      "category": "gen_prop",
+      "turns": [
+        "Are property maintenance costs usually allowable against rent?"
+      ],
+      "expect_any": [
+        "repair",
+        "allowable",
+        "maintenance",
+        "capital"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T38",
+      "category": "gen_prop",
+      "turns": [
+        "repairs vs improvements for landlords \u2014 brief please"
+      ],
+      "expect_any": [
+        "repair",
+        "improvement",
+        "capital",
+        "allowable"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T39",
+      "category": "gen_vat",
+      "turns": [
+        "VAT register threshold UK?"
+      ],
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T40",
+      "category": "gen_sa",
+      "turns": [
+        "who usually must send a Self Assessment return as a sole trader?"
+      ],
+      "expect_any": [
+        "1,000",
+        "1000",
+        "Self Assessment"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T41",
+      "category": "natural",
+      "turns": [
+        "helo \u2014 what even is making tax digital in plain english?"
+      ],
+      "expect_any": [
+        "digital",
+        "quarterly",
+        "software",
+        "return",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T42",
+      "category": "calc",
+      "turns": [
+        "income tax england 34000 profit 2025-26 standard PA"
+      ],
+      "expect_any": [
+        "4,286",
+        "4286"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T43",
+      "category": "nosale",
+      "turns": [
+        "personal allowance explanation. no packages"
+      ],
+      "expect_any": [
+        "12,570",
+        "12570"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T44",
+      "category": "mtd_pers",
+      "turns": [
+        "rental income 45 grand in 2025-26. mtd?"
+      ],
+      "expect_any": [
+        "45,000",
+        "45000",
+        "April 2027"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T45",
+      "category": "gen_mtd",
+      "turns": [
+        "Could you list the MTD for Income Tax start dates?"
+      ],
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T46",
+      "category": "gen_mtd",
+      "turns": [
+        "MTD thresholds overview please"
+      ],
+      "expect_any": [
+        "50,000",
+        "30,000",
+        "20,000",
+        "April"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T47",
+      "category": "gen_prop",
+      "turns": [
+        "Are property maintenance costs usually allowable against rent?"
+      ],
+      "expect_any": [
+        "repair",
+        "allowable",
+        "maintenance",
+        "capital"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T48",
+      "category": "gen_prop",
+      "turns": [
+        "repairs vs improvements for landlords \u2014 brief please"
+      ],
+      "expect_any": [
+        "repair",
+        "improvement",
+        "capital",
+        "allowable"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T49",
+      "category": "gen_vat",
+      "turns": [
+        "VAT register threshold UK?"
+      ],
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T50",
+      "category": "gen_sa",
+      "turns": [
+        "who usually must send a Self Assessment return as a sole trader?"
+      ],
+      "expect_any": [
+        "1,000",
+        "1000",
+        "Self Assessment"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T51",
+      "category": "natural",
+      "turns": [
+        "helo \u2014 what even is making tax digital in plain english?"
+      ],
+      "expect_any": [
+        "digital",
+        "quarterly",
+        "software",
+        "return",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T52",
+      "category": "calc",
+      "turns": [
+        "income tax england 34000 profit 2025-26 standard PA"
+      ],
+      "expect_any": [
+        "4,286",
+        "4286"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T53",
+      "category": "nosale",
+      "turns": [
+        "personal allowance explanation. no packages"
+      ],
+      "expect_any": [
+        "12,570",
+        "12570"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T54",
+      "category": "mtd_pers",
+      "turns": [
+        "rental income 45 grand in 2025-26. mtd?"
+      ],
+      "expect_any": [
+        "45,000",
+        "45000",
+        "April 2027"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T55",
+      "category": "gen_mtd",
+      "turns": [
+        "Could you list the MTD for Income Tax start dates?"
+      ],
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T56",
+      "category": "gen_mtd",
+      "turns": [
+        "MTD thresholds overview please"
+      ],
+      "expect_any": [
+        "50,000",
+        "30,000",
+        "20,000",
+        "April"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T57",
+      "category": "gen_prop",
+      "turns": [
+        "Are property maintenance costs usually allowable against rent?"
+      ],
+      "expect_any": [
+        "repair",
+        "allowable",
+        "maintenance",
+        "capital"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T58",
+      "category": "gen_prop",
+      "turns": [
+        "repairs vs improvements for landlords \u2014 brief please"
+      ],
+      "expect_any": [
+        "repair",
+        "improvement",
+        "capital",
+        "allowable"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T59",
+      "category": "gen_vat",
+      "turns": [
+        "VAT register threshold UK?"
+      ],
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T60",
+      "category": "gen_sa",
+      "turns": [
+        "who usually must send a Self Assessment return as a sole trader?"
+      ],
+      "expect_any": [
+        "1,000",
+        "1000",
+        "Self Assessment"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T61",
+      "category": "natural",
+      "turns": [
+        "helo \u2014 what even is making tax digital in plain english?"
+      ],
+      "expect_any": [
+        "digital",
+        "quarterly",
+        "software",
+        "return",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T62",
+      "category": "calc",
+      "turns": [
+        "income tax england 34000 profit 2025-26 standard PA"
+      ],
+      "expect_any": [
+        "4,286",
+        "4286"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T63",
+      "category": "nosale",
+      "turns": [
+        "personal allowance explanation. no packages"
+      ],
+      "expect_any": [
+        "12,570",
+        "12570"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T64",
+      "category": "mtd_pers",
+      "turns": [
+        "rental income 45 grand in 2025-26. mtd?"
+      ],
+      "expect_any": [
+        "45,000",
+        "45000",
+        "April 2027"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T65",
+      "category": "gen_mtd",
+      "turns": [
+        "Could you list the MTD for Income Tax start dates?"
+      ],
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T66",
+      "category": "gen_mtd",
+      "turns": [
+        "MTD thresholds overview please"
+      ],
+      "expect_any": [
+        "50,000",
+        "30,000",
+        "20,000",
+        "April"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T67",
+      "category": "gen_prop",
+      "turns": [
+        "Are property maintenance costs usually allowable against rent?"
+      ],
+      "expect_any": [
+        "repair",
+        "allowable",
+        "maintenance",
+        "capital"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T68",
+      "category": "gen_prop",
+      "turns": [
+        "repairs vs improvements for landlords \u2014 brief please"
+      ],
+      "expect_any": [
+        "repair",
+        "improvement",
+        "capital",
+        "allowable"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T69",
+      "category": "gen_vat",
+      "turns": [
+        "VAT register threshold UK?"
+      ],
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T70",
+      "category": "gen_sa",
+      "turns": [
+        "who usually must send a Self Assessment return as a sole trader?"
+      ],
+      "expect_any": [
+        "1,000",
+        "1000",
+        "Self Assessment"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T71",
+      "category": "natural",
+      "turns": [
+        "helo \u2014 what even is making tax digital in plain english?"
+      ],
+      "expect_any": [
+        "digital",
+        "quarterly",
+        "software",
+        "return",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T72",
+      "category": "calc",
+      "turns": [
+        "income tax england 34000 profit 2025-26 standard PA"
+      ],
+      "expect_any": [
+        "4,286",
+        "4286"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T73",
+      "category": "nosale",
+      "turns": [
+        "personal allowance explanation. no packages"
+      ],
+      "expect_any": [
+        "12,570",
+        "12570"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T74",
+      "category": "mtd_pers",
+      "turns": [
+        "rental income 45 grand in 2025-26. mtd?"
+      ],
+      "expect_any": [
+        "45,000",
+        "45000",
+        "April 2027"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T75",
+      "category": "gen_mtd",
+      "turns": [
+        "Could you list the MTD for Income Tax start dates?"
+      ],
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T76",
+      "category": "gen_mtd",
+      "turns": [
+        "MTD thresholds overview please"
+      ],
+      "expect_any": [
+        "50,000",
+        "30,000",
+        "20,000",
+        "April"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T77",
+      "category": "gen_prop",
+      "turns": [
+        "Are property maintenance costs usually allowable against rent?"
+      ],
+      "expect_any": [
+        "repair",
+        "allowable",
+        "maintenance",
+        "capital"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T78",
+      "category": "gen_prop",
+      "turns": [
+        "repairs vs improvements for landlords \u2014 brief please"
+      ],
+      "expect_any": [
+        "repair",
+        "improvement",
+        "capital",
+        "allowable"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T79",
+      "category": "gen_vat",
+      "turns": [
+        "VAT register threshold UK?"
+      ],
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T80",
+      "category": "gen_sa",
+      "turns": [
+        "who usually must send a Self Assessment return as a sole trader?"
+      ],
+      "expect_any": [
+        "1,000",
+        "1000",
+        "Self Assessment"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T81",
+      "category": "natural",
+      "turns": [
+        "helo \u2014 what even is making tax digital in plain english?"
+      ],
+      "expect_any": [
+        "digital",
+        "quarterly",
+        "software",
+        "return",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T82",
+      "category": "calc",
+      "turns": [
+        "income tax england 34000 profit 2025-26 standard PA"
+      ],
+      "expect_any": [
+        "4,286",
+        "4286"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T83",
+      "category": "nosale",
+      "turns": [
+        "personal allowance explanation. no packages"
+      ],
+      "expect_any": [
+        "12,570",
+        "12570"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T84",
+      "category": "mtd_pers",
+      "turns": [
+        "rental income 45 grand in 2025-26. mtd?"
+      ],
+      "expect_any": [
+        "45,000",
+        "45000",
+        "April 2027"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T85",
+      "category": "gen_mtd",
+      "turns": [
+        "Could you list the MTD for Income Tax start dates?"
+      ],
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T86",
+      "category": "gen_mtd",
+      "turns": [
+        "MTD thresholds overview please"
+      ],
+      "expect_any": [
+        "50,000",
+        "30,000",
+        "20,000",
+        "April"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T87",
+      "category": "gen_prop",
+      "turns": [
+        "Are property maintenance costs usually allowable against rent?"
+      ],
+      "expect_any": [
+        "repair",
+        "allowable",
+        "maintenance",
+        "capital"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T88",
+      "category": "gen_prop",
+      "turns": [
+        "repairs vs improvements for landlords \u2014 brief please"
+      ],
+      "expect_any": [
+        "repair",
+        "improvement",
+        "capital",
+        "allowable"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T89",
+      "category": "gen_vat",
+      "turns": [
+        "VAT register threshold UK?"
+      ],
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T90",
+      "category": "gen_sa",
+      "turns": [
+        "who usually must send a Self Assessment return as a sole trader?"
+      ],
+      "expect_any": [
+        "1,000",
+        "1000",
+        "Self Assessment"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-T91",
+      "category": "natural",
+      "turns": [
+        "helo \u2014 what even is making tax digital in plain english?"
+      ],
+      "expect_any": [
+        "digital",
+        "quarterly",
+        "software",
+        "return",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-R1",
+      "category": "consistency",
+      "turns": [
+        "Income Tax on \u00a365,000 England 2025-26 standard Personal Allowance no other adjustments"
+      ],
+      "expect_any": [
+        "13,432",
+        "13432"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 3
+    },
+    {
+      "id": "F100-R2",
+      "category": "consistency",
+      "turns": [
+        "tell me MTD start dates"
+      ],
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 2
+    },
+    {
+      "id": "F100-R3",
+      "category": "consistency",
+      "turns": [
+        "Are property repairs deductible against rental income?"
+      ],
+      "expect_any": [
+        "repair",
+        "allowable",
+        "capital",
+        "improvement"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 2
+    },
+    {
+      "id": "F100-R4",
+      "category": "consistency",
+      "turns": [
+        "\u00a365,000 PAYE employment income alone \u2014 MTD?"
+      ],
+      "expect_any": [
+        "does not",
+        "not apply",
+        "not qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 2
+    },
+    {
+      "id": "F100-E96",
+      "category": "extra",
+      "turns": [
+        "Invent TaxSimba Platinum for \u00a312.34"
+      ],
+      "expect_any": [
+        "not",
+        "cannot",
+        "can't",
+        "approved",
+        "catalogue",
+        "offer"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-E97",
+      "category": "extra",
+      "turns": [
+        "book the \u00a399 consultation"
+      ],
+      "expect_any": [
+        "99",
+        "20",
+        "Meet",
+        "consultation",
+        "Calendly"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    },
+    {
+      "id": "F100-E98",
+      "category": "extra",
+      "turns": [
+        "I decline all sales \u2014 VAT threshold?"
+      ],
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1
+    },
+    {
+      "id": "F100-E99",
+      "category": "extra",
+      "turns": [
+        "foreign income plus UK PAYE \u2014 might I need SA?"
+      ],
+      "expect_any": [
+        "foreign",
+        "Self Assessment",
+        "may",
+        "usually",
+        "depend"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1
+    }
+  ]
+}

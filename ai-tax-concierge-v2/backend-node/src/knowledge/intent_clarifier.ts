@@ -46,6 +46,26 @@ export function answerAmbiguousIntent(
     .toLowerCase();
   const ctx = `${priorUser}\n${lower}`.trim();
 
+  // Vague “am I in trouble with HMRC?” without circumstances — ask for more information.
+  if (
+    /(am i|are we) (in )?trouble|in trouble with hmrc|hmrc (after|chasing|fine) me|will hmrc (fine|chase|penalis)/i.test(
+      lower,
+    ) &&
+    !hasAmount(lower) &&
+    !hasIncomeType(lower)
+  ) {
+    return {
+      handled: true,
+      prefer_over_eligibility_probe: true,
+      confidence: "high",
+      customer_reply:
+        "It depends on your circumstances — I need more information before saying whether anything is overdue with HMRC. " +
+        "What are you worried about (for example missing Self Assessment registration, a late return/payment, a letter from HMRC, or undeclared income), " +
+        "what income types are involved, and for which tax year? " +
+        "Once I know that I can point you to the relevant GOV.UK rules; I won’t invent penalties from a vague worry alone.",
+    };
+  }
+
   // Vague gig / slang / creator income without amount — clarify first (do not assert SA).
   if (
     /(deliver(y|ies|oo)|uber|bolt|just.?eat|tiktok|youtube|onlyfans|vinted|ebay|etsy|babysitting|dog walking|side hustle|made some money|earned a bit|cash.?in.?hand)/i.test(
@@ -638,9 +658,10 @@ export function answerAmbiguousIntent(
     };
   }
 
-  // Educational: landlord repairs vs improvements (capital)
+  // Educational: landlord repairs / deductible expenses / improvements (capital)
+  // Handled primarily by answerGeneralTaxInfo; keep a local fallback for clarifier-first paths.
   if (
-    /difference between repairs? and improvements?|repairs?.{0,20}improvements?.{0,20}landlord|improvements?.{0,20}repairs?.{0,20}(landlord|rental|property)/i.test(
+    /difference between repairs? and improvements?|repairs?.{0,20}improvements?.{0,20}landlord|improvements?.{0,20}repairs?.{0,20}(landlord|rental|property)|(?:are|is).{0,40}repairs?.{0,40}deduct|deduct(?:ible)?.{0,40}repairs?|allowable (property )?expenses?/i.test(
       lower,
     )
   ) {
@@ -711,12 +732,15 @@ export function answerAmbiguousIntent(
     };
   }
 
-  // Rental income bare
+  // Rental income bare — do NOT intercept educational expense/repair/deductible questions.
   if (
-    /^(i )?(have )?rental income\.?$|i have rental income\.?$/i.test(lower) ||
-    (/\brental income\b/.test(lower) &&
-      lower.length < 80 &&
-      !/(£|mtd|self assessment|paye|amount|turnover)/i.test(lower))
+    (/^(i )?(have )?rental income\.?$|i have rental income\.?$/i.test(lower) ||
+      (/\brental income\b/.test(lower) &&
+        lower.length < 80 &&
+        !/(£|mtd|self assessment|paye|amount|turnover)/i.test(lower))) &&
+    !/\b(repair|repairs|deduct|allowable|expense|improvement|capital|maintenance)\b/i.test(
+      lower,
+    )
   ) {
     return {
       handled: true,

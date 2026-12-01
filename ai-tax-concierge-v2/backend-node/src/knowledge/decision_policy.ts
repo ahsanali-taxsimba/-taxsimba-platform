@@ -136,14 +136,36 @@ export function declinesPaidHelp(message: string): boolean {
 export function isEducationalAsk(message: string): boolean {
   const m = (message || "").toLowerCase().trim();
   if (
-    /^(what is|what's|whats|explain|tell me about|difference between)\b/.test(m)
+    /^(what is|what's|whats|explain|tell me about|tell me|difference between|are |how (do|does|are)|what are)\b/.test(
+      m,
+    )
   ) {
+    // “Are property repairs deductible…” is educational; “Am I required…” is not.
+    if (/^are\b/.test(m) && /\b(do i|am i|for me|my (income|rent|turnover))\b/.test(m)) {
+      return false;
+    }
     return true;
   }
   if (
-    /\b(what is|what's|explain)\b.{0,40}\b(self assessment|mtd|making tax digital|trading allowance|dividend allowance|quarterly update|deadline|crypto|xero)\b/.test(
+    /\b(what is|what's|explain|tell me)\b.{0,48}\b(self assessment|mtd|making tax digital|trading allowance|dividend allowance|quarterly update|deadline|crypto|xero|start dates?|thresholds?)\b/.test(
       m,
     )
+  ) {
+    return true;
+  }
+  // General MTD phase / threshold overview without personal figures.
+  if (
+    /\b(mtd|making tax digital)\b/.test(m) &&
+    /(start dates?|introduction dates?|phases?|thresholds?|bands?)/i.test(m) &&
+    !/\b(do i|am i|for me|my (income|rent|turnover)|£\s*[\d,]|\b\d{2,3}\s*k\b)\b/.test(m)
+  ) {
+    return true;
+  }
+  // Allowable expenses / repairs education
+  if (
+    /\b(repair|repairs|allowable expense|capital improvement)\b/.test(m) &&
+    /\b(deduct|allowable|property|rental|landlord)\b/.test(m) &&
+    !/\b(do i need|am i|my (income|rent)|£\s*[\d,])\b/.test(m)
   ) {
     return true;
   }
@@ -317,6 +339,17 @@ export function classifyAskType(
     return "DEADLINE_PROCESS";
   }
   if (facts.educationalOnly) return "GENERAL_INFO";
+  // General MTD overview (dates/thresholds/phases) is information, not personal eligibility.
+  if (
+    /\b(mtd|making tax digital)\b/i.test(m) &&
+    /(start dates?|introduction dates?|phases?|thresholds?|bands?|tell me .{0,40}mtd)/i.test(
+      m,
+    ) &&
+    !facts.personalObligationAsk &&
+    facts.amountGbp == null
+  ) {
+    return "GENERAL_INFO";
+  }
   if (
     /\b(mtd|making tax digital|qualifying income|\bqi\b|digital tax)\b/i.test(m) ||
     (/\bstart when\b/i.test(m) && /\bqi\b|qualifying|£\s*\d/i.test(m))

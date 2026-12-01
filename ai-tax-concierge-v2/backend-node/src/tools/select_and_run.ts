@@ -32,7 +32,7 @@ export function runToolsForTurn(
   if (sum) out.push(sum);
 
   const incomeTaxAsk =
-    /(how much (income )?tax|income tax on|calculate (my )?(income )?tax|tax on £\s*[\d,]+|personal allowance.*£|£\s*[\d,]+.*personal allowance)/i.test(
+    /(how much (income )?tax|income tax on|income tax\b.{0,40}(£|\d)|calculate (my )?(income )?tax|tax on £\s*[\d,]+|personal allowance.*£|£\s*[\d,]+.*personal allowance|(£|\b\d[\d,]{2,})\b.{0,24}(income tax|taxable)|standard (personal )?allowance)/i.test(
       message,
     ) && !/\bmtd\b|making tax digital|do i need|self assessment\?/i.test(lower);
   const profitAsk =
@@ -40,7 +40,7 @@ export function runToolsForTurn(
       lower,
     );
 
-  if (incomeTaxAsk || /personal allowance/i.test(lower)) {
+  if (incomeTaxAsk || (/personal allowance/i.test(lower) && firstMoneyAmount(message) != null)) {
     const income =
       firstMoneyAmount(message) ??
       facts.trading_profit_gbp ??
