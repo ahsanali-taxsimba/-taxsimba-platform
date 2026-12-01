@@ -99,6 +99,15 @@ export type KnowledgeFact = {
   superseded_summary?: string | null;
 };
 
+export type ResponseTrace = {
+  openai_called: boolean;
+  path: string;
+  tools_used: string[];
+  policy_mode?: string | null;
+  reason: string;
+  model?: string | null;
+};
+
 export type ChatResponse = {
   session_id: string;
   reply: string;
@@ -118,6 +127,8 @@ export type ChatResponse = {
   llm_mode: "openai" | "mock";
   mock_notice?: string | null;
   created_at?: string;
+  /** QA instrumentation — never includes secrets or raw customer PII dumps. */
+  trace?: ResponseTrace | null;
 };
 
 const ChatMessageSchema = z.object({

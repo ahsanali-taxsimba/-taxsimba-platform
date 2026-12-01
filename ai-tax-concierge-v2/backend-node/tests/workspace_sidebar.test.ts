@@ -16,25 +16,19 @@ const WIDGET = path.resolve(
 
 describe("workspace sidebar + VAT rolling-period knowledge", () => {
   it("sidebar_nav_options_present", () => {
-    const html = readFileSync(path.join(WIDGET, "index.html"), "utf-8");
-    for (const label of [
-      "Chat with SIMBA",
-      "Guided Help",
-      "Tax Calculators",
-      "Our Packages",
-      "Book a Consultation",
-      "FAQs",
-    ]) {
-      expect(html).toContain(label);
-    }
-    expect(html).toContain("Accountant-led service");
-    expect(html).toContain("ts-sidebar");
-    expect(html).toContain("ts-nav-toggle");
-    expect(html).toContain("ts-nav-toggle-label");
-    expect(html).toContain(">Menu</span>");
-    expect(html).toContain("ts-nav-close");
-    // Horizontal mobile tab strip removed — Menu drawer is sole mobile nav
-    expect(html).not.toContain('class="ts-mobile-nav"');
+    // Full Workspace shell retired — index redirects to unified chat.html
+    const index = readFileSync(path.join(WIDGET, "index.html"), "utf-8");
+    expect(index).toContain("/widget/chat.html");
+    expect(index).toMatch(/unified Ask SIMBA|location\.replace/i);
+
+    const html = readFileSync(path.join(WIDGET, "chat.html"), "utf-8");
+    expect(html).toContain("SIMBA");
+    expect(html).toContain("Your Digital Tax Assistant");
+    expect(html).toContain("WhatsApp");
+    expect(html).toContain("Enquiry");
+    expect(html).toContain("Book Advice");
+    expect(html).not.toContain("Open full workspace");
+    expect(html).not.toContain("ts-sidebar");
   });
 
   it("workspace_css_tokens", () => {

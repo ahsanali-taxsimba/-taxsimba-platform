@@ -1,7 +1,7 @@
 /**
  * TaxSimba SIMBA embed launcher
  * Premium floating “Ask SIMBA / Your Digital Tax Assistant” + session-dismissible welcome card.
- * Opens compact chat panel (chat.html). Full workspace remains at /widget/index.html.
+ * Opens the unified chat panel (chat.html). Full Workspace entry points are retired.
  */
 (function () {
   "use strict";
@@ -116,13 +116,21 @@
     welcomeEl.setAttribute("aria-label", "Ask SIMBA welcome");
     welcomeEl.innerHTML =
       '<button type="button" class="sw-close" aria-label="Close welcome message">&times;</button>' +
-      '<p class="sw-title">✨ Need help with your tax?</p>' +
-      '<p class="sw-lead">Ask SIMBA, your Digital Tax Assistant.</p>' +
+      '<p class="sw-title">Need help with your tax?</p>' +
+      '<p class="sw-lead">Ask SIMBA — Your Digital Tax Assistant.</p>' +
       "<ul>" +
       "<li>Get answers to UK tax questions</li>" +
       "<li>Find the right TaxSimba service</li>" +
       "<li>Understand deadlines and next steps</li>" +
-      "</ul>";
+      "</ul>" +
+      '<div class="sw-cards-row" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;">' +
+      '<a href="https://wa.me/442080874308" target="_blank" rel="noopener noreferrer" style="text-decoration:none;background:#f3f8f5;border:1px solid #d6ebd9;border-radius:14px;padding:10px 6px;text-align:center;color:#014732;">' +
+      '<div style="font-size:13px;font-weight:800;">WhatsApp</div><div style="font-size:11px;color:#4b6f5d;">Message Us</div></a>' +
+      '<a href="https://www.taxsimba.co.uk/contact-us" target="_blank" rel="noopener noreferrer" style="text-decoration:none;background:#f3f8f5;border:1px solid #d6ebd9;border-radius:14px;padding:10px 6px;text-align:center;color:#014732;">' +
+      '<div style="font-size:13px;font-weight:800;">Enquiry</div><div style="font-size:11px;color:#4b6f5d;">Send a Request</div></a>' +
+      '<a href="https://www.taxsimba.co.uk/tax-consultation-advice" target="_blank" rel="noopener noreferrer" style="text-decoration:none;background:#f3f8f5;border:1px solid #d6ebd9;border-radius:14px;padding:10px 6px;text-align:center;color:#014732;">' +
+      '<div style="font-size:13px;font-weight:800;">Book Advice</div><div style="font-size:11px;color:#4b6f5d;">Consultation</div></a>' +
+      "</div>";
     if (welcomeDismissed()) welcomeEl.hidden = true;
     welcomeEl.querySelector(".sw-close").addEventListener("click", dismissWelcome);
 
@@ -181,10 +189,9 @@
 
     window.addEventListener("message", function (ev) {
       var data = ev && ev.data;
-      if (!data || data.source !== "simba-embed") return;
-      if (data.type === "close") closePanel();
-      if (data.type === "open-workspace" && data.url) {
-        // Optional: host can listen; default leave iframe expand to open new tab from panel
+      if (!data) return;
+      if (data.type === "simba:close" || (data.source === "simba-embed" && data.type === "close")) {
+        closePanel();
       }
     });
 
