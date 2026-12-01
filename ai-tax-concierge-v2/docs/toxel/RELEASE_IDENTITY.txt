@@ -1,5 +1,11 @@
 branch=cursor/simba-v2-unified-rc-6522
-commit=ed1e51ed40b109e27809ae665bc5159914b99a31
-functional_commit=d6be014752567241e5a9fbca5360def612c3d9a4
 pr=47
+tip_commit=e45d58f59c285e67c89832958afd626b4541c7c8
+functional_command11=d6be014752567241e5a9fbca5360def612c3d9a4
+security_command10_ancestor=84d2b93
+security_command8_ancestor=e49a9c6
 model=gpt-4o-mini
+assurance=COMMAND12_FINAL_RELEASE_ASSURANCE.md
+staging_ready=YES_WITH_CONTROLS
+accountant_ready=READY_TO_START
+production_ready=NO

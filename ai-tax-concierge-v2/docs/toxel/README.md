@@ -1,0 +1,16 @@
+# Toxel / owner — SIMBA Unified RC handover (PR #47)
+
+**Start here on mobile GitHub:** open  
+[COMMAND12_FINAL_RELEASE_ASSURANCE.md](./COMMAND12_FINAL_RELEASE_ASSURANCE.md)
+
+| Document | Purpose |
+|---|---|
+| [COMMAND12_FINAL_RELEASE_ASSURANCE.md](./COMMAND12_FINAL_RELEASE_ASSURANCE.md) | Final PASS/FAIL/PARTIAL matrix + gate decisions |
+| [COMMAND11_TOXEL_RELEASE_HANDOVER.md](./COMMAND11_TOXEL_RELEASE_HANDOVER.md) | Deploy, env names, checklists, blockers |
+| [COMMAND11_CHECKLISTS.md](./COMMAND11_CHECKLISTS.md) | Device / Asim / staging / production checklists |
+| [TOXEL_RC_DEPLOY.md](./TOXEL_RC_DEPLOY.md) | Staging deploy steps |
+| [TOXEL_RC_ROLLBACK.md](./TOXEL_RC_ROLLBACK.md) | Rollback |
+| [TOXEL_URGENT_PRODUCTION_SECURITY_ADVISORY.md](./TOXEL_URGENT_PRODUCTION_SECURITY_ADVISORY.md) | Production security advisory |
+| [RELEASE_IDENTITY.txt](./RELEASE_IDENTITY.txt) | Branch / SHA pins |
+
+**Decisions (Command 12):** Staging handover **YES (controlled)** · Accountant review **ready to start** · Production **NO**.
