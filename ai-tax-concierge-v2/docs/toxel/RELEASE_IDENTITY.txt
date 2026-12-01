@@ -3,6 +3,7 @@ github_branch_url=https://github.com/ahsanali-taxsimba/-taxsimba-platform/tree/r
 source_pr=47
 source_pr_branch=cursor/simba-v2-unified-rc-6522
 freeze_source_sha=e7284ccb0d5bb2710d972a7ef5332e259f977304
+release_tip=6885c04d32e7d1e4b50770a4f84671ad6d47b225
 toxel_start_here=TOXEL_START_HERE.md
 model=gpt-4o-mini
 authorised_for=staging_acceptance_only
