@@ -3,7 +3,7 @@
 **Classification:** Staging / integration handover — **not production approval**  
 **PR:** https://github.com/ahsanali-taxsimba/-taxsimba-platform/pull/47  
 **Branch:** `cursor/simba-v2-unified-rc-6522`  
-**Hardening + CX tip (to be pinned after push):** see `RELEASE_IDENTITY.txt` in the ZIP  
+**Hardening + CX tip (`d6be014752567241e5a9fbca5360def612c3d9a4`):** see `RELEASE_IDENTITY.txt` in the ZIP  
 **Production model:** `gpt-4o-mini` (**unchanged**)  
 **Merge / production deploy / public publish / alternative hosting:** **not authorised**
 
