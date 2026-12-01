@@ -19,6 +19,72 @@ const CONSULT =
   /\b(consult(?:ation)?s?|book (a |an )?(call|meeting|slot|consult)|speak to (an )?accountant|talk to (an )?accountant|accountant consultation|quick tax advice|extended tax consultation)\b/i;
 const NO_BUY =
   /\b(don'?t want to buy|do not want to buy|not looking to buy|no sales|just information|information only|general information only|only want information|not interested in (a )?package|don'?t sell|do not sell|do not recommend (a )?package|don'?t recommend (a )?package|avoid (a )?checkout|no packages?|not packages?|dont want packages?|don'?t want packages?|do not want packages?|no pressure|just asking|curious only|do not want (a |any )?(paid )?package|don'?t want (a |any )?(paid )?package|just the answer|no paid (package|service)|without (a )?package|refuse (packages?|to buy|paid)|i refuse packages?|no buy|no sell|explain without selling)\b/i;
+
+/** Customer reports a broken package/checkout link — suppress sales cards. */
+export function reportsBrokenPackageLink(message: string): boolean {
+  const m = message || "";
+  return (
+    /\b(404|page not found|dead link|broken link|link is broken|link.*(broken|dead|wrong|fail|404)|goes? to (a )?404|leads? to (a )?404|get started.*(broken|404|fail)|package link.*(broken|404|fail|wrong)|can'?t (open|use|reach) (the )?(link|page|package)|cannot (open|use|reach) (the )?(link|page|package)|doesn'?t work|does not work|not working)\b/i.test(
+      m,
+    ) &&
+    /\b(link|page|url|website|get started|package|checkout|register|sign ?up|404)\b/i.test(
+      m,
+    )
+  );
+}
+
+/**
+ * Authoritative public destinations verified by live HTTP on taxsimba.co.uk.
+ * Soft SPA stubs such as /self-assessment-simple and /packages/smart must not
+ * be used — they return generic shells without package content (customer 404 UX).
+ */
+export function verifiedPackageDestination(code: string): {
+  path: string;
+  choose_url: string;
+} {
+  const c = String(code || "");
+  if (c.startsWith("MTD_")) {
+    return {
+      path: "/making-tax-digital",
+      choose_url: "https://www.taxsimba.co.uk/making-tax-digital",
+    };
+  }
+  if (c.startsWith("ACCOUNTANT_CONSULT_")) {
+    return {
+      path: "/tax-consultation-advice",
+      choose_url: "https://www.taxsimba.co.uk/tax-consultation-advice",
+    };
+  }
+  return {
+    path: "/self-assessment",
+    choose_url: "https://www.taxsimba.co.uk/self-assessment",
+  };
+}
+
+/** Single authoritative reply for the primary recommended package card. */
+export function authoritativePackageReply(packages: PackageCard[]): string {
+  const primary =
+    packages.find((p) => p.recommended) ||
+    packages.find((p) => !String(p.code).startsWith("ACCOUNTANT_CONSULT_")) ||
+    packages[0];
+  if (!primary) return "";
+  const price = Number(primary.price_gbp);
+  const priceLabel = Number.isInteger(price)
+    ? `£${price}`
+    : `£${price.toFixed(2)}`;
+  const url =
+    primary.choose_url ||
+    verifiedPackageDestination(primary.code).choose_url;
+  return (
+    `Based on what you shared, the approved option is **${primary.name}** at ${priceLabel}` +
+    `${primary.billing ? ` (${primary.billing})` : ""}` +
+    `${primary.vat_note ? ` — ${primary.vat_note}` : ""}. ` +
+    `${primary.recommendation_reason || ""} ` +
+    `Name, price, package ID (${primary.code}) and purchase page all come from the TaxSimba catalogue. ` +
+    `Open the verified page to continue: ${url}. ` +
+    `If a button ever fails, use WhatsApp, Enquiry or Book Advice below — I will not invent checkout URLs.`
+  );
+}
 const EXISTING_CLIENT =
   /\b(existing (taxsimba )?client|already (a )?taxsimba|logged ?in|my dashboard|message my (assigned )?accountant|my assigned accountant)\b/i;
 
@@ -100,18 +166,19 @@ export function toPackageCards(
     const isConsult =
       String(pkg.family) === "consultation" ||
       String(pkg.code).startsWith("ACCOUNTANT_CONSULT_");
-    const registration_path = isConsult
-      ? null
-      : pkg.registration_route_id === "sa_packages"
-        ? "/self-assessment"
-        : pkg.registration_route_id === "mtd_packages"
-          ? "/making-tax-digital"
-          : pkg.registration_route_id === "register"
-            ? "/register"
-            : null;
-    const choose_url = registration_path
-      ? `https://www.taxsimba.co.uk${registration_path}`
-      : null;
+    const verified = isConsult
+      ? verifiedPackageDestination(String(pkg.code))
+      : pkg.registration_route_id === "sa_packages" ||
+          pkg.registration_route_id === "mtd_packages"
+        ? verifiedPackageDestination(String(pkg.code))
+        : pkg.registration_route_id === "register"
+          ? {
+              path: "/register",
+              choose_url: "https://www.taxsimba.co.uk/register",
+            }
+          : null;
+    const registration_path = verified?.path ?? null;
+    const choose_url = verified?.choose_url ?? null;
     cards.push({
       code: String(pkg.code),
       name: String(pkg.name),
@@ -212,7 +279,21 @@ export function limitPackageCodes(codes: string[], message: string): string[] {
 }
 
 export function visitorDeclinesSales(message: string): boolean {
-  return NO_BUY.test(message || "");
+  return NO_BUY.test(message || "") || reportsBrokenPackageLink(message);
+}
+
+/** Strip invented TaxSimba package deep-links that soft-404 on the live site. */
+export function scrubInventedPackageUrls(reply: string): string {
+  if (!reply) return reply;
+  return reply
+    .replace(
+      /https?:\/\/(?:www\.)?taxsimba\.co\.uk\/(?:simbian-[^\s)\]"']+|mtd-(?:starter|growth|complete)|packages\/(?:mtd|simbian)[^\s)\]"']*)/gi,
+      "https://www.taxsimba.co.uk/making-tax-digital",
+    )
+    .replace(
+      /https?:\/\/(?:www\.)?taxsimba\.co\.uk\/(?:packages\/[^\s)\]"']+|self-assessment-(?:simple|smart|elite)|sa-(?:simple|smart|elite))/gi,
+      "https://www.taxsimba.co.uk/self-assessment",
+    );
 }
 
 export function toCalculatorCards(

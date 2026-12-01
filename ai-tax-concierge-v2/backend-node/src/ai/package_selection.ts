@@ -159,7 +159,7 @@ export function selectPackagesForMessage(message: string): string[] {
   const wantsSa =
     /\bself assessment\b|\bsa package\b|\bfiling\b|\btax return\b/.test(lower);
   const complex =
-    /\b(multiple|several|complex|director|limited company|hmrc letter|penalty|missed deadline|portfolio)\b/.test(
+    /\b(multiple|several|complex|director|limited company|hmrc letter|penalty|missed deadline|portfolio|income streams?|few income|more than one income|various income|mixed income)\b/.test(
       lower,
     );
   const simple =

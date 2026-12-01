@@ -4,6 +4,8 @@
 Do **not** deploy older SIMBA branches or PRs separately (`cursor/simba-v2-*`, historical stacks, Cursor preview builds).  
 Source of truth: consolidated PR [#47](https://github.com/ahsanali-taxsimba/-taxsimba-platform/pull/47) tip frozen onto this release branch.
 
+> **Command 14:** Customer-acceptance corrections (income-type gate, MTD QI, authoritative packages, verified URLs, broken-link handling, scroll inset) ship via `cursor/simba-c14-customer-acceptance-6522` into this release. Deploy the **new approved tip SHA** after merge — not `59bf0c2` alone. See [COMMAND14_CUSTOMER_ACCEPTANCE_FIXES.md](./COMMAND14_CUSTOMER_ACCEPTANCE_FIXES.md).
+
 | Field | Value |
 |---|---|
 | **Release branch** | `release/simba-unified-v2-final` |

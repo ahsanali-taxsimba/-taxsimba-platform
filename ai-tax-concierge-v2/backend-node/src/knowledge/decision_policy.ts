@@ -573,7 +573,7 @@ export function decidePolicy(
     // “remind me the year for £30k MTD”) — those are band rules, not personal QI.
     const mtdBandEducation =
       askType === "MTD_QUESTION" &&
-      !/(i earn|i have|i made|my (qi|qualifying|turnover)|qualifying income was)/i.test(
+      !/(i earn|i earned|i have|i made|i got|my (qi|qualifying|turnover)|qualifying income was)/i.test(
         m,
       ) &&
       (/(threshold|april 202[6-9]|start date|qualifying income|\bqi\b|mtd for income tax|remind me|what about the)/i.test(
@@ -581,6 +581,16 @@ export function decidePolicy(
       ) ||
         (/£?\s*(20|30|50)\s*,?000|£?\s*(20|30|50)\s*k\b/i.test(m) &&
           /(mtd|making tax digital|band|start|year for)/i.test(m)));
+    // QI / turnover labels on this turn or earlier user turns — do not re-ask
+    // income type when qualifying income was already established.
+    const priorUser = (history || [])
+      .filter((h) => h.role === "user")
+      .map((h) => h.content)
+      .join("\n")
+      .toLowerCase();
+    const hasQiLabel =
+      /\b(qualifying income|\bqi\b|turnover|gross)\b/i.test(m) ||
+      /\b(qualifying income|\bqi\b|turnover|gross)\b/i.test(priorUser);
     if (
       facts.amountGbp != null &&
       !facts.selfEmployment &&
@@ -588,7 +598,7 @@ export function decidePolicy(
       !facts.paye &&
       !facts.savings &&
       !facts.crypto &&
-      !/\b(qualifying income|\bqi\b|turnover|gross)\b/i.test(m) &&
+      !hasQiLabel &&
       !mtdBandEducation
     ) {
       return {
