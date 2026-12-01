@@ -1,6 +1,6 @@
 # Command 8 — Security hardening & release acceptance
 
-**Functional tip:** (pin after push)  
+**Functional tip:** `e49a9c64970f287a2d431b9ad2cafe06c2ff2589`  
 **PR:** https://github.com/ahsanali-taxsimba/-taxsimba-platform/pull/47  
 **Production model:** unchanged (`gpt-4o-mini`)  
 **Merge / production deploy / public publish:** not performed  
