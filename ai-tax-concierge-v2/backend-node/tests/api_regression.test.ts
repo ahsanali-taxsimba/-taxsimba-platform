@@ -75,6 +75,7 @@ describe("API regression — bootstrap, health, widget, sessions", () => {
   });
 
   it("analytics_summary_shape", async () => {
+    process.env.CONCIERGE_OPS_TOKEN = "test-ops-token-analytics-summary";
     await api(app)
       .post("/api/v1/chat")
       .send({
@@ -82,11 +83,17 @@ describe("API regression — bootstrap, health, widget, sessions", () => {
         message: "When is Self Assessment deadline?",
         tax_year: "2025-26",
       });
-    const res = await api(app).get("/api/v1/analytics/summary");
+    const denied = await api(app).get("/api/v1/analytics/summary");
+    expect(denied.status).toBe(401);
+    const res = await api(app)
+      .get("/api/v1/analytics/summary")
+      .set("X-Concierge-Ops-Token", "test-ops-token-analytics-summary");
     const body = res.body;
+    expect(res.status).toBe(200);
     expect(body).toHaveProperty("conversation_volume");
     expect(body.conversation_volume).toBeGreaterThanOrEqual(1);
     expect(String(body.privacy).toLowerCase()).toContain("redacted");
+    delete process.env.CONCIERGE_OPS_TOKEN;
   });
 
   it("sessions_delete_endpoint", async () => {

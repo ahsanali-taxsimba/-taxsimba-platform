@@ -1,0 +1,38 @@
+{
+  "command": 11,
+  "requirement": "ChatGPT-style scroll — question near top, no force-to-bottom during generation",
+  "static_contracts": {
+    "chat_panel_has_positionQuestionNearTop": true,
+    "chat_panel_no_scrollIntoView_end": true,
+    "concierge_has_positionQuestionNearTop": true,
+    "concierge_no_scrollIntoView_end": true,
+    "concierge_generation_keeps_question_top": true
+  },
+  "live_browser": {
+    "mode": "puppeteer-chromium",
+    "before_submit": {
+      "scrollTop": 0,
+      "scrollHeight": 501,
+      "clientHeight": 501
+    },
+    "after_generation": {
+      "scrollTop": 4,
+      "scrollHeight": 767,
+      "clientHeight": 577,
+      "userTopInViewport": 8,
+      "userVisible": true,
+      "distanceFromBottom": 186
+    },
+    "after_manual_scroll_top": {
+      "scrollTop": 0
+    },
+    "not_forced_to_bottom": true,
+    "manual_scroll_respected": true,
+    "screenshots": [
+      "/agent/repos/-taxsimba-platform/ai-tax-concierge-v2/docs/verification/simba_v2_unified_rc/live/command11/scroll/chat_mobile390_after_answer.png",
+      "/agent/repos/-taxsimba-platform/ai-tax-concierge-v2/docs/verification/simba_v2_unified_rc/live/command11/scroll/entry_mobile390.png"
+    ]
+  },
+  "toxel_physical_device_retest_required": true,
+  "timestamp": "2026-12-01T04:32:08.473Z"
+}

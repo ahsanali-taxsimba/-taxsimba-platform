@@ -2,13 +2,13 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
   <title>Ask SIMBA — Your Digital Tax Assistant</title>
   <link rel="stylesheet" href="/widget/css/chat-panel.css" />
 </head>
 <body>
   <div class="sp-shell" role="dialog" aria-label="Ask SIMBA — Your Digital Tax Assistant">
-    <header class="sp-header">
+    <header class="sp-header" id="sp-header">
       <div class="sp-brand">
         <div class="sp-logo-chip">
           <img class="sp-logo" src="/widget/assets/taxsimba-logo.svg" alt="TaxSimba" width="92" height="18" />
@@ -19,11 +19,14 @@
         </div>
       </div>
       <div class="sp-actions">
-        <button type="button" id="sp-expand" class="sp-icon-btn" aria-label="Open full SIMBA workspace">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        <button type="button" id="sp-new" class="sp-icon-btn" aria-label="Start a new conversation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" id="sp-delete" class="sp-icon-btn" aria-label="Delete conversation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <button type="button" id="sp-close" class="sp-icon-btn" aria-label="Close chat">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2"/><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2"/></svg>
         </button>
       </div>
     </header>
@@ -31,30 +34,49 @@
     <div id="sp-live" class="sp-live" aria-live="polite"></div>
 
     <main id="sp-body" class="sp-body" tabindex="-1">
-      <section class="sp-intro" aria-label="Quick actions">
+      <section class="sp-intro" id="sp-intro" aria-label="Welcome">
         <h1>How can SIMBA help?</h1>
         <p>General UK tax information from verified GOV.UK sources — not personalised advice.</p>
         <div class="sp-quick" role="list">
-          <button type="button" class="sp-quick-btn" data-action="sa" role="listitem">Self Assessment</button>
-          <button type="button" class="sp-quick-btn" data-action="mtd" role="listitem">Making Tax Digital</button>
-          <button type="button" class="sp-quick-btn" data-action="package" role="listitem">Choose the right package</button>
-          <button type="button" class="sp-quick-btn" data-action="consult" role="listitem">Accountant consultations</button>
-          <button type="button" class="sp-quick-btn" data-action="ask" role="listitem">Ask a tax question</button>
+          <button type="button" class="sp-quick-btn" data-q="Do I need to send a Self Assessment tax return?" role="listitem">Self Assessment</button>
+          <button type="button" class="sp-quick-btn" data-q="What is Making Tax Digital for Income Tax?" role="listitem">Making Tax Digital</button>
+          <button type="button" class="sp-quick-btn" data-q="How do Income Tax bands work in England for 2025-26?" role="listitem">Income Tax bands</button>
+          <button type="button" class="sp-quick-btn" data-q="Which TaxSimba package suits a sole trader who needs Self Assessment?" role="listitem">Choose a package</button>
+          <button type="button" class="sp-quick-btn" data-q="What accountant consultations does TaxSimba offer?" role="listitem">Book advice</button>
         </div>
       </section>
       <div id="sp-messages" class="sp-messages" aria-label="Conversation"></div>
-      <button type="button" id="sp-jump-latest" class="sp-jump-latest" hidden>Jump to latest</button>
     </main>
 
-    <form id="sp-form" class="sp-composer" autocomplete="off">
-      <label class="sp-sr" for="sp-input">Ask about your UK tax situation</label>
-      <textarea id="sp-input" rows="1" placeholder="Ask about your UK tax situation…" maxlength="2000" enterkeyhint="send"></textarea>
-      <button type="submit" id="sp-send" class="sp-send">Send</button>
-    </form>
-    <p class="sp-foot">
-      SIMBA is AI-powered — general UK tax information only.
-      <a id="sp-workspace" href="#">Open full workspace</a>
-    </p>
+    <footer class="sp-footer-dock" id="sp-footer-dock">
+      <form id="sp-form" class="sp-composer" autocomplete="off">
+        <div class="sp-email-row" id="sp-email-row">
+          <label class="sp-sr" for="sp-email">Email (optional)</label>
+          <input id="sp-email" type="email" name="email" autocomplete="email" maxlength="200" placeholder="Email (optional)" />
+        </div>
+        <div class="sp-composer-row">
+          <label class="sp-sr" for="sp-input">Ask about your UK tax situation</label>
+          <textarea id="sp-input" rows="1" placeholder="Ask about your UK tax situation…" maxlength="2000" enterkeyhint="send"></textarea>
+          <button type="submit" id="sp-send" class="sp-send" disabled title="Please type your question">Send</button>
+        </div>
+      </form>
+
+      <nav class="sp-service-cards" aria-label="Contact TaxSimba">
+        <a class="sp-svc" href="https://wa.me/442080874308" target="_blank" rel="noopener noreferrer">
+          <span class="sp-svc-title">WhatsApp</span>
+          <span class="sp-svc-sub">Message Us</span>
+        </a>
+        <a class="sp-svc" href="https://www.taxsimba.co.uk/contact-us" target="_blank" rel="noopener noreferrer">
+          <span class="sp-svc-title">Enquiry</span>
+          <span class="sp-svc-sub">Send a Request</span>
+        </a>
+        <a class="sp-svc" href="https://www.taxsimba.co.uk/tax-consultation-advice" target="_blank" rel="noopener noreferrer">
+          <span class="sp-svc-title">Book Advice</span>
+          <span class="sp-svc-sub">Consultation</span>
+        </a>
+      </nav>
+      <p class="sp-foot">SIMBA is AI-powered — general UK tax information only. Not an HMRC representative.</p>
+    </footer>
   </div>
   <script src="/widget/js/chat-panel.js" defer></script>
 </body>

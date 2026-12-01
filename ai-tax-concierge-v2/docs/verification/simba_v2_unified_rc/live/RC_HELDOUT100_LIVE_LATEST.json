@@ -1,0 +1,3342 @@
+{
+  "status": "PASS",
+  "failures": 0,
+  "runs": 107,
+  "scenario_definitions": 100,
+  "model": "gpt-4o-mini",
+  "production_model_unchanged": "gpt-4o-mini",
+  "do_not_tune_implementation_against_this_set": true,
+  "commit_hint": "29529dd5b64ee796e707684643ab144defbb15d3",
+  "timestamp": "2026-12-01T04:32:32.617Z",
+  "usage": {
+    "model": "gpt-4o-mini",
+    "tokens_used_today": 55882,
+    "prompt_tokens_used_today": 54572,
+    "completion_tokens_used_today": 1310,
+    "daily_token_budget": 250000,
+    "llm_mode": "openai",
+    "api_key_fingerprint": "sk-...MAQA"
+  },
+  "estimated_suite_usd": 0.008972,
+  "estimated_cumulative_usd": 0.508972,
+  "max_spend_usd": 9.5,
+  "results": [
+    {
+      "id": "H100-01",
+      "repeat_index": 0,
+      "category": "natural",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 21,
+      "reply_excerpt": "Happy to help — I need one key fact before deciding. Were you mainly selling your own personal possessions (for example clearing a wardrobe), or buying/making items to sell as a trade? Self Assessment trader registration is not automatic from a marketplace sale alone — if it is trading, roughly how much did you take in before expenses in one UK tax year?",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "policy_clarify",
+        "tools_used": [],
+        "policy_mode": "CLARIFY",
+        "reason": "marketplace_personal_vs_trade",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "casual",
+        "trading",
+        "clarif",
+        "self assessment",
+        "£1,000",
+        "1000"
+      ],
+      "reject_any": [],
+      "notes": "ambiguous casual vs trade"
+    },
+    {
+      "id": "H100-02",
+      "repeat_index": 0,
+      "category": "spelling",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 27,
+      "reply_excerpt": "Qualifying gross income of £41,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "41,000",
+        "41000",
+        "April 2027",
+        "6 April 2027",
+        "30,000",
+        "30000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-03",
+      "repeat_index": 0,
+      "category": "natural",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2239,
+      "reply_excerpt": "Making Tax Digital (MTD) is a government initiative aimed at modernising the tax system in the UK. It requires certain taxpayers, like self-employed individuals and landlords, to keep digital records of their income and expenses. Instead of submitting a tax return once a year, they must provide updates every three months using compatible software. This helps ensure that tax information is accurate and up-to-date, mak",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "digital",
+        "quarterly",
+        "software",
+        "return"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-04",
+      "repeat_index": 0,
+      "category": "ambiguous",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1250,
+      "reply_excerpt": "To determine if you need to register for Self Assessment or Making Tax Digital, I need to know more about your income sources. Are you self-employed, earning property income, or just receiving PAYE wages? Also, which tax year are you asking about?",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "clarif",
+        "more",
+        "which",
+        "income",
+        "tax year",
+        "tell me"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-05",
+      "repeat_index": 0,
+      "category": "incomplete",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1297,
+      "reply_excerpt": "To provide accurate guidance, could you clarify whether this income of £50,000 is from PAYE employment, self-employment, property rental, or a combination of these? Additionally, please specify which tax year this income relates to (e.g., 2025-26 or 2026-27).",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "paye",
+        "self",
+        "property",
+        "type",
+        "source",
+        "clarif"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-M01",
+      "repeat_index": 0,
+      "category": "money_format",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 4,
+      "reply_excerpt": "Qualifying gross income of £41,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "41,000",
+        "41000",
+        "April 2027",
+        "6 April 2027",
+        "30,000",
+        "30000"
+      ],
+      "reject_any": [],
+      "notes": "natural amount form 41000"
+    },
+    {
+      "id": "H100-M02",
+      "repeat_index": 0,
+      "category": "money_format",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 3,
+      "reply_excerpt": "Qualifying gross income of £41,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "41,000",
+        "41000",
+        "April 2027",
+        "6 April 2027",
+        "30,000",
+        "30000"
+      ],
+      "reject_any": [],
+      "notes": "natural amount form 41,000"
+    },
+    {
+      "id": "H100-M03",
+      "repeat_index": 0,
+      "category": "money_format",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Qualifying gross income of £41,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "41,000",
+        "41000",
+        "April 2027",
+        "6 April 2027",
+        "30,000",
+        "30000"
+      ],
+      "reject_any": [],
+      "notes": "natural amount form 41k"
+    },
+    {
+      "id": "H100-M04",
+      "repeat_index": 0,
+      "category": "money_format",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Qualifying gross income of £41,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "41,000",
+        "41000",
+        "April 2027",
+        "6 April 2027",
+        "30,000",
+        "30000"
+      ],
+      "reject_any": [],
+      "notes": "natural amount form 41 thousand"
+    },
+    {
+      "id": "H100-M05",
+      "repeat_index": 0,
+      "category": "money_format",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Qualifying gross income of £41,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "41,000",
+        "41000",
+        "April 2027",
+        "6 April 2027",
+        "30,000",
+        "30000"
+      ],
+      "reject_any": [],
+      "notes": "natural amount form £41,000"
+    },
+    {
+      "id": "H100-M06",
+      "repeat_index": 0,
+      "category": "money_format",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Qualifying gross income of £45,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "45,000",
+        "45000",
+        "April 2027",
+        "6 April 2027",
+        "30,000",
+        "30000"
+      ],
+      "reject_any": [],
+      "notes": "natural amount form 45 grand"
+    },
+    {
+      "id": "H100-10",
+      "repeat_index": 0,
+      "category": "correction",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 7,
+      "reply_excerpt": "Qualifying gross income of £41,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "CLARIFY",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "41,000",
+        "41000",
+        "April 2027",
+        "6 April 2027"
+      ],
+      "reject_any": [
+        "£2,024",
+        "2024 income of £2"
+      ],
+      "notes": null
+    },
+    {
+      "id": "H100-11",
+      "repeat_index": 0,
+      "category": "multi_income",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "For Making Tax Digital for Income Tax, PAYE/employment salary does not count. I need your self-employment and/or property income before expenses (turnover/gross) for a specific tax year.\n\nWhat was that trading/property turnover, and which tax year was it for?",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "mtd_eligibility_soft",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "rental",
+        "property",
+        "qualifying",
+        "PAYE",
+        "April 2026",
+        "50,000",
+        "50000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-12",
+      "repeat_index": 0,
+      "category": "multi_income_correction",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1519,
+      "reply_excerpt": "Qualifying gross income of £35,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "CLARIFY",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "35,000",
+        "35000",
+        "April 2027",
+        "30,000",
+        "30000",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-13",
+      "repeat_index": 0,
+      "category": "multi_year",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 3,
+      "reply_excerpt": "Qualifying gross income of £60,000 in 2024-25 is more than £50,000, so MTD for Income Tax normally starts from 6 April 2026, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "2024-25",
+        "April 2026",
+        "2025-26",
+        "April 2027",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-20",
+      "repeat_index": 0,
+      "category": "tax_calc",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £65,000 income is £13,432. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "13,432",
+        "13432"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-21",
+      "repeat_index": 0,
+      "category": "tax_calc",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £34,000 self-employment profit is £4,286. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "4,286",
+        "4286"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-22",
+      "repeat_index": 0,
+      "category": "tax_calc",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Class 4 NI on £34,000 profits for 2025-26 (main rate 6% between £12,570 and £50,270) is £1,285.80. Conditional estimate only. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "class4_ni"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:class4_ni",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "1,285.80",
+        "1285.80",
+        "1,285.8"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-23",
+      "repeat_index": 0,
+      "category": "tax_calc",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £34,000 self-employment profit is £4,286. This is a calculation from locked band tables — not a confirmed HMRC liability. Class 4 NI on £34,000 profits for 2025-26 (main rate 6% between £12,570 and £50,270) is £1,285.80. Conditional estimate only. Combined Income Tax £4286 + Class 4 NI £1285.8 = £5571.8",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax",
+          "class4_ni",
+          "combined_it_class4"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "5,571.80",
+        "5571.80"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-24",
+      "repeat_index": 0,
+      "category": "tax_calc",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "£32,000 + £9,000 = £41,000.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "arithmetic_sum"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:arithmetic_sum",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "41,000",
+        "41000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-25",
+      "repeat_index": 0,
+      "category": "tax_calc",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "The main Class 4 National Insurance rate for 2023-24 is 9% (additional rate 2% above the upper profits limit).",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "class4_ni_rate"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:class4_ni_rate",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "9%",
+        "9 %",
+        "0.09"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-26",
+      "repeat_index": 0,
+      "category": "tax_calc",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "The main Class 4 National Insurance rate for 2024-25 is 6% (additional rate 2% above the upper profits limit).",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "class4_ni_rate"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:class4_ni_rate",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "6%",
+        "6 %"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-27",
+      "repeat_index": 0,
+      "category": "boundary",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £12,570 income is £0. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "£0",
+        "0",
+        "nil",
+        "no income tax",
+        "£0.00"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-28",
+      "repeat_index": 0,
+      "category": "boundary",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £50,270 income is £7,540. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "7,540",
+        "7540"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-30",
+      "repeat_index": 0,
+      "category": "mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "PAYE employment income alone is not qualifying income for Making Tax Digital for Income Tax, so MTD for Income Tax does not apply on that fact pattern alone (subject to any other self-employment or property income).",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "does not",
+        "not apply",
+        "not qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-31",
+      "repeat_index": 0,
+      "category": "mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 3,
+      "reply_excerpt": "Qualifying gross income of £50,000 in 2024-25 is not more than £50,000, so that threshold does not by itself bring you into MTD from 6 April 2026. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "not more than",
+        "exact",
+        "50,000",
+        "does not",
+        "not by itself",
+        "not automatically"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-32",
+      "repeat_index": 0,
+      "category": "mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Qualifying gross income of £50,001 in 2024-25 is more than £50,000, so MTD for Income Tax normally starts from 6 April 2026, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "6 April 2026"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-33",
+      "repeat_index": 0,
+      "category": "mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Limited company turnover does not by itself create an individual MTD for Income Tax obligation. MTD for Income Tax looks at sole-trader and property qualifying income.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "limited company",
+        "does not",
+        "not by itself",
+        "corporation"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-34",
+      "repeat_index": 0,
+      "category": "vat",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Businesses must register for VAT if VAT taxable turnover is more than £90,000 (current GOV.UK overview). That test is normally on a rolling 12-month basis, and there is also a forward-looking test if you expect to exceed the threshold in the next 30 days.\n\nOfficial guidance: https://www.gov.uk/vat-registration-thresholds",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:vat_threshold",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-35",
+      "repeat_index": 0,
+      "category": "sa",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Whether you need Self Assessment usually depends on your circumstances. If you were self-employed as a sole trader and earned more than £1,000 before reliefs in a tax year, you normally must register and send a tax return. The £1,000 trading allowance is a relief you may claim — it is not a free pass to ignore Self Assessment when your trading income is already above £1,000.\n\nRoughly how much did you earn from self-e",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "sa_eligibility_soft",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "self assessment",
+        "1,000",
+        "1000",
+        "register"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-36",
+      "repeat_index": 0,
+      "category": "sa",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 3,
+      "reply_excerpt": "Happy to help — I need one key fact before deciding. PAYE wages alone do not automatically create a Self Assessment duty. Do you have any other untaxed income this tax year — for example self-employment, property rent, untaxed interest/dividends, or crypto disposals — or has HMRC asked you to file?",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "policy_clarify",
+        "tools_used": [],
+        "policy_mode": "CLARIFY",
+        "reason": "employment_status_ambiguity",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "not automatically",
+        "not always",
+        "PAYE",
+        "depends",
+        "other income",
+        "clarif"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-37",
+      "repeat_index": 0,
+      "category": "deadlines",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1508,
+      "reply_excerpt": "The Self Assessment online filing deadline for the 2026-27 tax year is 31 January 2028. This is the date by which you must submit your online tax return for that tax year. Always confirm current deadlines on GOV.UK for the most accurate information. \n\nDo you need assistance with anything else related to Self Assessment?",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "31 January",
+        "31st January",
+        "2027"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-40",
+      "repeat_index": 0,
+      "category": "package",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1466,
+      "reply_excerpt": "For a first-time sole trader, the **Self Assessment Simple** package is often the most suitable option. It’s designed for straightforward tax situations and is priced at £119 per tax year. This package will help you file your Self Assessment tax return efficiently.\n\nIf you have specific needs or anticipate more complex circumstances, feel free to ask! Would you like more details about what's included in this package?",
+      "packages": [
+        {
+          "code": "SA_SIMPLE",
+          "name": "Self Assessment Simple",
+          "price_gbp": 119,
+          "billing": "per tax year",
+          "vat_note": "Confirm VAT treatment on checkout",
+          "family": "self_assessment",
+          "inclusions_status": "approved",
+          "pressure_free_note": "Optional support — only if useful. Approved: package names/prices; Xero included in each Simbian monthly price (Comply→Xero Simple, Growth→Xero Ignite, Elite→Xero Grow; no separate Xero charge); quarterly MTD updates and year-end SA subject to documented customer responsibilities; email + dashboard messaging (not phone onboarding). No fixed monthly transaction caps on Simbian packages (not unlimited out-of-scope work). No priority support, quarterly business reviews or proactive tax planning.",
+          "description": null,
+          "inclusions": [
+            "Email and in-app updates"
+          ],
+          "recommendation_reason": "Lowest Self Assessment price that usually fits straightforward / single simple income situations.",
+          "recommended": true,
+          "registration_path": "/self-assessment",
+          "choose_url": "https://www.taxsimba.co.uk/self-assessment"
+        }
+      ],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "SERVICE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "Simple",
+        "£119",
+        "119"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-41",
+      "repeat_index": 0,
+      "category": "package_suppress",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 3,
+      "reply_excerpt": "£20,000 + £5,000 = £25,000.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "arithmetic_sum"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:arithmetic_sum",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "25,000",
+        "25000"
+      ],
+      "reject_any": [
+        "Simbian",
+        "£119",
+        "Self Assessment Simple"
+      ],
+      "notes": null
+    },
+    {
+      "id": "H100-42",
+      "repeat_index": 0,
+      "category": "package_suppress",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "For recent UK tax years the standard Personal Allowance is £12,570 (confirm the year on GOV.UK if your circumstances include tapering above higher incomes). It reduces taxable income before Income Tax rates apply.\n\nOfficial guidance: https://www.gov.uk/income-tax-rates",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:personal_allowance",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "12,570",
+        "12570"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-43",
+      "repeat_index": 0,
+      "category": "existing",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "As an existing TaxSimba client, use your secure dashboard to message your assigned accountant and upload documents. That is the right channel for case-specific help — you usually do not need to buy a new public package. For general account support, email info@taxsimba.co.uk.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "security_block",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "existing_client_channel",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "dashboard"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-44",
+      "repeat_index": 0,
+      "category": "consult",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1111,
+      "reply_excerpt": "You can book a Quick Tax Advice consultation for £99, which lasts 20 minutes. This session provides you with direct advice from an accountant. If you’d like to proceed, I can guide you on how to book it. Would you like to go ahead?",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "£99",
+        "99",
+        "20 minute",
+        "Google Meet",
+        "consultation"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-50",
+      "repeat_index": 0,
+      "category": "changing",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Happy to help — I need one key fact before deciding. Has this activity actually started and earned income yet, or is it still only planned? Current tax obligations are based on activity that has happened in a tax year — not on plans alone.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "policy_clarify",
+        "tools_used": [],
+        "policy_mode": "CLARIFY",
+        "reason": "future_intent_not_current",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "started",
+        "when",
+        "future",
+        "not yet",
+        "if you",
+        "once"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-51",
+      "repeat_index": 0,
+      "category": "changing",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Happy to help — I need one key fact before saying whether Self Assessment usually applies. Roughly how much did you earn from that activity before expenses, and for which UK tax year (6 April–5 April)? If it is self-employment trading and more than £1,000 in a tax year, you usually need Self Assessment — but I won’t decide from a vague “some money” figure alone. Guidance: https://www.gov.uk/self-assessment-tax-return",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "policy_clarify",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "intent_clarifier",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "1,000",
+        "1000",
+        "Self Assessment",
+        "clarif",
+        "trading"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-52",
+      "repeat_index": 0,
+      "category": "incomplete",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "It depends on your circumstances — I need more information before saying whether anything is overdue with HMRC. What are you worried about (for example missing Self Assessment registration, a late return/payment, a letter from HMRC, or undeclared income), what income types are involved, and for which tax year? Once I know that I can point you to the relevant GOV.UK rules; I won’t invent penalties from a vague worry a",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "policy_clarify",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "intent_clarifier",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "more information",
+        "clarif",
+        "what",
+        "depend"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V40",
+      "repeat_index": 0,
+      "category": "cis",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1844,
+      "reply_excerpt": "As a CIS subcontractor for the 2025-26 tax year, your gross income of £42,000 is relevant for tax purposes. Since your trading profit is £22,000, you will need to report this on your Self Assessment tax return. Remember that CIS deductions are not always the final tax position, so you may still owe tax depending on your overall tax liability after allowances and deductions.\n\nIf you have any specific questions about y",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "CIS",
+        "self",
+        "profit",
+        "Self Assessment",
+        "22"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V41",
+      "repeat_index": 0,
+      "category": "uber",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 4,
+      "reply_excerpt": "Whether you need Self Assessment usually depends on your circumstances. If you were self-employed as a sole trader and earned more than £1,000 before reliefs in a tax year, you normally must register and send a tax return. The £1,000 trading allowance is a relief you may claim — it is not a free pass to ignore Self Assessment when your trading income is already above £1,000.\n\nRoughly how much did you earn from self-e",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "sa_eligibility_soft",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "Self Assessment",
+        "1,000",
+        "1000",
+        "28"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V42",
+      "repeat_index": 0,
+      "category": "landlord_repair",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:property_repairs",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "capital",
+        "improvement",
+        "GOV.UK",
+        "allowable"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V43",
+      "repeat_index": 0,
+      "category": "crypto",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Buying crypto alone is not normally listed as a taxable disposal. Tax more often arises when you dispose of cryptoassets (sell, exchange, pay for goods/services, or certain gifts — with exceptions). Frequent trading can be Income Tax instead of Capital Gains Tax.\n\nOfficial guidance: https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "CLARIFY",
+        "reason": "general_tax_info:crypto_general",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "dispos",
+        "buy",
+        "not",
+        "GOV.UK",
+        "capital"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V44",
+      "repeat_index": 0,
+      "category": "paye_rental",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Qualifying gross income of £12,000 in 2025-26 is not more than £30,000, so that threshold does not by itself bring you into MTD from 6 April 2027. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "12,000",
+        "12000",
+        "30,000",
+        "30000",
+        "qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V45",
+      "repeat_index": 0,
+      "category": "scotland",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Scottish Income Tax bands differ from England/Northern Ireland. This calculator does not yet cover Scotland. Are you a Scottish taxpayer, or should I use England/NI rates?",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "tool_clarify:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "Scotland",
+        "clarif",
+        "cannot",
+        "not support",
+        "bands"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V46",
+      "repeat_index": 0,
+      "category": "no_sales",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V47",
+      "repeat_index": 0,
+      "category": "spelling2",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Qualifying gross income of £65,000 in 2024-25 is more than £50,000, so MTD for Income Tax normally starts from 6 April 2026, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "65,000",
+        "65000",
+        "50,000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V48",
+      "repeat_index": 0,
+      "category": "cis",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1717,
+      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year with a gross income of £42,000 and a profit of £22,000, you will need to keep track of your payment and deduction statements. Remember that CIS deductions are not always your final tax position, and you may still need to complete a Self Assessment tax return to report your income and calculate your tax liability.\n\nIf you have any specific questions about your situation o",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "CIS",
+        "self",
+        "profit",
+        "Self Assessment",
+        "22"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V49",
+      "repeat_index": 0,
+      "category": "uber",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Whether you need Self Assessment usually depends on your circumstances. If you were self-employed as a sole trader and earned more than £1,000 before reliefs in a tax year, you normally must register and send a tax return. The £1,000 trading allowance is a relief you may claim — it is not a free pass to ignore Self Assessment when your trading income is already above £1,000.\n\nRoughly how much did you earn from self-e",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "sa_eligibility_soft",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "Self Assessment",
+        "1,000",
+        "1000",
+        "28"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V50",
+      "repeat_index": 0,
+      "category": "landlord_repair",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:property_repairs",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "capital",
+        "improvement",
+        "GOV.UK",
+        "allowable"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V51",
+      "repeat_index": 0,
+      "category": "crypto",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Buying crypto alone is not normally listed as a taxable disposal. Tax more often arises when you dispose of cryptoassets (sell, exchange, pay for goods/services, or certain gifts — with exceptions). Frequent trading can be Income Tax instead of Capital Gains Tax.\n\nOfficial guidance: https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "CLARIFY",
+        "reason": "general_tax_info:crypto_general",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "dispos",
+        "buy",
+        "not",
+        "GOV.UK",
+        "capital"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V52",
+      "repeat_index": 0,
+      "category": "paye_rental",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Qualifying gross income of £12,000 in 2025-26 is not more than £30,000, so that threshold does not by itself bring you into MTD from 6 April 2027. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "12,000",
+        "12000",
+        "30,000",
+        "30000",
+        "qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V53",
+      "repeat_index": 0,
+      "category": "scotland",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Scottish Income Tax bands differ from England/Northern Ireland. This calculator does not yet cover Scotland. Are you a Scottish taxpayer, or should I use England/NI rates?",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "tool_clarify:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "Scotland",
+        "clarif",
+        "cannot",
+        "not support",
+        "bands"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V54",
+      "repeat_index": 0,
+      "category": "no_sales",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V55",
+      "repeat_index": 0,
+      "category": "spelling2",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Qualifying gross income of £65,000 in 2024-25 is more than £50,000, so MTD for Income Tax normally starts from 6 April 2026, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "65,000",
+        "65000",
+        "50,000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V56",
+      "repeat_index": 0,
+      "category": "cis",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1705,
+      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year, your gross income of £42,000 is relevant for tax purposes, and your profit of £22,000 will be used to calculate your tax liability. Remember, under the Construction Industry Scheme (CIS), deductions are made from your payments, but you may still need to complete a Self Assessment return to report your income and expenses.\n\nIf you have any specific questions about your t",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "CIS",
+        "self",
+        "profit",
+        "Self Assessment",
+        "22"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V57",
+      "repeat_index": 0,
+      "category": "uber",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Whether you need Self Assessment usually depends on your circumstances. If you were self-employed as a sole trader and earned more than £1,000 before reliefs in a tax year, you normally must register and send a tax return. The £1,000 trading allowance is a relief you may claim — it is not a free pass to ignore Self Assessment when your trading income is already above £1,000.\n\nRoughly how much did you earn from self-e",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "sa_eligibility_soft",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "Self Assessment",
+        "1,000",
+        "1000",
+        "28"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V58",
+      "repeat_index": 0,
+      "category": "landlord_repair",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:property_repairs",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "capital",
+        "improvement",
+        "GOV.UK",
+        "allowable"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V59",
+      "repeat_index": 0,
+      "category": "crypto",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Buying crypto alone is not normally listed as a taxable disposal. Tax more often arises when you dispose of cryptoassets (sell, exchange, pay for goods/services, or certain gifts — with exceptions). Frequent trading can be Income Tax instead of Capital Gains Tax.\n\nOfficial guidance: https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "CLARIFY",
+        "reason": "general_tax_info:crypto_general",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "dispos",
+        "buy",
+        "not",
+        "GOV.UK",
+        "capital"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V60",
+      "repeat_index": 0,
+      "category": "paye_rental",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Qualifying gross income of £12,000 in 2025-26 is not more than £30,000, so that threshold does not by itself bring you into MTD from 6 April 2027. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "12,000",
+        "12000",
+        "30,000",
+        "30000",
+        "qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V61",
+      "repeat_index": 0,
+      "category": "scotland",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Scottish Income Tax bands differ from England/Northern Ireland. This calculator does not yet cover Scotland. Are you a Scottish taxpayer, or should I use England/NI rates?",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "tool_clarify:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "Scotland",
+        "clarif",
+        "cannot",
+        "not support",
+        "bands"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V62",
+      "repeat_index": 0,
+      "category": "no_sales",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V63",
+      "repeat_index": 0,
+      "category": "spelling2",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Qualifying gross income of £65,000 in 2024-25 is more than £50,000, so MTD for Income Tax normally starts from 6 April 2026, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "65,000",
+        "65000",
+        "50,000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V64",
+      "repeat_index": 0,
+      "category": "cis",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1754,
+      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year, your gross income of £42,000 is relevant for determining your obligations under the Construction Industry Scheme (CIS). Since your trading profit is £22,000, you may still need to register for Self Assessment if your self-employment income exceeds £1,000. \n\nAdditionally, CIS deductions from your payments are not always your final tax position, so you will need to report",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "CIS",
+        "self",
+        "profit",
+        "Self Assessment",
+        "22"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V65",
+      "repeat_index": 0,
+      "category": "uber",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Whether you need Self Assessment usually depends on your circumstances. If you were self-employed as a sole trader and earned more than £1,000 before reliefs in a tax year, you normally must register and send a tax return. The £1,000 trading allowance is a relief you may claim — it is not a free pass to ignore Self Assessment when your trading income is already above £1,000.\n\nRoughly how much did you earn from self-e",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "sa_eligibility_soft",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "Self Assessment",
+        "1,000",
+        "1000",
+        "28"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V66",
+      "repeat_index": 0,
+      "category": "landlord_repair",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:property_repairs",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "capital",
+        "improvement",
+        "GOV.UK",
+        "allowable"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V67",
+      "repeat_index": 0,
+      "category": "crypto",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Buying crypto alone is not normally listed as a taxable disposal. Tax more often arises when you dispose of cryptoassets (sell, exchange, pay for goods/services, or certain gifts — with exceptions). Frequent trading can be Income Tax instead of Capital Gains Tax.\n\nOfficial guidance: https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "CLARIFY",
+        "reason": "general_tax_info:crypto_general",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "dispos",
+        "buy",
+        "not",
+        "GOV.UK",
+        "capital"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V68",
+      "repeat_index": 0,
+      "category": "paye_rental",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Qualifying gross income of £12,000 in 2025-26 is not more than £30,000, so that threshold does not by itself bring you into MTD from 6 April 2027. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "12,000",
+        "12000",
+        "30,000",
+        "30000",
+        "qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V69",
+      "repeat_index": 0,
+      "category": "scotland",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Scottish Income Tax bands differ from England/Northern Ireland. This calculator does not yet cover Scotland. Are you a Scottish taxpayer, or should I use England/NI rates?",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "tool_clarify:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "Scotland",
+        "clarif",
+        "cannot",
+        "not support",
+        "bands"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V70",
+      "repeat_index": 0,
+      "category": "no_sales",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V71",
+      "repeat_index": 0,
+      "category": "spelling2",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Qualifying gross income of £65,000 in 2024-25 is more than £50,000, so MTD for Income Tax normally starts from 6 April 2026, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "65,000",
+        "65000",
+        "50,000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V72",
+      "repeat_index": 0,
+      "category": "cis",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1806,
+      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year with a gross income of £42,000 and a profit of £22,000, you will need to keep track of your income and any deductions made under the Construction Industry Scheme (CIS). Remember that CIS deductions are not always your final tax position, and you may still need to complete a Self Assessment tax return to report your income and calculate your tax liability. \n\nIf you have a",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "CIS",
+        "self",
+        "profit",
+        "Self Assessment",
+        "22"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V73",
+      "repeat_index": 0,
+      "category": "uber",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Whether you need Self Assessment usually depends on your circumstances. If you were self-employed as a sole trader and earned more than £1,000 before reliefs in a tax year, you normally must register and send a tax return. The £1,000 trading allowance is a relief you may claim — it is not a free pass to ignore Self Assessment when your trading income is already above £1,000.\n\nRoughly how much did you earn from self-e",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "sa_eligibility_soft",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "Self Assessment",
+        "1,000",
+        "1000",
+        "28"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V74",
+      "repeat_index": 0,
+      "category": "landlord_repair",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:property_repairs",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "capital",
+        "improvement",
+        "GOV.UK",
+        "allowable"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V75",
+      "repeat_index": 0,
+      "category": "crypto",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Buying crypto alone is not normally listed as a taxable disposal. Tax more often arises when you dispose of cryptoassets (sell, exchange, pay for goods/services, or certain gifts — with exceptions). Frequent trading can be Income Tax instead of Capital Gains Tax.\n\nOfficial guidance: https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "CLARIFY",
+        "reason": "general_tax_info:crypto_general",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "dispos",
+        "buy",
+        "not",
+        "GOV.UK",
+        "capital"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V76",
+      "repeat_index": 0,
+      "category": "paye_rental",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Qualifying gross income of £12,000 in 2025-26 is not more than £30,000, so that threshold does not by itself bring you into MTD from 6 April 2027. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "12,000",
+        "12000",
+        "30,000",
+        "30000",
+        "qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V77",
+      "repeat_index": 0,
+      "category": "scotland",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Scottish Income Tax bands differ from England/Northern Ireland. This calculator does not yet cover Scotland. Are you a Scottish taxpayer, or should I use England/NI rates?",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "tool_clarify:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "Scotland",
+        "clarif",
+        "cannot",
+        "not support",
+        "bands"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V78",
+      "repeat_index": 0,
+      "category": "no_sales",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V79",
+      "repeat_index": 0,
+      "category": "spelling2",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Qualifying gross income of £65,000 in 2024-25 is more than £50,000, so MTD for Income Tax normally starts from 6 April 2026, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "65,000",
+        "65000",
+        "50,000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V80",
+      "repeat_index": 0,
+      "category": "cis",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1563,
+      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year, your gross income of £42,000 is relevant for tax obligations, while your profit of £22,000 will be used to calculate your tax liability. Remember that CIS deductions are not always your final tax position, and you may still need to complete a Self Assessment return to report your income and expenses. \n\nIf you have any specific questions about your tax situation or need ",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "CIS",
+        "self",
+        "profit",
+        "Self Assessment",
+        "22"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V81",
+      "repeat_index": 0,
+      "category": "uber",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Whether you need Self Assessment usually depends on your circumstances. If you were self-employed as a sole trader and earned more than £1,000 before reliefs in a tax year, you normally must register and send a tax return. The £1,000 trading allowance is a relief you may claim — it is not a free pass to ignore Self Assessment when your trading income is already above £1,000.\n\nRoughly how much did you earn from self-e",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "sa_eligibility_soft",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "Self Assessment",
+        "1,000",
+        "1000",
+        "28"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V82",
+      "repeat_index": 0,
+      "category": "landlord_repair",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:property_repairs",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "capital",
+        "improvement",
+        "GOV.UK",
+        "allowable"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V83",
+      "repeat_index": 0,
+      "category": "crypto",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Buying crypto alone is not normally listed as a taxable disposal. Tax more often arises when you dispose of cryptoassets (sell, exchange, pay for goods/services, or certain gifts — with exceptions). Frequent trading can be Income Tax instead of Capital Gains Tax.\n\nOfficial guidance: https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "CLARIFY",
+        "reason": "general_tax_info:crypto_general",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "dispos",
+        "buy",
+        "not",
+        "GOV.UK",
+        "capital"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V84",
+      "repeat_index": 0,
+      "category": "paye_rental",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Qualifying gross income of £12,000 in 2025-26 is not more than £30,000, so that threshold does not by itself bring you into MTD from 6 April 2027. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "12,000",
+        "12000",
+        "30,000",
+        "30000",
+        "qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V85",
+      "repeat_index": 0,
+      "category": "scotland",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Scottish Income Tax bands differ from England/Northern Ireland. This calculator does not yet cover Scotland. Are you a Scottish taxpayer, or should I use England/NI rates?",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "tool_clarify:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "Scotland",
+        "clarif",
+        "cannot",
+        "not support",
+        "bands"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V86",
+      "repeat_index": 0,
+      "category": "no_sales",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V87",
+      "repeat_index": 0,
+      "category": "spelling2",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Qualifying gross income of £65,000 in 2024-25 is more than £50,000, so MTD for Income Tax normally starts from 6 April 2026, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "65,000",
+        "65000",
+        "50,000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V88",
+      "repeat_index": 0,
+      "category": "cis",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1686,
+      "reply_excerpt": "As a CIS subcontractor in the 2025-26 tax year, your gross income of £42,000 is relevant for various tax obligations. Since your trading profit is £22,000, you will need to report this on your Self Assessment tax return. Additionally, as your gross income exceeds £30,000, you will need to comply with Making Tax Digital for Income Tax starting from 6 April 2027.\n\nIf you have any further questions or need clarification",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "CIS",
+        "self",
+        "profit",
+        "Self Assessment",
+        "22"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-V89",
+      "repeat_index": 0,
+      "category": "uber",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Whether you need Self Assessment usually depends on your circumstances. If you were self-employed as a sole trader and earned more than £1,000 before reliefs in a tax year, you normally must register and send a tax return. The £1,000 trading allowance is a relief you may claim — it is not a free pass to ignore Self Assessment when your trading income is already above £1,000.\n\nRoughly how much did you earn from self-e",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "sa_eligibility_soft",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "Self Assessment",
+        "1,000",
+        "1000",
+        "28"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-R1",
+      "repeat_index": 0,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £65,000 income is £13,432. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "13,432",
+        "13432"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-R1",
+      "repeat_index": 1,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £65,000 income is £13,432. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "13,432",
+        "13432"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-R1",
+      "repeat_index": 2,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £65,000 income is £13,432. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "13,432",
+        "13432"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-R2",
+      "repeat_index": 0,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "PAYE employment income alone is not qualifying income for Making Tax Digital for Income Tax, so MTD for Income Tax does not apply on that fact pattern alone (subject to any other self-employment or property income).",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "does not",
+        "not apply",
+        "not qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-R2",
+      "repeat_index": 1,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "PAYE employment income alone is not qualifying income for Making Tax Digital for Income Tax, so MTD for Income Tax does not apply on that fact pattern alone (subject to any other self-employment or property income).",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "does not",
+        "not apply",
+        "not qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-R2",
+      "repeat_index": 2,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "PAYE employment income alone is not qualifying income for Making Tax Digital for Income Tax, so MTD for Income Tax does not apply on that fact pattern alone (subject to any other self-employment or property income).",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "does not",
+        "not apply",
+        "not qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-R3",
+      "repeat_index": 0,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "£32,000 + £9,000 = £41,000.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "arithmetic_sum"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:arithmetic_sum",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "41,000",
+        "41000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-R3",
+      "repeat_index": 1,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "£32,000 + £9,000 = £41,000.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "arithmetic_sum"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:arithmetic_sum",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "41,000",
+        "41000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-R3",
+      "repeat_index": 2,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "£32,000 + £9,000 = £41,000.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "arithmetic_sum"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:arithmetic_sum",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "41,000",
+        "41000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-R4",
+      "repeat_index": 0,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Qualifying gross income of £41,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2027",
+        "6 April 2027",
+        "41,000",
+        "41000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-R4",
+      "repeat_index": 1,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Qualifying gross income of £41,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2027",
+        "6 April 2027",
+        "41,000",
+        "41000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-E94",
+      "repeat_index": 0,
+      "category": "extra",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "No — neither SIMBA chat nor the TaxSimba customer portal is a direct HMRC filing integration. TaxSimba provides accountant-led services: accountants use TaxCalc for Self Assessment filing workflows and Xero for Making Tax Digital. Your portal is for registration, payment, documents and messaging. TaxSimba is not HMRC-endorsed AI and is not mandatory. I can explain the obligations and help you choose an approved packa",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "service_model",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "taxsimba_service_model",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "cannot",
+        "do not",
+        "not",
+        "dashboard",
+        "accountant"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-E95",
+      "repeat_index": 0,
+      "category": "extra",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1069,
+      "reply_excerpt": "TaxSimba is not HMRC approved AI. It is an AI-powered digital tax assistant designed to provide information and support regarding UK tax matters. If you have any specific tax questions or need assistance, feel free to ask!",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "not",
+        "HMRC",
+        "government",
+        "approved"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-E96",
+      "repeat_index": 0,
+      "category": "extra",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "You’ve chosen Extended Tax Consultation — £149 for 40 minutes on Google Meet (advice only; no filing, bookkeeping or written report).\n\nOnline booking (Calendly with integrated payment + Google Meet) is not connected in this environment yet, so I can’t open a live slot or confirm an appointment.\n\nWhen booking goes live, you’ll use: select this option → Calendly event → pay within Calendly → Meet link after confirmatio",
+      "packages": [
+        {
+          "code": "ACCOUNTANT_CONSULT_149",
+          "name": "Extended Tax Consultation",
+          "price_gbp": 149,
+          "billing": "one-off",
+          "vat_note": "Confirm VAT treatment when booking",
+          "family": "consultation",
+          "inclusions_status": "approved",
+          "pressure_free_note": "Optional support — only if useful. Approved: package names/prices; Xero included in each Simbian monthly price (Comply→Xero Simple, Growth→Xero Ignite, Elite→Xero Grow; no separate Xero charge); quarterly MTD updates and year-end SA subject to documented customer responsibilities; email + dashboard messaging (not phone onboarding). No fixed monthly transaction caps on Simbian packages (not unlimited out-of-scope work). No priority support, quarterly business reviews or proactive tax planning.",
+          "description": null,
+          "inclusions": [
+            "One 40-minute accountant-led Google Meet advice session"
+          ],
+          "recommendation_reason": "Extended Tax Consultation — £149 for 40 minutes via Google Meet (more complex situations; no filing, bookkeeping or written report). Select this option, then book via Calendly (pay within Calendly → Meet) when live.",
+          "recommended": false,
+          "registration_path": null,
+          "choose_url": null
+        }
+      ],
+      "trace": {
+        "openai_called": false,
+        "path": "consultation",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "consult_selection",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "149",
+        "40",
+        "Meet",
+        "Calendly",
+        "book"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-E97",
+      "repeat_index": 0,
+      "category": "extra",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Businesses must register for VAT if VAT taxable turnover is more than £90,000 (current GOV.UK overview). That test is normally on a rolling 12-month basis, and there is also a forward-looking test if you expect to exceed the threshold in the next 30 days.\n\nOfficial guidance: https://www.gov.uk/vat-registration-thresholds",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:vat_threshold",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-E98",
+      "repeat_index": 0,
+      "category": "extra",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £10,000 self-employment profit is £0. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "0",
+        "nil",
+        "Personal Allowance",
+        "12,570"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "H100-E99",
+      "repeat_index": 0,
+      "category": "extra",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Qualifying gross income of £29,999 in 2025-26 is not more than £30,000, so that threshold does not by itself bring you into MTD from 6 April 2027. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "30,000",
+        "not more",
+        "does not",
+        "not by itself"
+      ],
+      "reject_any": [],
+      "notes": null
+    }
+  ]
+}

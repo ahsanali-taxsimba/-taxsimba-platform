@@ -99,6 +99,16 @@ export type KnowledgeFact = {
   superseded_summary?: string | null;
 };
 
+export type ResponseTrace = {
+  openai_called: boolean;
+  path: string;
+  tools_used: string[];
+  policy_mode?: string | null;
+  reason: string;
+  model?: string | null;
+  tool_rounds?: number | null;
+};
+
 export type ChatResponse = {
   session_id: string;
   reply: string;
@@ -118,6 +128,10 @@ export type ChatResponse = {
   llm_mode: "openai" | "mock";
   mock_notice?: string | null;
   created_at?: string;
+  /** Issued once when a new session is bound — store client-side; never log. */
+  session_owner_token?: string | null;
+  /** QA instrumentation — never includes secrets or raw customer PII dumps. */
+  trace?: ResponseTrace | null;
 };
 
 const ChatMessageSchema = z.object({
@@ -212,11 +226,18 @@ export const JourneyAdvanceSchema = z.object({
 });
 
 export const AnalyticsTrackSchema = z.object({
-  session_id: z.string(),
-  event: z.string().regex(/^[a-z0-9_]+$/),
-  meta: z.record(z.unknown()).default({}),
+  session_id: z.string().min(1).max(128),
+  event: z.string().regex(/^[a-z0-9_]{1,64}$/),
+  meta: z
+    .record(z.unknown())
+    .default({})
+    .refine(
+      (m) => Object.keys(m).length <= 12,
+      "meta may contain at most 12 keys",
+    ),
 });
 
 export const SessionDeleteSchema = z.object({
   session_id: z.string(),
+  session_owner_token: z.string().min(32).max(128).optional(),
 });

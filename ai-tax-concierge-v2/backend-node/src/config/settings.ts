@@ -36,11 +36,17 @@ function envOr(
   return fallback;
 }
 
-const DEFAULT_CORS =
+/** Local-only defaults — never applied to staging/production/preview unless explicitly allowed. */
+const DEFAULT_DEV_CORS =
   "http://localhost:3000,http://127.0.0.1:3000," +
   "http://localhost:8090,http://127.0.0.1:8090," +
-  "http://localhost:8091,http://127.0.0.1:8091," +
-  "null";
+  "http://localhost:8091,http://127.0.0.1:8091";
+
+function parseBoolEnv(value: unknown): boolean {
+  if (typeof value === "boolean") return value;
+  if (value === null || value === undefined || value === "") return false;
+  return ["1", "true", "yes", "on"].includes(String(value).trim().toLowerCase());
+}
 
 export class Settings {
   readonly openaiApiKey: string;
@@ -70,19 +76,27 @@ export class Settings {
       "https://www.taxsimba.co.uk",
       overrides,
     );
-    let cors = envOr("CONCIERGE_CORS_ORIGINS", DEFAULT_CORS, overrides);
-    // Never allow wildcard CORS in staging/production.
-    if (
-      (this.conciergeEnv === "staging" || this.conciergeEnv === "production") &&
-      cors.split(",").some((o) => o.trim() === "*")
-    ) {
-      cors = cors
-        .split(",")
-        .map((o) => o.trim())
-        .filter((o) => o && o !== "*")
-        .join(",");
-      if (!cors) cors = this.websiteBaseUrl;
-    }
+    const allowDevCors = parseBoolEnv(
+      process.env.CONCIERGE_ALLOW_DEV_CORS ??
+        (this.conciergeEnv === "development" ? "true" : "false"),
+    );
+    const defaultCors =
+      this.isExternallyAccessibleEnv(this.conciergeEnv) || !allowDevCors
+        ? this.websiteBaseUrl
+        : DEFAULT_DEV_CORS;
+    let cors = envOr("CONCIERGE_CORS_ORIGINS", defaultCors, overrides);
+    // Strip opaque null origin and wildcards outside explicit local development.
+    cors = cors
+      .split(",")
+      .map((o) => o.trim())
+      .filter((o) => {
+        if (!o) return false;
+        if (o === "null") return allowDevCors && this.conciergeEnv === "development";
+        if (o === "*") return false;
+        return true;
+      })
+      .join(",");
+    if (!cors) cors = this.websiteBaseUrl;
     this.conciergeCorsOrigins = cors;
     this.conciergeLogLevel = envOr("CONCIERGE_LOG_LEVEL", "INFO", overrides);
     const forceRaw =
@@ -134,8 +148,22 @@ export class Settings {
     return !Boolean(this.openaiApiKey.trim());
   }
 
+  private isExternallyAccessibleEnv(env: string): boolean {
+    return (
+      env === "staging" ||
+      env === "production" ||
+      env === "preview" ||
+      parseBoolEnv(process.env.SIMBA_PUBLISHED_PREVIEW)
+    );
+  }
+
   get isProductionLike(): boolean {
-    return this.conciergeEnv === "staging" || this.conciergeEnv === "production";
+    return (
+      this.conciergeEnv === "staging" ||
+      this.conciergeEnv === "production" ||
+      this.conciergeEnv === "preview" ||
+      parseBoolEnv(process.env.SIMBA_PUBLISHED_PREVIEW)
+    );
   }
 
   safePublicConfig(): Record<string, unknown> {

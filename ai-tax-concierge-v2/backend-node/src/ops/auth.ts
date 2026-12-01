@@ -1,9 +1,21 @@
 /** Ops-route auth — staging/admin token only; never expose in bootstrap. */
 
+import { timingSafeEqual } from "node:crypto";
 import type { Request, Response, NextFunction } from "express";
 
 export function opsTokenConfigured(): boolean {
   return Boolean(process.env.CONCIERGE_OPS_TOKEN?.trim());
+}
+
+function tokensEqual(a: string, b: string): boolean {
+  const ba = Buffer.from(a, "utf8");
+  const bb = Buffer.from(b, "utf8");
+  if (ba.length !== bb.length) {
+    // Constant-time-ish reject for length mismatch (compare against self).
+    timingSafeEqual(ba, ba);
+    return false;
+  }
+  return timingSafeEqual(ba, bb);
 }
 
 export function requireOpsToken(req: Request, res: Response, next: NextFunction): void {
@@ -21,7 +33,7 @@ export function requireOpsToken(req: Request, res: Response, next: NextFunction)
   }
   // Header only — never accept ops tokens via query string (leak risk in logs/URLs).
   const provided = String(req.header("x-concierge-ops-token") || "").trim();
-  if (!provided || provided !== expected) {
+  if (!provided || !tokensEqual(provided, expected)) {
     res.status(401).json({
       error: {
         code: "unauthorized",

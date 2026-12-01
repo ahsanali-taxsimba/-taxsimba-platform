@@ -845,15 +845,25 @@ export function answerMtdEligibility(
     /(qualifying income|turnover|gross income).{0,48}(was|is|of)|was (more than|over|above)|i (earn|made|have|got)|my (qi|qualifying|turnover|income)/i.test(
       lowerMsg,
     );
-  if (
+  // General MTD overview: start dates / thresholds / phases without a personal figure.
+  // Answer the published bands first; only ask for QI when personal eligibility is sought.
+  const generalOverviewAsk =
+    !personalQiStatement &&
+    /(threshold|start dates?|introduction dates?|phases?|bands?|remind me|what about the|when (do|does|did) .{0,40}start|tell me .{0,40}(mtd|making tax digital))/i.test(
+      lowerMsg,
+    ) &&
+    !/(£\s*[\d,]|\b\d{2,3}\s*k\b).{0,40}(2024|2025|2026|my |i (earn|made|have))/i.test(
+      lowerMsg,
+    );
+  const namedBandAsk =
     !personalQiStatement &&
     /(threshold|start date|remind me|what about the|when (do|does|did) .{0,40}start)/i.test(
       lowerMsg,
     ) &&
     /(april 202[6-9]|£\s*20,?000|£\s*30,?000|£\s*50,?000|20k|30k|50k)/i.test(
       lowerMsg,
-    )
-  ) {
+    );
+  if (generalOverviewAsk || namedBandAsk) {
     const lines = MTD_BANDS.map(
       (b) =>
         `• more than £${b.threshold_gbp.toLocaleString("en-GB")} in ${b.basis_tax_year} → from ${b.commencement}`,
@@ -870,7 +880,8 @@ export function answerMtdEligibility(
       customer_reply:
         "Making Tax Digital for Income Tax uses published bands of qualifying income (self-employment and property turnover before expenses, not PAYE salary):\n" +
         lines.join("\n") +
-        "\n\nSo the £20,000 band uses basis year 2026-27 and starts from 6 April 2028; the £30,000 band starts 6 April 2027; the £50,000 band starts 6 April 2026.\n\n" +
+        "\n\nSo the £20,000 band uses basis year 2026-27 and starts from 6 April 2028; the £30,000 band starts 6 April 2027; the £50,000 band starts 6 April 2026. " +
+        "If you want a personalised start date, share your qualifying income and the tax year it relates to.\n\n" +
         `Official guidance: ${MTD_SOURCE_URL}`,
     };
   }

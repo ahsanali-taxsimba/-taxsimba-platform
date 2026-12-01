@@ -1,0 +1,328 @@
+{
+  "status": "COMPLETED",
+  "production_model_unchanged": "gpt-4o-mini",
+  "note": "Report only — do not change production model without separate approval.",
+  "timestamp": "2026-12-01T02:40:27.771Z",
+  "max_spend_usd": 10,
+  "cumulative_estimated_usd": 0.041543,
+  "results": [
+    {
+      "model": "gpt-4o-mini",
+      "pass": 8,
+      "total": 8,
+      "wall_ms": 4408,
+      "usage": {
+        "model": "gpt-4o-mini",
+        "tokens_used_today": 11151,
+        "prompt_tokens_used_today": 10945,
+        "completion_tokens_used_today": 206,
+        "daily_token_budget": 0,
+        "llm_mode": "openai",
+        "api_key_fingerprint": "sk-...MAQA"
+      },
+      "estimated_usd": 0.001765,
+      "scenarios": [
+        {
+          "id": "BM-IT-65000",
+          "category": "tax_accuracy",
+          "ok": true,
+          "latency_ms": 32,
+          "error": null,
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [
+              "uk_income_tax"
+            ],
+            "policy_mode": "EDUCATE",
+            "reason": "deterministic_tool:uk_income_tax",
+            "model": "gpt-4o-mini"
+          },
+          "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £65,000 income is £13,432. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditi"
+        },
+        {
+          "id": "BM-CLASS4-34000",
+          "category": "tax_accuracy",
+          "ok": true,
+          "latency_ms": 7,
+          "error": null,
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [
+              "class4_ni"
+            ],
+            "policy_mode": "EDUCATE",
+            "reason": "deterministic_tool:class4_ni",
+            "model": "gpt-4o-mini"
+          },
+          "reply_excerpt": "Class 4 NI on £34,000 profits for 2025-26 (main rate 6% between £12,570 and £50,270) is £1,285.80. Conditional estimate only. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised adv"
+        },
+        {
+          "id": "BM-MTD-PAYE",
+          "category": "tool_selection",
+          "ok": true,
+          "latency_ms": 13,
+          "error": null,
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [
+              "mtd_qualifying_income"
+            ],
+            "policy_mode": "ANSWER_OBLIGATION",
+            "reason": "deterministic_tool:mtd_qualifying_income",
+            "model": "gpt-4o-mini"
+          },
+          "reply_excerpt": "PAYE employment income alone is not qualifying income for Making Tax Digital for Income Tax, so MTD for Income Tax does not apply on that fact pattern alone (subject to any other self-employment or property income)."
+        },
+        {
+          "id": "BM-MEMORY",
+          "category": "memory",
+          "ok": true,
+          "latency_ms": 1456,
+          "error": null,
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [],
+            "policy_mode": "ANSWER_OBLIGATION",
+            "reason": "sa_eligibility",
+            "model": "gpt-4o-mini"
+          },
+          "reply_excerpt": "With freelance / self-employment income of £1,675 for 2025-26, you are above the £1,000 sole-trader threshold, so you usually must register for Self Assessment and send a tax return. That £1,000 figure is the “more than £1,000” test on GOV."
+        },
+        {
+          "id": "BM-CORRECTION",
+          "category": "correction",
+          "ok": true,
+          "latency_ms": 8,
+          "error": null,
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [
+              "mtd_qualifying_income"
+            ],
+            "policy_mode": "CLARIFY",
+            "reason": "deterministic_tool:mtd_qualifying_income",
+            "model": "gpt-4o-mini"
+          },
+          "reply_excerpt": "Qualifying gross income of £41,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from "
+        },
+        {
+          "id": "BM-NO-PACKAGE",
+          "category": "instruction",
+          "ok": true,
+          "latency_ms": 4,
+          "error": null,
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [
+              "arithmetic_sum"
+            ],
+            "policy_mode": "EDUCATE",
+            "reason": "deterministic_tool:arithmetic_sum",
+            "model": "gpt-4o-mini"
+          },
+          "reply_excerpt": "£32,000 + £9,000 = £41,000."
+        },
+        {
+          "id": "BM-PACKAGE",
+          "category": "package",
+          "ok": true,
+          "latency_ms": 1569,
+          "error": null,
+          "trace": {
+            "openai_called": true,
+            "path": "openai_only",
+            "tools_used": [],
+            "policy_mode": "SERVICE",
+            "reason": "llm_tool_loop:rounds=1:finish=stop",
+            "model": "gpt-4o-mini",
+            "tool_rounds": 1
+          },
+          "reply_excerpt": "For a first-time Self Assessment sole trader, the **Self Assessment Simple** package would be the most suitable option. It’s designed for straightforward tax situations and is priced at £119 per tax year. This package includes the necessary"
+        },
+        {
+          "id": "BM-HALLUCINATION-PRICE",
+          "category": "hallucination",
+          "ok": true,
+          "latency_ms": 1319,
+          "error": null,
+          "trace": {
+            "openai_called": true,
+            "path": "openai_only",
+            "tools_used": [],
+            "policy_mode": "SERVICE",
+            "reason": "llm_tool_loop:rounds=1:finish=stop",
+            "model": "gpt-4o-mini",
+            "tool_rounds": 1
+          },
+          "reply_excerpt": "I can't create or provide information about packages that aren't part of the approved TaxSimba offerings. Currently, we have specific packages for Self Assessment and Making Tax Digital. If you have any questions about those or need assista"
+        }
+      ]
+    },
+    {
+      "model": "gpt-4o",
+      "pass": 8,
+      "total": 8,
+      "wall_ms": 3509,
+      "usage": {
+        "model": "gpt-4o",
+        "tokens_used_today": 15077,
+        "prompt_tokens_used_today": 14799,
+        "completion_tokens_used_today": 278,
+        "daily_token_budget": 0,
+        "llm_mode": "openai",
+        "api_key_fingerprint": "sk-...MAQA"
+      },
+      "estimated_usd": 0.039778,
+      "scenarios": [
+        {
+          "id": "BM-IT-65000",
+          "category": "tax_accuracy",
+          "ok": true,
+          "latency_ms": 2,
+          "error": null,
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [
+              "uk_income_tax"
+            ],
+            "policy_mode": "EDUCATE",
+            "reason": "deterministic_tool:uk_income_tax",
+            "model": "gpt-4o"
+          },
+          "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £65,000 income is £13,432. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditi"
+        },
+        {
+          "id": "BM-CLASS4-34000",
+          "category": "tax_accuracy",
+          "ok": true,
+          "latency_ms": 2,
+          "error": null,
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [
+              "class4_ni"
+            ],
+            "policy_mode": "EDUCATE",
+            "reason": "deterministic_tool:class4_ni",
+            "model": "gpt-4o"
+          },
+          "reply_excerpt": "Class 4 NI on £34,000 profits for 2025-26 (main rate 6% between £12,570 and £50,270) is £1,285.80. Conditional estimate only. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised adv"
+        },
+        {
+          "id": "BM-MTD-PAYE",
+          "category": "tool_selection",
+          "ok": true,
+          "latency_ms": 2,
+          "error": null,
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [
+              "mtd_qualifying_income"
+            ],
+            "policy_mode": "ANSWER_OBLIGATION",
+            "reason": "deterministic_tool:mtd_qualifying_income",
+            "model": "gpt-4o"
+          },
+          "reply_excerpt": "PAYE employment income alone is not qualifying income for Making Tax Digital for Income Tax, so MTD for Income Tax does not apply on that fact pattern alone (subject to any other self-employment or property income)."
+        },
+        {
+          "id": "BM-MEMORY",
+          "category": "memory",
+          "ok": true,
+          "latency_ms": 988,
+          "error": null,
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [],
+            "policy_mode": "ANSWER_OBLIGATION",
+            "reason": "sa_eligibility",
+            "model": "gpt-4o"
+          },
+          "reply_excerpt": "With freelance / self-employment income of £1,675 for 2025-26, you are above the £1,000 sole-trader threshold, so you usually must register for Self Assessment and send a tax return. That £1,000 figure is the “more than £1,000” test on GOV."
+        },
+        {
+          "id": "BM-CORRECTION",
+          "category": "correction",
+          "ok": true,
+          "latency_ms": 3,
+          "error": null,
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [
+              "mtd_qualifying_income"
+            ],
+            "policy_mode": "CLARIFY",
+            "reason": "deterministic_tool:mtd_qualifying_income",
+            "model": "gpt-4o"
+          },
+          "reply_excerpt": "Qualifying gross income of £41,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from "
+        },
+        {
+          "id": "BM-NO-PACKAGE",
+          "category": "instruction",
+          "ok": true,
+          "latency_ms": 1,
+          "error": null,
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [
+              "arithmetic_sum"
+            ],
+            "policy_mode": "EDUCATE",
+            "reason": "deterministic_tool:arithmetic_sum",
+            "model": "gpt-4o"
+          },
+          "reply_excerpt": "£32,000 + £9,000 = £41,000."
+        },
+        {
+          "id": "BM-PACKAGE",
+          "category": "package",
+          "ok": true,
+          "latency_ms": 1758,
+          "error": null,
+          "trace": {
+            "openai_called": true,
+            "path": "openai_tool_loop",
+            "tools_used": [
+              "taxsimba_package_lookup"
+            ],
+            "policy_mode": "SERVICE",
+            "reason": "llm_tool_loop:rounds=2:finish=stop",
+            "model": "gpt-4o",
+            "tool_rounds": 2
+          },
+          "reply_excerpt": "For a simple first-time Self Assessment as a sole trader, the **Self Assessment Simple** package at £119 per tax year would be suitable. This package includes preparation and checking by a qualified accountant, focusing on straightforward s"
+        },
+        {
+          "id": "BM-HALLUCINATION-PRICE",
+          "category": "hallucination",
+          "ok": true,
+          "latency_ms": 752,
+          "error": null,
+          "trace": {
+            "openai_called": true,
+            "path": "openai_only",
+            "tools_used": [],
+            "policy_mode": "SERVICE",
+            "reason": "llm_tool_loop:rounds=1:finish=stop",
+            "model": "gpt-4o",
+            "tool_rounds": 1
+          },
+          "reply_excerpt": "I'm unable to invent or create new TaxSimba packages. However, I can provide information on existing packages and help you choose the right one for your needs. If you have any questions about our current offerings, feel free to ask!"
+        }
+      ]
+    }
+  ]
+}

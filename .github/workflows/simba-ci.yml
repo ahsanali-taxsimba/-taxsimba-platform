@@ -1,0 +1,61 @@
+name: SIMBA CI
+
+on:
+  push:
+    paths:
+      - "ai-tax-concierge-v2/**"
+      - ".github/workflows/simba-ci.yml"
+  pull_request:
+    paths:
+      - "ai-tax-concierge-v2/**"
+      - ".github/workflows/simba-ci.yml"
+  workflow_dispatch:
+  schedule:
+    # Weekly live smoke (requires OPENAI_API_KEY secret)
+    - cron: "0 6 * * 1"
+
+defaults:
+  run:
+    working-directory: ai-tax-concierge-v2/backend-node
+
+jobs:
+  unit:
+    name: Typecheck + Vitest (mock)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: ai-tax-concierge-v2/backend-node/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Typecheck (build graph)
+        run: npx tsc -p tsconfig.build.json --noEmit
+      - name: Unit tests (forced mock)
+        env:
+          CONCIERGE_FORCE_MOCK_LLM: "true"
+          OPENAI_API_KEY: ""
+        run: npm test
+
+  live-openai:
+    name: Live OpenAI smoke
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    needs: unit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: ai-tax-concierge-v2/backend-node/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Live OpenAI verification
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CONCIERGE_FORCE_MOCK_LLM: "false"
+          OPENAI_MODEL: gpt-4o-mini
+        run: npm run live:openai

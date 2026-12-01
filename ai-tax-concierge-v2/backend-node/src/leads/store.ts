@@ -1,6 +1,7 @@
 /**
  * Secure lead capture store + notification outbox.
- * Email delivery uses SMTP when configured; otherwise records outbox for staging.
+ * Hard capacity + retention controls prevent unbounded disk growth.
+ * Capacity exhaustion returns an explicit error — never silently drops enquiries.
  */
 
 import { createHash, randomUUID } from "node:crypto";
@@ -10,6 +11,9 @@ import {
   readFileSync,
   writeFileSync,
   appendFileSync,
+  readdirSync,
+  unlinkSync,
+  statSync,
 } from "node:fs";
 import path from "node:path";
 import { DATA_DIR } from "../paths.js";
@@ -38,6 +42,26 @@ export type LeadRecord = LeadInput & {
   };
 };
 
+function maxLeads(): number {
+  const n = Number(process.env.CONCIERGE_LEADS_MAX || 2000);
+  return Number.isFinite(n) && n >= 1 ? Math.floor(n) : 2000;
+}
+
+function dailyMaxLeads(): number {
+  const n = Number(process.env.CONCIERGE_LEADS_DAILY_MAX || 200);
+  return Number.isFinite(n) && n >= 1 ? Math.floor(n) : 200;
+}
+
+function retentionDays(): number {
+  const n = Number(process.env.CONCIERGE_LEADS_RETENTION_DAYS || 90);
+  return Number.isFinite(n) && n >= 7 ? n : 90;
+}
+
+function startOfUtcDayMs(now = Date.now()): number {
+  const d = new Date(now);
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+}
+
 function leadsDir(): string {
   const d = path.join(DATA_DIR, "runtime", "leads");
   mkdirSync(d, { recursive: true });
@@ -45,7 +69,6 @@ function leadsDir(): string {
 }
 
 function fingerprint(input: LeadInput): string {
-  // Deduplicate by contact + enquiry topic (not session) within 24h.
   const key = [
     (input.email || "").toLowerCase().trim(),
     (input.phone || "").replace(/\D/g, ""),
@@ -67,6 +90,15 @@ function validate(input: LeadInput): string | null {
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return "That email address does not look valid.";
   }
+  if ((input.query || "").length > 2000) return "Enquiry text is too long.";
+  if ((input.conversation_summary || "").length > 4000) {
+    return "Conversation summary is too long.";
+  }
+  // Reject obvious automated payloads.
+  if (/\b(viagra|crypto airdrop|http:\/\/|https:\/\/)\b/i.test(input.query || "") &&
+      /\b(viagra|crypto airdrop)\b/i.test(input.query || "")) {
+    return "That enquiry could not be accepted.";
+  }
   return null;
 }
 
@@ -85,6 +117,39 @@ function saveIndex(rows: LeadRecord[]): void {
     path.join(leadsDir(), "leads_index.json"),
     JSON.stringify(rows, null, 2),
   );
+}
+
+/** Expire leads older than retention — keeps legitimate recent enquiries. */
+export function applyLeadRetention(index: LeadRecord[]): LeadRecord[] {
+  const cutoff = Date.now() - retentionDays() * 24 * 60 * 60 * 1000;
+  const kept: LeadRecord[] = [];
+  for (const lead of index) {
+    const ts = Date.parse(lead.created_at);
+    if (!Number.isFinite(ts) || ts >= cutoff) {
+      kept.push(lead);
+      continue;
+    }
+    // Remove aged artefacts.
+    try {
+      const jp = path.join(leadsDir(), `${lead.lead_id}.json`);
+      if (existsSync(jp)) unlinkSync(jp);
+      const op = path.join(leadsDir(), "outbox", `${lead.lead_id}.txt`);
+      if (existsSync(op)) unlinkSync(op);
+    } catch {
+      /* best-effort */
+    }
+  }
+  return kept;
+}
+
+export function leadsCapacityStatus(): {
+  count: number;
+  max: number;
+  at_capacity: boolean;
+} {
+  const index = applyLeadRetention(loadIndex());
+  const max = maxLeads();
+  return { count: index.length, max, at_capacity: index.length >= max };
 }
 
 async function notifyBusiness(lead: LeadRecord): Promise<LeadRecord> {
@@ -111,9 +176,9 @@ async function notifyBusiness(lead: LeadRecord): Promise<LeadRecord> {
   const smtpHost = process.env.SMTP_HOST || "";
   lead.notification.attempts += 1;
 
-  // Always write outbox artefact for audit / staging proof
   const outbox = path.join(leadsDir(), "outbox");
   mkdirSync(outbox, { recursive: true });
+  // Cap outbox file count loosely by retention cleanup above.
   const outFile = path.join(outbox, `${lead.lead_id}.txt`);
   writeFileSync(
     outFile,
@@ -121,7 +186,7 @@ async function notifyBusiness(lead: LeadRecord): Promise<LeadRecord> {
   );
   appendFileSync(
     path.join(leadsDir(), "notifications.log"),
-    `${new Date().toISOString()} lead=${lead.lead_id} to=${inbox} file=${outFile}\n`,
+    `${new Date().toISOString()} lead=${lead.lead_id} to=${inbox} file=${path.basename(outFile)}\n`,
   );
 
   if (!smtpHost) {
@@ -133,10 +198,7 @@ async function notifyBusiness(lead: LeadRecord): Promise<LeadRecord> {
     return lead;
   }
 
-  // SMTP optional — mark failed if misconfigured rather than inventing success
   try {
-    // Lightweight SMTP via raw sockets is intentionally not implemented here
-    // without approved credentials. Staging must configure a real transporter.
     lead.notification.status = "failed";
     lead.notification.channel = "smtp";
     lead.notification.last_error =
@@ -151,19 +213,50 @@ async function notifyBusiness(lead: LeadRecord): Promise<LeadRecord> {
 
 export async function captureLead(
   input: LeadInput,
-): Promise<{ ok: true; lead: LeadRecord; duplicate: boolean } | { ok: false; error: string }> {
+): Promise<
+  | { ok: true; lead: LeadRecord; duplicate: boolean }
+  | { ok: false; error: string; code?: string; statusCode?: number }
+> {
   const err = validate(input);
-  if (err) return { ok: false, error: err };
+  if (err) return { ok: false, error: err, statusCode: 400 };
 
   const fp = fingerprint(input);
-  const index = loadIndex();
+  let index = applyLeadRetention(loadIndex());
   const recentDup = index.find(
     (l) =>
       l.fingerprint === fp &&
       Date.now() - Date.parse(l.created_at) < 1000 * 60 * 60 * 24,
   );
   if (recentDup) {
+    saveIndex(index);
     return { ok: true, lead: recentDup, duplicate: true };
+  }
+
+  if (index.length >= maxLeads()) {
+    saveIndex(index);
+    return {
+      ok: false,
+      error:
+        "Enquiry storage is at capacity. Please email info@taxsimba.co.uk and a teammate will help — your message was not discarded silently.",
+      code: "leads_capacity",
+      statusCode: 503,
+    };
+  }
+
+  const dayStart = startOfUtcDayMs();
+  const todayCount = index.filter((l) => {
+    const ts = Date.parse(l.created_at);
+    return Number.isFinite(ts) && ts >= dayStart;
+  }).length;
+  if (todayCount >= dailyMaxLeads()) {
+    saveIndex(index);
+    return {
+      ok: false,
+      error:
+        "Enquiry intake has reached today's safe limit. Please email info@taxsimba.co.uk and a teammate will help.",
+      code: "leads_daily_quota",
+      statusCode: 429,
+    };
   }
 
   let lead: LeadRecord = {
@@ -202,5 +295,29 @@ export async function captureLead(
 }
 
 export function listLeads(limit = 50): LeadRecord[] {
-  return loadIndex().slice(-limit).reverse();
+  return applyLeadRetention(loadIndex()).slice(-limit).reverse();
+}
+
+/** Approximate disk footprint for ops/health (no PII contents). */
+export function leadsDiskStats(): { files: number; bytes: number } {
+  const dir = leadsDir();
+  let files = 0;
+  let bytes = 0;
+  try {
+    for (const name of readdirSync(dir)) {
+      const p = path.join(dir, name);
+      try {
+        const st = statSync(p);
+        if (st.isFile()) {
+          files += 1;
+          bytes += st.size;
+        }
+      } catch {
+        /* skip */
+      }
+    }
+  } catch {
+    /* empty */
+  }
+  return { files, bytes };
 }

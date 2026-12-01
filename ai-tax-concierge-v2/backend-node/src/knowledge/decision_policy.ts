@@ -75,6 +75,18 @@ export function hasAmountCorrection(text: string): boolean {
     (raw.match(/\d+(?:\.\d+)?\s*k?\b/g) || []).length >= 2;
 }
 
+/**
+ * Clear dual labelling of profit vs turnover is not an ambiguous correction —
+ * both facts can be stored and used without re-asking which number is “the” gross.
+ */
+export function hasExplicitProfitAndTurnoverLabels(text: string): boolean {
+  const raw = (text || "").toLowerCase();
+  const hasProfit = /\bprofit\b/.test(raw) && /\d/.test(raw);
+  const hasTurnover =
+    /\b(turnover|gross|fares|takings|before expenses)\b/.test(raw) && /\d/.test(raw);
+  return hasProfit && hasTurnover;
+}
+
 function parseAmount(text: string): number | null {
   const raw = text.toLowerCase();
   // Prefer a correction clause (“wait / actually / I mean … 800”).
@@ -136,14 +148,36 @@ export function declinesPaidHelp(message: string): boolean {
 export function isEducationalAsk(message: string): boolean {
   const m = (message || "").toLowerCase().trim();
   if (
-    /^(what is|what's|whats|explain|tell me about|difference between)\b/.test(m)
+    /^(what is|what's|whats|explain|tell me about|tell me|difference between|are |how (do|does|are)|what are)\b/.test(
+      m,
+    )
   ) {
+    // “Are property repairs deductible…” is educational; “Am I required…” is not.
+    if (/^are\b/.test(m) && /\b(do i|am i|for me|my (income|rent|turnover))\b/.test(m)) {
+      return false;
+    }
     return true;
   }
   if (
-    /\b(what is|what's|explain)\b.{0,40}\b(self assessment|mtd|making tax digital|trading allowance|dividend allowance|quarterly update|deadline|crypto|xero)\b/.test(
+    /\b(what is|what's|explain|tell me)\b.{0,48}\b(self assessment|mtd|making tax digital|trading allowance|dividend allowance|quarterly update|deadline|crypto|xero|start dates?|thresholds?)\b/.test(
       m,
     )
+  ) {
+    return true;
+  }
+  // General MTD phase / threshold overview without personal figures.
+  if (
+    /\b(mtd|making tax digital)\b/.test(m) &&
+    /(start dates?|introduction dates?|phases?|thresholds?|bands?)/i.test(m) &&
+    !/\b(do i|am i|for me|my (income|rent|turnover)|£\s*[\d,]|\b\d{2,3}\s*k\b)\b/.test(m)
+  ) {
+    return true;
+  }
+  // Allowable expenses / repairs education
+  if (
+    /\b(repair|repairs|allowable expense|capital improvement)\b/.test(m) &&
+    /\b(deduct|allowable|property|rental|landlord)\b/.test(m) &&
+    !/\b(do i need|am i|my (income|rent)|£\s*[\d,])\b/.test(m)
   ) {
     return true;
   }
@@ -197,11 +231,19 @@ export function extractCircumstances(
       ctx,
     );
   const personalPossessions =
-    /(old clothes|personal (belongings|possessions|items)|clear(ing)? out|cleared (out )?my|wardrobe|from the (attic|cupboard|garage)|bits and bobs|selling my (old |used )?|second[- ]?hand (clothes|stuff|items)|declutter|kids toys|old bike)/i.test(
+    /(old clothes|personal (belongings|possessions|items)|clear(ing)? out|cleared (out )?my|wardrobe|from the (attic|cupboard|garage)|bits and bobs|selling my (old |used )?(clothes|bike|toys|furniture|stuff|items)|second[- ]?hand (clothes|stuff|items)|declutter|kids toys|old bike)/i.test(
+      ctx,
+    ) &&
+    !/(second[- ]?home|buy-?to-?let|\bflat\b|\bhouse\b|property|capital gains|\bcgt\b)/i.test(
       ctx,
     );
+  // Future-intent = activity not yet started. Do not treat “prepare for MTD next year”
+  // on existing income as a planned-only business.
   const futureIntent =
-    /(thinking of starting|planning to start|planning to open|considering starting|want to start|might start|might launch|looking to start|hoping to start|hoping to open|about to start|not started yet|haven'?t started|haven'?t listed|will start|next (month|spring|year|tax year)|soon start|register now|register today)/i.test(
+    /(thinking of starting|planning to start|planning to open|considering starting|want to start|might start|might launch|looking to start|hoping to start|hoping to open|about to start|not started yet|haven'?t started|haven'?t listed|will start|soon start)/i.test(
+      ctx,
+    ) &&
+    !/(already (earn|trading|self-?employ)|turnover was|i (earn|made|earned)|last year|filed|file last)/i.test(
       ctx,
     );
   // Do not treat marketplace platform names alone as self-employment / trading.
@@ -210,7 +252,7 @@ export function extractCircumstances(
     /\b(uber|just\s*eat|deliveroo|getir|stuart|bolt food|amazon flex)\b/i.test(ctx) ||
     /\b(gig|deliver(y|ies)?|courier)\b/i.test(ctx);
   const selfEmployment =
-    (/(self-?employ|sole[- ]?trader|freelance|contracting|trading business|side hustle|tiktok|photography|babysitting|window[- ]?clean)/i.test(
+    (/(self-?employ|sole[- ]?trader|freelance|contracting|trading business|side hustle|tiktok|photography|babysitting|window[- ]?clean|handmade|jewellery|jewelry|selling (on|my)|craft (fair|stall|business))/i.test(
       ctx,
     ) ||
       gigPlatform) &&
@@ -317,6 +359,17 @@ export function classifyAskType(
     return "DEADLINE_PROCESS";
   }
   if (facts.educationalOnly) return "GENERAL_INFO";
+  // General MTD overview (dates/thresholds/phases) is information, not personal eligibility.
+  if (
+    /\b(mtd|making tax digital)\b/i.test(m) &&
+    /(start dates?|introduction dates?|phases?|thresholds?|bands?|tell me .{0,40}mtd)/i.test(
+      m,
+    ) &&
+    !facts.personalObligationAsk &&
+    facts.amountGbp == null
+  ) {
+    return "GENERAL_INFO";
+  }
   if (
     /\b(mtd|making tax digital|qualifying income|\bqi\b|digital tax)\b/i.test(m) ||
     (/\bstart when\b/i.test(m) && /\bqi\b|qualifying|£\s*\d/i.test(m))
@@ -570,8 +623,10 @@ export function decidePolicy(
 
     // Mid-message amount correction (“8k … wait 800”) — confirm the figure
     // before treating either number as trading income or expenses.
+    // Skip when profit and turnover are both explicitly labelled (not ambiguous).
     if (
       hasAmountCorrection(m) &&
+      !hasExplicitProfitAndTurnoverLabels(m) &&
       (facts.gigOrSide || facts.selfEmployment || facts.property) &&
       !/(regular|every week|full.?time self-?employ)/i.test(m)
     ) {
@@ -929,7 +984,8 @@ export function decidePolicy(
   }
 
   // Circumstance dumps / corrections without a crisp “SA?” still need fact gates.
-  if (hasAmountCorrection(m)) {
+  // Explicit profit + turnover labelling is actionable, not ambiguous.
+  if (hasAmountCorrection(m) && !hasExplicitProfitAndTurnoverLabels(m)) {
     return {
       askType: askType === "UNCLEAR" ? "PERSONAL_OBLIGATION" : askType,
       facts,

@@ -13,31 +13,23 @@ function read(name: string): string {
 }
 
 const MARKERS: [string, string][] = [
-  ["index.html", 'aria-label="Ask SIMBA'],
-  ["index.html", "aria-live"],
-  ["index.html", "Delete chat"],
-  ["index.html", "taxsimba-logo.svg"],
-  ["index.html", "ts-topics-btn"],
-  ["index.html", "ts-sidebar"],
-  ["index.html", "Chat with SIMBA"],
-  ["index.html", "Guided Help"],
-  ["index.html", "Accountant-led service"],
+  // Unified experience — index redirects to chat.html
+  ["index.html", "/widget/chat.html"],
+  ["index.html", "Ask SIMBA"],
+  ["chat.html", 'aria-label="Ask SIMBA'],
+  ["chat.html", "aria-live"],
+  ["chat.html", "Delete conversation"],
+  ["chat.html", "taxsimba-logo.svg"],
+  ["chat.html", "WhatsApp"],
+  ["chat.html", "Enquiry"],
+  ["chat.html", "Book Advice"],
+  ["chat.html", "Self Assessment"],
+  ["chat.html", "Making Tax Digital"],
+  ["chat.html", "Your Digital Tax Assistant"],
   ["css/concierge.css", "focus-visible"],
-  ["css/concierge.css", ".ts-sidebar"],
-  ["css/concierge.css", ".ts-workspace"],
   ["css/concierge.css", "#006b3c"],
   ["css/concierge.css", "#078a4b"],
   ["css/concierge.css", "#004d2c"],
-  ["css/concierge.css", "Manrope"],
-  ["css/concierge.css", "Public Sans"],
-  ["css/concierge.css", ".ts-topics"],
-  ["js/concierge.js", "Preparing a reply"],
-  ["js/concierge.js", "Self Assessment"],
-  ["js/concierge.js", "Making Tax Digital"],
-  ["js/concierge.js", "Landlords"],
-  ["js/concierge.js", "Freelancers & CIS"],
-  ["js/concierge.js", "Tax Calculators"],
-  ["js/concierge.js", "enterChatView"],
   ["embed.js", "focus-visible"],
   ["embed.js", "Ask SIMBA"],
   ["embed.js", "Digital Tax Assistant"],
@@ -45,16 +37,15 @@ const MARKERS: [string, string][] = [
   ["embed.js", "simba_welcome_dismissed_v1"],
   ["embed.js", "Escape"],
   ["embed.js", "/widget/chat.html"],
-  ["chat.html", "Self Assessment"],
-  ["chat.html", "Making Tax Digital"],
-  ["chat.html", "Choose the right package"],
-  ["chat.html", "Accountant consultations"],
-  ["chat.html", "Ask a tax question"],
-  ["chat.html", "aria-label=\"Ask SIMBA"],
+  ["embed.js", "WhatsApp"],
+  ["embed.js", "Enquiry"],
+  ["embed.js", "Book Advice"],
   ["css/chat-panel.css", "#006b3c"],
   ["css/chat-panel.css", "focus-visible"],
+  ["css/chat-panel.css", "safe-area-inset-bottom"],
   ["js/chat-panel.js", "/api/v1/chat"],
-  ["js/chat-panel.js", "embed_compact"],
+  ["js/chat-panel.js", "positionQuestionNearTop"],
+  ["chat.html", "sp-service-cards"],
   ["preview.html", "£119"],
   ["preview.html", "Ask SIMBA"],
   ["assets/taxsimba-logo.svg", "<svg"],
@@ -76,10 +67,17 @@ describe("widget accessibility + Emerald Signature", () => {
   });
 
   it("no_mascot_in_primary_ui", () => {
-    const html = read("index.html").toLowerCase();
+    const html = read("chat.html").toLowerCase();
     const embed = read("embed.js").toLowerCase();
     expect(html).not.toContain("simba-emblem.svg");
     expect(embed).not.toContain("simba-emblem.svg");
     expect(read("css/concierge.css").toLowerCase()).not.toContain("lion");
+  });
+
+  it("unified_chat_has_no_full_workspace_link", () => {
+    const chat = read("chat.html").toLowerCase();
+    const panel = read("js/chat-panel.js").toLowerCase();
+    expect(chat).not.toContain("open full workspace");
+    expect(panel).not.toContain("openworkspace");
   });
 });

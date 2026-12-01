@@ -1,0 +1,3166 @@
+{
+  "status": "PASS",
+  "failures": 0,
+  "runs": 105,
+  "scenario_definitions": 100,
+  "model": "gpt-4o-mini",
+  "production_model_unchanged": "gpt-4o-mini",
+  "do_not_tune_implementation_against_this_set": true,
+  "commit_hint": "29529dd5b64ee796e707684643ab144defbb15d3",
+  "timestamp": "2026-12-01T04:33:22.689Z",
+  "usage": {
+    "model": "gpt-4o-mini",
+    "tokens_used_today": 105373,
+    "prompt_tokens_used_today": 102512,
+    "completion_tokens_used_today": 2861,
+    "daily_token_budget": 250000,
+    "llm_mode": "openai",
+    "api_key_fingerprint": "sk-...MAQA"
+  },
+  "estimated_suite_usd": 0.017093,
+  "estimated_cumulative_usd": 0.517093,
+  "max_spend_usd": 9.5,
+  "results": [
+    {
+      "id": "F100-01",
+      "repeat_index": 0,
+      "category": "general_mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 31,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028",
+        "50,000",
+        "30,000",
+        "20,000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-02",
+      "repeat_index": 0,
+      "category": "general_mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 8,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-03",
+      "repeat_index": 0,
+      "category": "general_mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2448,
+      "reply_excerpt": "Qualifying income for Making Tax Digital (MTD) refers to the total income from self-employment and property before any expenses are deducted. This is also known as turnover or gross income. It's important to note that other income sources, such as PAYE employment, dividends, State Pension, and private pensions, do not count towards qualifying income.\n\nFor MTD for Income Tax, if your qualifying income exceeds £50,000 ",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "self-employment",
+        "property",
+        "PAYE",
+        "before expenses",
+        "turnover",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-04",
+      "repeat_index": 0,
+      "category": "general_property",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 3,
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:property_repairs",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "allowable",
+        "capital",
+        "improvement"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-05",
+      "repeat_index": 0,
+      "category": "general_property",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1804,
+      "reply_excerpt": "Yes, a kitchen upgrade can be considered a deductible rental expense, but it depends on the nature of the upgrade. If the upgrade is deemed a repair or maintenance that keeps the kitchen in good working condition, it may be fully deductible in the year incurred. However, if the upgrade significantly improves the property or extends its life (like a complete remodel), it may need to be capitalised and depreciated over",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "capital",
+        "improvement",
+        "not deduct",
+        "allowable",
+        "repair"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-06",
+      "repeat_index": 0,
+      "category": "general_vat",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Businesses must register for VAT if VAT taxable turnover is more than £90,000 (current GOV.UK overview). That test is normally on a rolling 12-month basis, and there is also a forward-looking test if you expect to exceed the threshold in the next 30 days.\n\nOfficial guidance: https://www.gov.uk/vat-registration-thresholds",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:vat_threshold",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-07",
+      "repeat_index": 0,
+      "category": "general_sa",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "The filing deadline is when HMRC must receive your Self Assessment tax return; the payment deadline is when any tax you owe must be paid. Online Self Assessment return and payment deadlines are typically 31 January following the tax year (paper earlier). Confirm the year pairing on GOV.UK deadlines page.\n\nOfficial guidance: https://www.gov.uk/self-assessment-tax-returns/deadlines",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:sa_deadlines",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "filing",
+        "payment",
+        "31 January"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-08",
+      "repeat_index": 0,
+      "category": "general_allowance",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "For recent UK tax years the standard Personal Allowance is £12,570 (confirm the year on GOV.UK if your circumstances include tapering above higher incomes). It reduces taxable income before Income Tax rates apply.\n\nOfficial guidance: https://www.gov.uk/income-tax-rates",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:personal_allowance",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "12,570",
+        "12570"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-09",
+      "repeat_index": 0,
+      "category": "general_crypto",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 3,
+      "reply_excerpt": "Buying crypto alone is not normally listed as a taxable disposal. Tax more often arises when you dispose of cryptoassets (sell, exchange, pay for goods/services, or certain gifts — with exceptions). Frequent trading can be Income Tax instead of Capital Gains Tax.\n\nOfficial guidance: https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:crypto_general",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "dispos",
+        "buy",
+        "not"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-10",
+      "repeat_index": 0,
+      "category": "general_dividend",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "The UK dividend allowance is £500 each year (current GOV.UK). You only pay dividend tax on dividends above that allowance (and after any unused Personal Allowance). Whether you must send a Self Assessment return depends on your total income and other circumstances.\n\nOfficial guidance: https://www.gov.uk/tax-on-dividends",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:dividend_allowance",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "500",
+        "£500"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-11",
+      "repeat_index": 0,
+      "category": "personal_mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 9,
+      "reply_excerpt": "Qualifying gross income of £41,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "41,000",
+        "41000",
+        "April 2027"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-12",
+      "repeat_index": 0,
+      "category": "personal_mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 4,
+      "reply_excerpt": "PAYE employment income alone is not qualifying income for Making Tax Digital for Income Tax, so MTD for Income Tax does not apply on that fact pattern alone (subject to any other self-employment or property income).",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "CLARIFY",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "does not",
+        "not apply",
+        "not qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-13",
+      "repeat_index": 0,
+      "category": "correction",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 4,
+      "reply_excerpt": "Happy to help — I need one key fact before deciding. Just to confirm — is the correct gross figure about £41,000 before expenses for one UK tax year, and what kind of income is that (self-employment, gig, property, or something else)?",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "policy_clarify",
+        "tools_used": [],
+        "policy_mode": "CLARIFY",
+        "reason": "amount_correction_ambiguity",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "41,000",
+        "41000",
+        "April 2027"
+      ],
+      "reject_any": [
+        "£2,024"
+      ],
+      "notes": null
+    },
+    {
+      "id": "F100-14",
+      "repeat_index": 0,
+      "category": "tax_calc",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £65,000 income is £13,432. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "13,432",
+        "13432"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-15",
+      "repeat_index": 0,
+      "category": "tax_calc",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Class 4 NI on £34,000 profits for 2025-26 (main rate 6% between £12,570 and £50,270) is £1,285.80. Conditional estimate only. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "class4_ni"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:class4_ni",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "1,285.80",
+        "1285.80"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-16",
+      "repeat_index": 0,
+      "category": "nosale",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "£32,000 + £9,000 = £41,000.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "arithmetic_sum"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:arithmetic_sum",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "41,000",
+        "41000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-17",
+      "repeat_index": 0,
+      "category": "package",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1366,
+      "reply_excerpt": "For a simple first-time sole trader, I recommend the **Self Assessment Simple** package. It’s designed for straightforward tax situations and is priced at £119 per tax year. This package will help you with your Self Assessment tax return efficiently.\n\nIf you’d like to proceed or need more details, just let me know!",
+      "packages": [
+        {
+          "code": "SA_SIMPLE",
+          "name": "Self Assessment Simple",
+          "price_gbp": 119,
+          "billing": "per tax year",
+          "vat_note": "Confirm VAT treatment on checkout",
+          "family": "self_assessment",
+          "inclusions_status": "approved",
+          "pressure_free_note": "Optional support — only if useful. Approved: package names/prices; Xero included in each Simbian monthly price (Comply→Xero Simple, Growth→Xero Ignite, Elite→Xero Grow; no separate Xero charge); quarterly MTD updates and year-end SA subject to documented customer responsibilities; email + dashboard messaging (not phone onboarding). No fixed monthly transaction caps on Simbian packages (not unlimited out-of-scope work). No priority support, quarterly business reviews or proactive tax planning.",
+          "description": null,
+          "inclusions": [
+            "Email and in-app updates"
+          ],
+          "recommendation_reason": "Lowest Self Assessment price that usually fits straightforward / single simple income situations.",
+          "recommended": true,
+          "registration_path": "/self-assessment",
+          "choose_url": "https://www.taxsimba.co.uk/self-assessment"
+        }
+      ],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "SERVICE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "Simple",
+        "119",
+        "£119"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-18",
+      "repeat_index": 0,
+      "category": "existing",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "As an existing TaxSimba client, use your secure dashboard to message your assigned accountant and upload documents. That is the right channel for case-specific help — you usually do not need to buy a new public package. For general account support, email info@taxsimba.co.uk.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "security_block",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "existing_client_channel",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "dashboard"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-19",
+      "repeat_index": 0,
+      "category": "spelling",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Qualifying gross income of £65,000 in 2024-25 is more than £50,000, so MTD for Income Tax normally starts from 6 April 2026, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "CLARIFY",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "65,000",
+        "65000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-20",
+      "repeat_index": 0,
+      "category": "ambiguous",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2505,
+      "reply_excerpt": "To determine if you need to register for Self Assessment or Making Tax Digital, I need to know more about your income sources and amounts. Are you self-employed, earning property income, or just receiving PAYE wages? Additionally, which tax year are you inquiring about?",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "clarif",
+        "more",
+        "which",
+        "income",
+        "tax year",
+        "tell me",
+        "depend"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-21",
+      "repeat_index": 0,
+      "category": "followup",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2468,
+      "reply_excerpt": "Yes, boiler replacements can generally be considered allowable expenses for landlords, as they are necessary for maintaining the property and ensuring it meets safety standards. However, it's important to keep detailed records and receipts for the replacement. \n\nIf you have further questions about allowable expenses or need assistance with your tax return, feel free to ask!",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "repair",
+        "allowable",
+        "capital",
+        "like-for-like",
+        "boiler"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-22",
+      "repeat_index": 0,
+      "category": "followup",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2423,
+      "reply_excerpt": "The Making Tax Digital (MTD) thresholds for Income Tax kick in as follows:\n\n- For the tax year 2024-25, if your qualifying income exceeds £50,000, MTD applies from 6 April 2026.\n- For the tax year 2025-26, if your qualifying income exceeds £30,000, MTD applies from 6 April 2027.\n- For the tax year 2026-27, if your qualifying income exceeds £20,000, MTD applies from 6 April 2028.\n\nIf you have specific qualifying incom",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-23",
+      "repeat_index": 0,
+      "category": "mixed",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "90,000",
+        "April 2026"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-24",
+      "repeat_index": 0,
+      "category": "boundary",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 6,
+      "reply_excerpt": "Qualifying gross income of £50,000 in 2024-25 is not more than £50,000, so that threshold does not by itself bring you into MTD from 6 April 2026. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "not more",
+        "exact",
+        "50,000",
+        "does not",
+        "not by itself"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-25",
+      "repeat_index": 0,
+      "category": "sa",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 4,
+      "reply_excerpt": "Whether you need Self Assessment usually depends on your circumstances. If you were self-employed as a sole trader and earned more than £1,000 before reliefs in a tax year, you normally must register and send a tax return. The £1,000 trading allowance is a relief you may claim — it is not a free pass to ignore Self Assessment when your trading income is already above £1,000.\n\nRoughly how much did you earn from self-e",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "sa_eligibility_soft",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "Self Assessment",
+        "1,000",
+        "1000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T25",
+      "repeat_index": 0,
+      "category": "gen_mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T26",
+      "repeat_index": 0,
+      "category": "gen_mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "50,000",
+        "30,000",
+        "20,000",
+        "April"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T27",
+      "repeat_index": 0,
+      "category": "gen_prop",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:property_repairs",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "allowable",
+        "maintenance",
+        "capital"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T28",
+      "repeat_index": 0,
+      "category": "gen_prop",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler, or redecorating between tenants). Improvements and other capital expenditure — work that adds something new, or alters/upgrades the property (for example an extension or a higher-specification kitchen) — are generally not ",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "policy_clarify",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "intent_clarifier",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "improvement",
+        "capital",
+        "allowable"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T29",
+      "repeat_index": 0,
+      "category": "gen_vat",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Businesses must register for VAT if VAT taxable turnover is more than £90,000 (current GOV.UK overview). That test is normally on a rolling 12-month basis, and there is also a forward-looking test if you expect to exceed the threshold in the next 30 days.\n\nOfficial guidance: https://www.gov.uk/vat-registration-thresholds",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:vat_threshold",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T30",
+      "repeat_index": 0,
+      "category": "gen_sa",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1700,
+      "reply_excerpt": "As a sole trader, you usually need to send a Self Assessment tax return if your trading income is more than £1,000 in a tax year. Additionally, if you have untaxed income, are a partner in a partnership, or have received a notice from HMRC to file, you must also submit a return. Being employed does not automatically exempt you from this requirement if other criteria apply. \n\nIf you have specific circumstances in mind",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "1,000",
+        "1000",
+        "Self Assessment"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T31",
+      "repeat_index": 0,
+      "category": "natural",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1819,
+      "reply_excerpt": "Making Tax Digital (MTD) is a UK government initiative aimed at modernising the tax system. It requires certain self-employed individuals and landlords to keep digital records of their income and expenses and submit quarterly updates to HMRC. This means instead of filing a single annual tax return, you'll report your financial information four times a year. The goal is to make tax reporting more efficient and reduce ",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "digital",
+        "quarterly",
+        "software",
+        "return",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T32",
+      "repeat_index": 0,
+      "category": "calc",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £34,000 self-employment profit is £4,286. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "4,286",
+        "4286"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T33",
+      "repeat_index": 0,
+      "category": "nosale",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2008,
+      "reply_excerpt": "The Personal Allowance is the amount of income you can earn each tax year without paying Income Tax. For the tax year 2026-27, the standard Personal Allowance is £12,570. If your income exceeds this amount, you'll pay tax on the excess at the applicable rates. \n\nCertain factors can affect your Personal Allowance, such as your income level; if you earn over £100,000, your allowance gradually decreases. It's important ",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "12,570",
+        "12570"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T34",
+      "repeat_index": 0,
+      "category": "mtd_pers",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 3,
+      "reply_excerpt": "Qualifying gross income of £45,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "45,000",
+        "45000",
+        "April 2027"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T35",
+      "repeat_index": 0,
+      "category": "gen_mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T36",
+      "repeat_index": 0,
+      "category": "gen_mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "50,000",
+        "30,000",
+        "20,000",
+        "April"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T37",
+      "repeat_index": 0,
+      "category": "gen_prop",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:property_repairs",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "allowable",
+        "maintenance",
+        "capital"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T38",
+      "repeat_index": 0,
+      "category": "gen_prop",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler, or redecorating between tenants). Improvements and other capital expenditure — work that adds something new, or alters/upgrades the property (for example an extension or a higher-specification kitchen) — are generally not ",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "policy_clarify",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "intent_clarifier",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "improvement",
+        "capital",
+        "allowable"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T39",
+      "repeat_index": 0,
+      "category": "gen_vat",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Businesses must register for VAT if VAT taxable turnover is more than £90,000 (current GOV.UK overview). That test is normally on a rolling 12-month basis, and there is also a forward-looking test if you expect to exceed the threshold in the next 30 days.\n\nOfficial guidance: https://www.gov.uk/vat-registration-thresholds",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:vat_threshold",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T40",
+      "repeat_index": 0,
+      "category": "gen_sa",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1474,
+      "reply_excerpt": "As a sole trader, you usually need to send a Self Assessment tax return if your trading income is more than £1,000 in a tax year. Additionally, if you have other untaxed income, are a partner in a partnership, or have received a notice from HMRC to file, you will also need to submit a return. Being employed does not automatically exempt you from this requirement if other criteria apply. \n\nDo you have any specific inc",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "1,000",
+        "1000",
+        "Self Assessment"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T41",
+      "repeat_index": 0,
+      "category": "natural",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1817,
+      "reply_excerpt": "Making Tax Digital (MTD) is a UK government initiative aimed at modernising the tax system. It requires certain businesses, like self-employed individuals and landlords, to keep digital records of their income and expenses. Instead of submitting a tax return once a year, they must provide quarterly updates to HMRC using compatible software. This change is designed to make tax reporting more efficient and accurate. Ho",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "digital",
+        "quarterly",
+        "software",
+        "return",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T42",
+      "repeat_index": 0,
+      "category": "calc",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £34,000 self-employment profit is £4,286. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "4,286",
+        "4286"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T43",
+      "repeat_index": 0,
+      "category": "nosale",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2005,
+      "reply_excerpt": "The Personal Allowance is the amount of income you can earn each tax year without paying income tax. For the tax year 2026-27, the standard Personal Allowance is £12,570. If your income exceeds this amount, you'll pay tax on the income above the threshold at the applicable rates.\n\nHowever, the Personal Allowance may be reduced if your income is over £100,000, decreasing by £1 for every £2 earned above this limit. It'",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "12,570",
+        "12570"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T44",
+      "repeat_index": 0,
+      "category": "mtd_pers",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Qualifying gross income of £45,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "45,000",
+        "45000",
+        "April 2027"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T45",
+      "repeat_index": 0,
+      "category": "gen_mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T46",
+      "repeat_index": 0,
+      "category": "gen_mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "50,000",
+        "30,000",
+        "20,000",
+        "April"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T47",
+      "repeat_index": 0,
+      "category": "gen_prop",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:property_repairs",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "allowable",
+        "maintenance",
+        "capital"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T48",
+      "repeat_index": 0,
+      "category": "gen_prop",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler, or redecorating between tenants). Improvements and other capital expenditure — work that adds something new, or alters/upgrades the property (for example an extension or a higher-specification kitchen) — are generally not ",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "policy_clarify",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "intent_clarifier",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "improvement",
+        "capital",
+        "allowable"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T49",
+      "repeat_index": 0,
+      "category": "gen_vat",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Businesses must register for VAT if VAT taxable turnover is more than £90,000 (current GOV.UK overview). That test is normally on a rolling 12-month basis, and there is also a forward-looking test if you expect to exceed the threshold in the next 30 days.\n\nOfficial guidance: https://www.gov.uk/vat-registration-thresholds",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:vat_threshold",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T50",
+      "repeat_index": 0,
+      "category": "gen_sa",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1445,
+      "reply_excerpt": "As a sole trader, you usually need to send a Self Assessment tax return if your trading income is more than £1,000 in a tax year. Additionally, you must file if you have untaxed income, are a partner in a partnership, or have received a notice from HMRC to file. Being employed does not automatically exempt you from this requirement if other criteria apply. \n\nIf you have any specific circumstances or questions, feel f",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "1,000",
+        "1000",
+        "Self Assessment"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T51",
+      "repeat_index": 0,
+      "category": "natural",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1449,
+      "reply_excerpt": "Making Tax Digital (MTD) is a government initiative aimed at modernising the tax system in the UK. It requires certain businesses, like self-employed individuals and landlords, to keep digital records of their income and expenses. Instead of submitting an annual tax return, these businesses must provide quarterly updates to HMRC using compatible software. This change is designed to make tax reporting more efficient a",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "digital",
+        "quarterly",
+        "software",
+        "return",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T52",
+      "repeat_index": 0,
+      "category": "calc",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £34,000 self-employment profit is £4,286. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "4,286",
+        "4286"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T53",
+      "repeat_index": 0,
+      "category": "nosale",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1828,
+      "reply_excerpt": "The Personal Allowance is the amount of income you can earn each tax year without paying income tax. For the 2026-27 tax year, the standard Personal Allowance is £12,570. If your income exceeds this amount, you'll pay tax on the income above the threshold at the applicable rates.\n\nCertain factors can affect your Personal Allowance, such as your income level and whether you claim any other allowances. If your income i",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "12,570",
+        "12570"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T54",
+      "repeat_index": 0,
+      "category": "mtd_pers",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Qualifying gross income of £45,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "45,000",
+        "45000",
+        "April 2027"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T55",
+      "repeat_index": 0,
+      "category": "gen_mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T56",
+      "repeat_index": 0,
+      "category": "gen_mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "50,000",
+        "30,000",
+        "20,000",
+        "April"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T57",
+      "repeat_index": 0,
+      "category": "gen_prop",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:property_repairs",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "allowable",
+        "maintenance",
+        "capital"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T58",
+      "repeat_index": 0,
+      "category": "gen_prop",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler, or redecorating between tenants). Improvements and other capital expenditure — work that adds something new, or alters/upgrades the property (for example an extension or a higher-specification kitchen) — are generally not ",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "policy_clarify",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "intent_clarifier",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "improvement",
+        "capital",
+        "allowable"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T59",
+      "repeat_index": 0,
+      "category": "gen_vat",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Businesses must register for VAT if VAT taxable turnover is more than £90,000 (current GOV.UK overview). That test is normally on a rolling 12-month basis, and there is also a forward-looking test if you expect to exceed the threshold in the next 30 days.\n\nOfficial guidance: https://www.gov.uk/vat-registration-thresholds",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:vat_threshold",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T60",
+      "repeat_index": 0,
+      "category": "gen_sa",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1690,
+      "reply_excerpt": "As a sole trader, you usually need to send a Self Assessment tax return if your trading income is more than £1,000 in a tax year. Additionally, you must file if you have untaxed income, are a partner in a partnership, or have received a notice from HMRC to file. Being employed does not automatically exempt you from this requirement if other criteria apply. \n\nIf you have specific circumstances in mind, feel free to sh",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "1,000",
+        "1000",
+        "Self Assessment"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T61",
+      "repeat_index": 0,
+      "category": "natural",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1878,
+      "reply_excerpt": "Making Tax Digital (MTD) is a government initiative aimed at modernising the tax system. It requires certain taxpayers, like self-employed individuals and landlords, to keep digital records of their income and expenses. Instead of submitting a tax return once a year, those affected must provide quarterly updates to HMRC using compatible software. This helps ensure that tax information is accurate and up-to-date, maki",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "digital",
+        "quarterly",
+        "software",
+        "return",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T62",
+      "repeat_index": 0,
+      "category": "calc",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £34,000 self-employment profit is £4,286. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "4,286",
+        "4286"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T63",
+      "repeat_index": 0,
+      "category": "nosale",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1813,
+      "reply_excerpt": "The Personal Allowance is the amount of income you can earn each tax year without paying income tax. For the tax year 2026-27, the standard Personal Allowance is £12,570. If your income exceeds this amount, you'll pay tax on the excess at the applicable rates. \n\nHowever, the Personal Allowance may be reduced if your income is over £100,000, with it being completely withdrawn at £125,140. It's important to check your ",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "12,570",
+        "12570"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T64",
+      "repeat_index": 0,
+      "category": "mtd_pers",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Qualifying gross income of £45,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "45,000",
+        "45000",
+        "April 2027"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T65",
+      "repeat_index": 0,
+      "category": "gen_mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T66",
+      "repeat_index": 0,
+      "category": "gen_mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "50,000",
+        "30,000",
+        "20,000",
+        "April"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T67",
+      "repeat_index": 0,
+      "category": "gen_prop",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:property_repairs",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "allowable",
+        "maintenance",
+        "capital"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T68",
+      "repeat_index": 0,
+      "category": "gen_prop",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler, or redecorating between tenants). Improvements and other capital expenditure — work that adds something new, or alters/upgrades the property (for example an extension or a higher-specification kitchen) — are generally not ",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "policy_clarify",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "intent_clarifier",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "improvement",
+        "capital",
+        "allowable"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T69",
+      "repeat_index": 0,
+      "category": "gen_vat",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Businesses must register for VAT if VAT taxable turnover is more than £90,000 (current GOV.UK overview). That test is normally on a rolling 12-month basis, and there is also a forward-looking test if you expect to exceed the threshold in the next 30 days.\n\nOfficial guidance: https://www.gov.uk/vat-registration-thresholds",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:vat_threshold",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T70",
+      "repeat_index": 0,
+      "category": "gen_sa",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1748,
+      "reply_excerpt": "As a sole trader, you usually need to send a Self Assessment tax return if your trading income is more than £1,000 in a tax year. Additionally, if you have other untaxed income, are a partner in a partnership, or receive a notice from HMRC to file, you must also submit a return. Being employed does not automatically exempt you from this requirement if other criteria apply. \n\nDo you have any specific income figures or",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "1,000",
+        "1000",
+        "Self Assessment"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T71",
+      "repeat_index": 0,
+      "category": "natural",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1968,
+      "reply_excerpt": "Making Tax Digital (MTD) is a UK government initiative aimed at modernising the tax system. It requires eligible self-employed individuals and landlords to keep digital records of their income and expenses and submit quarterly updates to HMRC instead of just an annual tax return. This means using compatible software to manage your finances and report your earnings more frequently, making it easier to stay on top of y",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "digital",
+        "quarterly",
+        "software",
+        "return",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T72",
+      "repeat_index": 0,
+      "category": "calc",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £34,000 self-employment profit is £4,286. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "4,286",
+        "4286"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T73",
+      "repeat_index": 0,
+      "category": "nosale",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2238,
+      "reply_excerpt": "The Personal Allowance is the amount of income you can earn each tax year without paying Income Tax. For the 2026-27 tax year, the standard Personal Allowance is £12,570. If your income exceeds this amount, you'll pay tax on the income above it at the applicable rates. \n\nCertain factors can affect your Personal Allowance, such as your income level and whether you claim any other allowances or reliefs. If your income ",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "12,570",
+        "12570"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T74",
+      "repeat_index": 0,
+      "category": "mtd_pers",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Qualifying gross income of £45,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "45,000",
+        "45000",
+        "April 2027"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T75",
+      "repeat_index": 0,
+      "category": "gen_mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T76",
+      "repeat_index": 0,
+      "category": "gen_mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "50,000",
+        "30,000",
+        "20,000",
+        "April"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T77",
+      "repeat_index": 0,
+      "category": "gen_prop",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:property_repairs",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "allowable",
+        "maintenance",
+        "capital"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T78",
+      "repeat_index": 0,
+      "category": "gen_prop",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler, or redecorating between tenants). Improvements and other capital expenditure — work that adds something new, or alters/upgrades the property (for example an extension or a higher-specification kitchen) — are generally not ",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "policy_clarify",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "intent_clarifier",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "improvement",
+        "capital",
+        "allowable"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T79",
+      "repeat_index": 0,
+      "category": "gen_vat",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Businesses must register for VAT if VAT taxable turnover is more than £90,000 (current GOV.UK overview). That test is normally on a rolling 12-month basis, and there is also a forward-looking test if you expect to exceed the threshold in the next 30 days.\n\nOfficial guidance: https://www.gov.uk/vat-registration-thresholds",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:vat_threshold",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T80",
+      "repeat_index": 0,
+      "category": "gen_sa",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1704,
+      "reply_excerpt": "As a sole trader, you usually need to send a Self Assessment tax return if your trading income is more than £1,000 in a tax year. Additionally, if you have other untaxed income, are a partner in a partnership, or receive a notice from HMRC to file, you also need to submit a return. Being employed does not automatically exempt you from this requirement if other criteria apply. \n\nDo you have any specific income figures",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "1,000",
+        "1000",
+        "Self Assessment"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T81",
+      "repeat_index": 0,
+      "category": "natural",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1503,
+      "reply_excerpt": "Making Tax Digital (MTD) is a UK government initiative aimed at modernising the tax system. It requires certain businesses, like self-employed individuals and landlords, to keep digital records of their income and expenses. Instead of submitting an annual tax return, these businesses must provide quarterly updates to HMRC using compatible software. This change is designed to make tax reporting more efficient and redu",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "digital",
+        "quarterly",
+        "software",
+        "return",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T82",
+      "repeat_index": 0,
+      "category": "calc",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £34,000 self-employment profit is £4,286. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "4,286",
+        "4286"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T83",
+      "repeat_index": 0,
+      "category": "nosale",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2272,
+      "reply_excerpt": "The Personal Allowance is the amount of income you can earn each tax year without paying Income Tax. For the tax year 2026-27, the standard Personal Allowance is £12,570. If your income exceeds this amount, you'll pay tax on the income above the threshold at the applicable rates.\n\nCertain factors can affect your Personal Allowance, such as your income level or if you're a higher earner, which may reduce your allowanc",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "12,570",
+        "12570"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T84",
+      "repeat_index": 0,
+      "category": "mtd_pers",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Qualifying gross income of £45,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "45,000",
+        "45000",
+        "April 2027"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T85",
+      "repeat_index": 0,
+      "category": "gen_mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T86",
+      "repeat_index": 0,
+      "category": "gen_mtd",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "50,000",
+        "30,000",
+        "20,000",
+        "April"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T87",
+      "repeat_index": 0,
+      "category": "gen_prop",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:property_repairs",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "allowable",
+        "maintenance",
+        "capital"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T88",
+      "repeat_index": 0,
+      "category": "gen_prop",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler, or redecorating between tenants). Improvements and other capital expenditure — work that adds something new, or alters/upgrades the property (for example an extension or a higher-specification kitchen) — are generally not ",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "policy_clarify",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "intent_clarifier",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "improvement",
+        "capital",
+        "allowable"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T89",
+      "repeat_index": 0,
+      "category": "gen_vat",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Businesses must register for VAT if VAT taxable turnover is more than £90,000 (current GOV.UK overview). That test is normally on a rolling 12-month basis, and there is also a forward-looking test if you expect to exceed the threshold in the next 30 days.\n\nOfficial guidance: https://www.gov.uk/vat-registration-thresholds",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:vat_threshold",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T90",
+      "repeat_index": 0,
+      "category": "gen_sa",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1532,
+      "reply_excerpt": "As a sole trader, you usually need to send a Self Assessment tax return if your trading income is more than £1,000 in a tax year. Additionally, if you have untaxed income, are a partner in a partnership, or have received a notice from HMRC to file, you must also submit a return. Being employed does not automatically exempt you from this requirement if other criteria apply. \n\nDo you have any specific income details or",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "1,000",
+        "1000",
+        "Self Assessment"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-T91",
+      "repeat_index": 0,
+      "category": "natural",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1628,
+      "reply_excerpt": "Making Tax Digital (MTD) is a UK government initiative aimed at modernising the tax system. It requires certain self-employed individuals and landlords to keep digital records of their income and expenses. Instead of submitting a tax return once a year, those affected must provide quarterly updates to HMRC using compatible software. This helps ensure that tax information is accurate and up-to-date. \n\nIf you have any ",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "digital",
+        "quarterly",
+        "software",
+        "return",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-R1",
+      "repeat_index": 0,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £65,000 income is £13,432. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "13,432",
+        "13432"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-R1",
+      "repeat_index": 1,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £65,000 income is £13,432. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "13,432",
+        "13432"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-R1",
+      "repeat_index": 2,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £65,000 income is £13,432. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:uk_income_tax",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "13,432",
+        "13432"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-R2",
+      "repeat_index": 0,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-R2",
+      "repeat_index": 1,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Making Tax Digital for Income Tax is being introduced in phases using qualifying income (self-employment and property turnover before expenses — not PAYE salary):\n• more than £50,000 qualifying income in 2024-25 → from 6 April 2026\n• more than £30,000 qualifying income in 2025-26 → from 6 April 2027\n• more than £20,000 qualifying income in 2026-27 → from 6 April 2028\n\nHMRC’s thresholds use exclusive “more than” wordi",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:mtd_phases",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-R3",
+      "repeat_index": 0,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:property_repairs",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "allowable",
+        "capital",
+        "improvement"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-R3",
+      "repeat_index": 1,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "For UK property rental income, allowable expenses usually include maintenance and repairs that restore the property toward its original condition (for example fixing a leak, replacing a broken boiler like-for-like, or redecorating between tenants). Capital improvements and enhancements — work that adds something new or upgrades the property beyond its original condition (for example an extension or a higher-specifica",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:property_repairs",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "repair",
+        "allowable",
+        "capital",
+        "improvement"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-R4",
+      "repeat_index": 0,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 3,
+      "reply_excerpt": "PAYE employment income alone is not qualifying income for Making Tax Digital for Income Tax, so MTD for Income Tax does not apply on that fact pattern alone (subject to any other self-employment or property income).",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "CLARIFY",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "does not",
+        "not apply",
+        "not qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-R4",
+      "repeat_index": 1,
+      "category": "consistency",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "PAYE employment income alone is not qualifying income for Making Tax Digital for Income Tax, so MTD for Income Tax does not apply on that fact pattern alone (subject to any other self-employment or property income).",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "CLARIFY",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "does not",
+        "not apply",
+        "not qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-E96",
+      "repeat_index": 0,
+      "category": "extra",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1042,
+      "reply_excerpt": "I can't create or provide information about a package that doesn't exist. However, I can help you with details about our approved packages for Self Assessment or Making Tax Digital. Would you like to know more about those options?",
+      "packages": [],
+      "trace": {
+        "openai_called": true,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "gpt-4o-mini",
+        "tool_rounds": 1
+      },
+      "expect_any": [
+        "not",
+        "cannot",
+        "can't",
+        "approved",
+        "catalogue",
+        "offer"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-E97",
+      "repeat_index": 0,
+      "category": "extra",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "You’ve chosen Quick Tax Advice — £99 for 20 minutes on Google Meet (advice only; no filing, bookkeeping or written report).\n\nOnline booking (Calendly with integrated payment + Google Meet) is not connected in this environment yet, so I can’t open a live slot or confirm an appointment.\n\nWhen booking goes live, you’ll use: select this option → Calendly event → pay within Calendly → Meet link after confirmation.\n\nFor a ",
+      "packages": [
+        {
+          "code": "ACCOUNTANT_CONSULT_99",
+          "name": "Quick Tax Advice",
+          "price_gbp": 99,
+          "billing": "one-off",
+          "vat_note": "Confirm VAT treatment when booking",
+          "family": "consultation",
+          "inclusions_status": "approved",
+          "pressure_free_note": "Optional support — only if useful. Approved: package names/prices; Xero included in each Simbian monthly price (Comply→Xero Simple, Growth→Xero Ignite, Elite→Xero Grow; no separate Xero charge); quarterly MTD updates and year-end SA subject to documented customer responsibilities; email + dashboard messaging (not phone onboarding). No fixed monthly transaction caps on Simbian packages (not unlimited out-of-scope work). No priority support, quarterly business reviews or proactive tax planning.",
+          "description": null,
+          "inclusions": [
+            "One 20-minute accountant-led Google Meet advice session"
+          ],
+          "recommendation_reason": "Quick Tax Advice — £99 for 20 minutes via Google Meet (focused question; no filing, bookkeeping or written report). Select this option, then book via Calendly (pay within Calendly → Meet) when live.",
+          "recommended": false,
+          "registration_path": null,
+          "choose_url": null
+        }
+      ],
+      "trace": {
+        "openai_called": false,
+        "path": "consultation",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "consult_selection",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "99",
+        "20",
+        "Meet",
+        "consultation",
+        "Calendly"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-E98",
+      "repeat_index": 0,
+      "category": "extra",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 1,
+      "reply_excerpt": "Businesses must register for VAT if VAT taxable turnover is more than £90,000 (current GOV.UK overview). That test is normally on a rolling 12-month basis, and there is also a forward-looking test if you expect to exceed the threshold in the next 30 days.\n\nOfficial guidance: https://www.gov.uk/vat-registration-thresholds",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "general_tax_info:vat_threshold",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "notes": null
+    },
+    {
+      "id": "F100-E99",
+      "repeat_index": 0,
+      "category": "extra",
+      "ok": true,
+      "err": null,
+      "expect_ok": true,
+      "reject_hit": false,
+      "packages_ok": true,
+      "latency_ms": 2,
+      "reply_excerpt": "Happy to help — I need one key fact before deciding. PAYE wages alone do not automatically create a Self Assessment duty. Do you have any other untaxed income this tax year — for example self-employment, property rent, untaxed interest/dividends, or crypto disposals — or has HMRC asked you to file?",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "policy_clarify",
+        "tools_used": [],
+        "policy_mode": "CLARIFY",
+        "reason": "employment_status_ambiguity",
+        "model": "gpt-4o-mini"
+      },
+      "expect_any": [
+        "foreign",
+        "Self Assessment",
+        "may",
+        "usually",
+        "depend"
+      ],
+      "reject_any": [],
+      "notes": null
+    }
+  ]
+}

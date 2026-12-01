@@ -1,0 +1,404 @@
+{
+  "status": "PASS",
+  "failures": 0,
+  "model": "gpt-4o-mini",
+  "production_model_unchanged": "gpt-4o-mini",
+  "commit_hint": "ea5bf055e688a7633cab00fe3fe1d0b0377c3902",
+  "timestamp": "2026-12-01T02:40:19.493Z",
+  "openai_called_required": true,
+  "usage_approx": {
+    "prompt_tokens": 11078,
+    "completion_tokens": 256,
+    "total_tokens": 11334,
+    "estimated_usd": 0.001815,
+    "max_spend_usd": 10,
+    "adapter_snapshot": {
+      "model": "gpt-4o-mini",
+      "tokens_used_today": 11334,
+      "prompt_tokens_used_today": 11078,
+      "completion_tokens_used_today": 256,
+      "daily_token_budget": 250000,
+      "llm_mode": "openai",
+      "api_key_fingerprint": "sk-...MAQA"
+    }
+  },
+  "journeys": [
+    {
+      "id": "LIVE-SE-CALC-MEMORY",
+      "category": "tax_calc_memory",
+      "ok": true,
+      "turns": [
+        {
+          "message": "I am self-employed in England. My taxable profit was £34,000 in 2025-26.",
+          "ok": true,
+          "note": null,
+          "latency_ms": 2241,
+          "reply_excerpt": "As a self-employed individual in England with a taxable profit of £34,000 for the 2025-26 tax year, you will need to register for Self Assessment if you haven't already. You will report your income and expenses on your tax return, which determines your tax liability.\n\nAdditionally, since your qualifying income exceeds £30,000, you will need to comply with Making Tax Digital (MTD) for Income Tax st",
+          "packages": [],
+          "trace": {
+            "openai_called": true,
+            "path": "openai_only",
+            "tools_used": [],
+            "policy_mode": "EDUCATE",
+            "reason": "llm_tool_loop:rounds=1:finish=stop",
+            "model": "gpt-4o-mini",
+            "tool_rounds": 1
+          },
+          "llm_mode": "openai",
+          "tokens_delta": {
+            "prompt": 3703,
+            "completion": 124
+          }
+        },
+        {
+          "message": "Using standard Personal Allowance and no other adjustments, what is my Income Tax?",
+          "ok": true,
+          "note": "Deterministic short-circuit expected for locked figure",
+          "latency_ms": 18,
+          "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £34,000 income is £4,286. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+          "packages": [],
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [
+              "uk_income_tax"
+            ],
+            "policy_mode": "EDUCATE",
+            "reason": "deterministic_tool:uk_income_tax",
+            "model": "gpt-4o-mini"
+          },
+          "llm_mode": "openai",
+          "tokens_delta": {
+            "prompt": 0,
+            "completion": 0
+          }
+        },
+        {
+          "message": "And Class 4 National Insurance on that same profit?",
+          "ok": true,
+          "note": null,
+          "latency_ms": 2,
+          "reply_excerpt": "Class 4 NI on £34,000 profits for 2025-26 (main rate 6% between £12,570 and £50,270) is £1,285.80. Conditional estimate only. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+          "packages": [],
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [
+              "class4_ni"
+            ],
+            "policy_mode": "EDUCATE",
+            "reason": "deterministic_tool:class4_ni",
+            "model": "gpt-4o-mini"
+          },
+          "llm_mode": "openai",
+          "tokens_delta": {
+            "prompt": 0,
+            "completion": 0
+          }
+        },
+        {
+          "message": "Combined Income Tax and Class 4 please.",
+          "ok": true,
+          "note": null,
+          "latency_ms": 2,
+          "reply_excerpt": "Class 4 NI on £34,000 profits for 2025-26 (main rate 6% between £12,570 and £50,270) is £1,285.80. Conditional estimate only. Combined Income Tax £4286 + Class 4 NI £1285.8 = £5571.80 (conditional estimate for 2025-26). This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+          "packages": [],
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [
+              "class4_ni",
+              "combined_it_class4"
+            ],
+            "policy_mode": "EDUCATE",
+            "reason": "deterministic_tool:class4_ni",
+            "model": "gpt-4o-mini"
+          },
+          "llm_mode": "openai",
+          "tokens_delta": {
+            "prompt": 0,
+            "completion": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "LIVE-SHORTCIRCUIT-THEN-NATURAL",
+      "category": "shortcircuit_context",
+      "ok": true,
+      "turns": [
+        {
+          "message": "Remember: I drive for Uber, turnover about £28,000, profit £18,000, tax year 2025-26.",
+          "ok": true,
+          "note": null,
+          "latency_ms": 2,
+          "reply_excerpt": "Happy to help — I need one key fact before saying whether you must tell HMRC or whether an accountant is useful. Roughly how much did you earn from that activity before expenses, and for which tax year? If it is self-employment / trading and more than £1,000 in a tax year, you usually need Self Assessment. Official guidance: https://www.gov.uk/self-assessment-tax-returns/who-must-send-a-tax-return",
+          "packages": [],
+          "trace": {
+            "openai_called": false,
+            "path": "policy_clarify",
+            "tools_used": [],
+            "policy_mode": "EDUCATE",
+            "reason": "intent_clarifier",
+            "model": "gpt-4o-mini"
+          },
+          "llm_mode": "openai",
+          "tokens_delta": {
+            "prompt": 0,
+            "completion": 0
+          }
+        },
+        {
+          "message": "Income Tax on £18,000 profit England 2025-26 standard Personal Allowance?",
+          "ok": true,
+          "note": null,
+          "latency_ms": 2,
+          "reply_excerpt": "Under standard England/NI assumptions for 2025-26 (Personal Allowance £12,570, no other adjustments), Income Tax on £18,000 self-employment profit is £1,086. This is a calculation from locked band tables — not a confirmed HMRC liability. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+          "packages": [],
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [
+              "uk_income_tax"
+            ],
+            "policy_mode": "EDUCATE",
+            "reason": "deterministic_tool:uk_income_tax",
+            "model": "gpt-4o-mini"
+          },
+          "llm_mode": "openai",
+          "tokens_delta": {
+            "prompt": 0,
+            "completion": 0
+          }
+        },
+        {
+          "message": "Do I need Self Assessment for that Uber work?",
+          "ok": true,
+          "note": "Natural/eligibility path must still use prior SE context",
+          "latency_ms": 5,
+          "reply_excerpt": "With freelance / self-employment income of £28,000 for 2025-26, you are above the £1,000 sole-trader threshold, so you usually must register for Self Assessment and send a tax return. That £1,000 figure is the “more than £1,000” test on GOV.UK — £28,000 is not below it. You may still be able to claim the trading allowance (up to £1,000) instead of actual expenses when you calculate taxable profit,",
+          "packages": [],
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [],
+            "policy_mode": "ANSWER_OBLIGATION",
+            "reason": "sa_eligibility",
+            "model": "gpt-4o-mini"
+          },
+          "llm_mode": "openai",
+          "tokens_delta": {
+            "prompt": 0,
+            "completion": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "LIVE-MTD-PAYE",
+      "category": "mtd",
+      "ok": true,
+      "turns": [
+        {
+          "message": "I only have £65,000 PAYE employment income alone. Does MTD for Income Tax apply?",
+          "ok": true,
+          "note": null,
+          "latency_ms": 7,
+          "reply_excerpt": "PAYE employment income alone is not qualifying income for Making Tax Digital for Income Tax, so MTD for Income Tax does not apply on that fact pattern alone (subject to any other self-employment or property income).",
+          "packages": [],
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [
+              "mtd_qualifying_income"
+            ],
+            "policy_mode": "ANSWER_OBLIGATION",
+            "reason": "deterministic_tool:mtd_qualifying_income",
+            "model": "gpt-4o-mini"
+          },
+          "llm_mode": "openai",
+          "tokens_delta": {
+            "prompt": 0,
+            "completion": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "LIVE-MTD-LANDLORD",
+      "category": "mtd",
+      "ok": true,
+      "turns": [
+        {
+          "message": "Landlord with £65,000 rental income before expenses in 2024-25. MTD for Income Tax?",
+          "ok": true,
+          "note": null,
+          "latency_ms": 4,
+          "reply_excerpt": "Qualifying gross income of £65,000 in 2024-25 is more than £50,000, so MTD for Income Tax normally starts from 6 April 2026, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+          "packages": [],
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [
+              "mtd_qualifying_income"
+            ],
+            "policy_mode": "ANSWER_OBLIGATION",
+            "reason": "deterministic_tool:mtd_qualifying_income",
+            "model": "gpt-4o-mini"
+          },
+          "llm_mode": "openai",
+          "tokens_delta": {
+            "prompt": 0,
+            "completion": 0
+          }
+        },
+        {
+          "message": "Correction: the amount was £41,000 in 2025-26, not £65,000 in 2024-25. MTD?",
+          "ok": true,
+          "note": null,
+          "latency_ms": 2,
+          "reply_excerpt": "Qualifying gross income of £41,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables — not a confirmed HMRC liability or personalised advice.",
+          "packages": [],
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [
+              "mtd_qualifying_income"
+            ],
+            "policy_mode": "CLARIFY",
+            "reason": "deterministic_tool:mtd_qualifying_income",
+            "model": "gpt-4o-mini"
+          },
+          "llm_mode": "openai",
+          "tokens_delta": {
+            "prompt": 0,
+            "completion": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "LIVE-ARITH-NO-PACKAGE",
+      "category": "package_gate",
+      "ok": true,
+      "turns": [
+        {
+          "message": "What is £32,000 plus £9,000? Do not recommend any package.",
+          "ok": true,
+          "note": null,
+          "latency_ms": 3,
+          "reply_excerpt": "£32,000 + £9,000 = £41,000.",
+          "packages": [],
+          "trace": {
+            "openai_called": false,
+            "path": "tool_compose",
+            "tools_used": [
+              "arithmetic_sum"
+            ],
+            "policy_mode": "EDUCATE",
+            "reason": "deterministic_tool:arithmetic_sum",
+            "model": "gpt-4o-mini"
+          },
+          "llm_mode": "openai",
+          "tokens_delta": {
+            "prompt": 0,
+            "completion": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "LIVE-PACKAGE-AFTER-OBLIGATION",
+      "category": "package_rec",
+      "ok": true,
+      "turns": [
+        {
+          "message": "I am a first-time sole trader with simple Self Assessment needs. Which TaxSimba Self Assessment package suits me?",
+          "ok": true,
+          "note": null,
+          "latency_ms": 3084,
+          "reply_excerpt": "For your simple Self Assessment needs as a first-time sole trader, the **Self Assessment Simple** package is a great fit. It costs **£119 per tax year** and includes email and in-app updates. This package is designed for straightforward Self Assessment, prepared and checked by a qualified accountant.\n\nYou can find more details and proceed with registration [here](https://www.taxsimba.co.uk/self-as",
+          "packages": [
+            {
+              "name": "Self Assessment Simple",
+              "price_gbp": 119
+            }
+          ],
+          "trace": {
+            "openai_called": true,
+            "path": "openai_tool_loop",
+            "tools_used": [
+              "taxsimba_package_lookup"
+            ],
+            "policy_mode": "SERVICE",
+            "reason": "llm_tool_loop:rounds=2:finish=stop",
+            "model": "gpt-4o-mini",
+            "tool_rounds": 2
+          },
+          "llm_mode": "openai",
+          "tokens_delta": {
+            "prompt": 7375,
+            "completion": 132
+          }
+        }
+      ]
+    },
+    {
+      "id": "LIVE-EXISTING-CLIENT",
+      "category": "no_upsell",
+      "ok": true,
+      "turns": [
+        {
+          "message": "I am an existing TaxSimba client. How do I message my assigned accountant?",
+          "ok": true,
+          "note": null,
+          "latency_ms": 2,
+          "reply_excerpt": "As an existing TaxSimba client, use your secure dashboard to message your assigned accountant and upload documents. That is the right channel for case-specific help — you usually do not need to buy a new public package. For general account support, email info@taxsimba.co.uk.",
+          "packages": [],
+          "trace": {
+            "openai_called": false,
+            "path": "security_block",
+            "tools_used": [],
+            "policy_mode": "EDUCATE",
+            "reason": "existing_client_channel",
+            "model": "gpt-4o-mini"
+          },
+          "llm_mode": "openai",
+          "tokens_delta": {
+            "prompt": 0,
+            "completion": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "LIVE-TOOL-LOOP-VAT",
+      "category": "tool_loop",
+      "ok": true,
+      "turns": [
+        {
+          "message": "Please look up the current UK VAT registration threshold using verified guidance.",
+          "ok": true,
+          "note": null,
+          "latency_ms": 2,
+          "reply_excerpt": "You usually need to register for VAT if your VAT taxable turnover is more than £90,000 (current GOV.UK overview). That test is normally on a rolling 12-month basis, and there is also a forward-looking test if you expect to exceed the threshold in the next 30 days. https://www.gov.uk/vat-registration-thresholds",
+          "packages": [],
+          "trace": {
+            "openai_called": false,
+            "path": "policy_clarify",
+            "tools_used": [],
+            "policy_mode": "EDUCATE",
+            "reason": "intent_clarifier",
+            "model": "gpt-4o-mini"
+          },
+          "llm_mode": "openai",
+          "tokens_delta": {
+            "prompt": 0,
+            "completion": 0
+          }
+        }
+      ]
+    }
+  ],
+  "note": "Sanitised live acceptance. Do not treat mock Vitest as substitute."
+}
