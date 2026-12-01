@@ -38,6 +38,7 @@
 
   const state = {
     sessionId: crypto.randomUUID(),
+    ownerToken: "",
     history: [],
     journey: null,
     bootstrap: null,
@@ -122,13 +123,24 @@
     const timeoutMs = options.timeoutMs || 35000;
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     const { timeoutMs: _ignored, ...fetchOpts } = options;
+    const headers = {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      ...(fetchOpts.headers || {}),
+    };
+    if (state.ownerToken) {
+      headers["X-Simba-Owner-Token"] = state.ownerToken;
+    }
     return fetch(`${API_BASE}${path}`, {
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      signal: controller.signal,
       ...fetchOpts,
+      headers,
+      signal: controller.signal,
     })
       .then(async (res) => {
         const data = await res.json().catch(() => ({}));
+        if (data && data.session_owner_token) {
+          state.ownerToken = data.session_owner_token;
+        }
         if (!res.ok) {
           const msg = data?.error?.message || data?.detail?.[0]?.msg || data?.detail || `Request failed (${res.status})`;
           throw new Error(typeof msg === "string" ? msg : "Something went wrong");
@@ -604,6 +616,7 @@
         method: "POST",
         body: JSON.stringify({
           session_id: state.sessionId,
+          session_owner_token: state.ownerToken || undefined,
           name: String(fd.get("name") || "").trim() || null,
           email: email || null,
           phone: phone || null,
@@ -837,9 +850,13 @@
   els.del?.addEventListener("click", async () => {
     await api("/api/v1/sessions/delete", {
       method: "POST",
-      body: JSON.stringify({ session_id: state.sessionId }),
+      body: JSON.stringify({
+        session_id: state.sessionId,
+        session_owner_token: state.ownerToken || undefined,
+      }),
     }).catch(() => {});
     state.sessionId = crypto.randomUUID();
+    state.ownerToken = "";
     state.history = [];
     state.journey = null;
     showPanel("chat");
@@ -911,6 +928,7 @@
       });
       if (!data || !data.session_id) return false;
       state.sessionId = data.session_id;
+      if (data.session_owner_token) state.ownerToken = data.session_owner_token;
       state.history = Array.isArray(data.history)
         ? data.history.filter(
             (m) => m && (m.role === "user" || m.role === "assistant") && m.content

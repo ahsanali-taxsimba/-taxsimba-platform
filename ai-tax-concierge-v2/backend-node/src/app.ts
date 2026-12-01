@@ -7,6 +7,7 @@
 
 import express, { type Express, type NextFunction, type Request, type Response } from "express";
 import cors from "cors";
+import helmet from "helmet";
 import path from "node:path";
 import { existsSync } from "node:fs";
 
@@ -28,11 +29,18 @@ import { sessionStore } from "./sessions/store.js";
 import { VERSION } from "./version.js";
 import type { AppLocals } from "./appTypes.js";
 import { ensureRuntimeDirs } from "./ops/runtime_paths.js";
+import { OWNER_TOKEN_HEADER } from "./sessions/ownership.js";
 
 export function createApp(settings?: Settings): Express {
   const resolved = settings ?? getSettings();
   const app = express();
   ensureRuntimeDirs();
+
+  // Trusted proxy only when explicitly enabled (correct client IP for rate limits).
+  if (["1", "true", "yes"].includes(String(process.env.CONCIERGE_TRUST_PROXY || "").toLowerCase())) {
+    const hops = Number(process.env.CONCIERGE_TRUST_PROXY_HOPS || 1);
+    app.set("trust proxy", Number.isFinite(hops) && hops > 0 ? hops : 1);
+  }
 
   const llm = buildLlmAdapter(resolved);
   const analyticsRecorder = new AnalyticsRecorder();
@@ -55,7 +63,14 @@ export function createApp(settings?: Settings): Express {
   app.locals = Object.assign(app.locals, locals);
 
   app.disable("x-powered-by");
-  app.use(express.json({ limit: "1mb" }));
+  app.use(
+    helmet({
+      contentSecurityPolicy: false, // widget embeds need flexible CSP; set below per-path
+      crossOriginEmbedderPolicy: false,
+      referrerPolicy: { policy: "strict-origin-when-cross-origin" },
+    }),
+  );
+  app.use(express.json({ limit: "256kb" }));
 
   app.use(
     cors({
@@ -64,6 +79,7 @@ export function createApp(settings?: Settings): Express {
         const allowWildcard =
           !resolved.isProductionLike && allowed.includes("*");
         if (!origin) {
+          // Same-origin / non-browser clients — OK
           cb(null, true);
           return;
         }
@@ -71,7 +87,19 @@ export function createApp(settings?: Settings): Express {
           cb(null, true);
           return;
         }
-        // Reflect allowed origin only — reject others without erroring OPTIONS
+        // Published private preview: allow same Cursor host patterns when configured.
+        if (
+          resolved.isProductionLike &&
+          /(?:^https:\/\/)(?:[a-z0-9-]+\.)*(?:cursor\.com|cursorusercontent\.com)$/i.test(
+            origin,
+          ) &&
+          ["1", "true"].includes(
+            String(process.env.SIMBA_PUBLISHED_PREVIEW || "").toLowerCase(),
+          )
+        ) {
+          cb(null, true);
+          return;
+        }
         cb(null, false);
       },
       credentials: false,
@@ -80,6 +108,8 @@ export function createApp(settings?: Settings): Express {
         "Content-Type",
         "Accept",
         "X-Concierge-Ops-Token",
+        "X-Simba-Owner-Token",
+        OWNER_TOKEN_HEADER,
       ],
     }),
   );
@@ -87,6 +117,12 @@ export function createApp(settings?: Settings): Express {
   app.use((req: Request, res: Response, next: NextFunction) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    if (resolved.isProductionLike) {
+      res.setHeader(
+        "Strict-Transport-Security",
+        "max-age=31536000; includeSubDomains",
+      );
+    }
     const p = req.path;
     if (p.startsWith("/widget")) {
       res.setHeader("Content-Security-Policy", "frame-ancestors *");

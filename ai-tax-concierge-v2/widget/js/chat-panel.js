@@ -6,6 +6,7 @@
   var SITE = (qs.get("site") || "https://www.taxsimba.co.uk").replace(/\/$/, "");
 
   var SESSION_KEY = "simba_embed_session_v1";
+  var OWNER_KEY = "simba_embed_owner_v1";
   var HISTORY_KEY = "simba_embed_history_v1";
   var LEAD_EMAIL_KEY = "simba_lead_email_v1";
 
@@ -40,6 +41,27 @@
     } catch (_) {
       return "simba_ephemeral_" + Date.now();
     }
+  }
+
+  function ownerToken() {
+    try {
+      return sessionStorage.getItem(OWNER_KEY) || "";
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function saveOwnerToken(token) {
+    if (!token) return;
+    try {
+      sessionStorage.setItem(OWNER_KEY, String(token));
+    } catch (_) {}
+  }
+
+  function clearOwnerToken() {
+    try {
+      sessionStorage.removeItem(OWNER_KEY);
+    } catch (_) {}
   }
 
   function loadHistory() {
@@ -235,9 +257,15 @@
         } catch (_) {}
       }
 
+      var headers = {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      };
+      var ot = ownerToken();
+      if (ot) headers["X-Simba-Owner-Token"] = ot;
       var res = await fetch(API + "/api/v1/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: headers,
         body: JSON.stringify(payload),
       });
       var data = await res.json().catch(function () {
@@ -249,6 +277,7 @@
             "SIMBA could not answer just now.",
         );
       }
+      if (data.session_owner_token) saveOwnerToken(data.session_owner_token);
       pending.remove();
       var reply = data.reply || "I could not produce an answer.";
       appendBubble("assistant", reply, { packages: data.packages || [] });
@@ -276,7 +305,10 @@
     history = [];
     saveHistory();
     try {
-      if (opts.newSession) sessionStorage.removeItem(SESSION_KEY);
+      if (opts.newSession) {
+        sessionStorage.removeItem(SESSION_KEY);
+        clearOwnerToken();
+      }
     } catch (_) {}
     messagesEl.innerHTML = "";
     setConversationActive(false);
@@ -331,12 +363,19 @@
       ) {
         return;
       }
-      clearConversation({ newSession: true, message: "Conversation deleted" });
+      var deleteHeaders = { "Content-Type": "application/json" };
+      var deleteOt = ownerToken();
+      if (deleteOt) deleteHeaders["X-Simba-Owner-Token"] = deleteOt;
+      var sid = sessionId();
       fetch(API + "/api/v1/sessions/delete", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ session_id: sessionId() }),
+        headers: deleteHeaders,
+        body: JSON.stringify({
+          session_id: sid,
+          session_owner_token: deleteOt || undefined,
+        }),
       }).catch(function () {});
+      clearConversation({ newSession: true, message: "Conversation deleted" });
     });
   }
 

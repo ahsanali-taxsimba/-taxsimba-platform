@@ -22,6 +22,7 @@ ensureRuntimeDirs();
 const app = createApp(settings);
 
 const port = Number(process.env.PORT || 8091);
+// Bind loopback by default; externally accessible hosts must set HOST=0.0.0.0 explicitly.
 const host = process.env.HOST || "127.0.0.1";
 
 app.listen(port, host, () => {

@@ -1,5 +1,5 @@
 /**
- * Fail closed when a production-like host is misconfigured.
+ * Fail closed when a production-like / published preview host is misconfigured.
  * Does not run in unit tests unless CONCIERGE_ENFORCE_BOOT_GUARD=true.
  */
 
@@ -18,31 +18,51 @@ export function validateProductionLikeBoot(
   const errors: string[] = [];
   const warnings: string[] = [];
   const host = (opts.hostname || process.env.HOSTNAME || "").toLowerCase();
+  const published = ["1", "true", "yes"].includes(
+    String(process.env.SIMBA_PUBLISHED_PREVIEW || "")
+      .trim()
+      .toLowerCase(),
+  );
   const looksCustomerHost =
     /taxsimba\.co\.uk$/.test(host) ||
     String(process.env.SIMBA_PUBLIC_HOST || "")
       .toLowerCase()
       .includes("taxsimba.co.uk");
 
-  if (settings.isProductionLike || looksCustomerHost) {
-    if (settings.conciergeEnv === "development") {
+  if (settings.isProductionLike || looksCustomerHost || published) {
+    if (settings.conciergeEnv === "development" && (looksCustomerHost || published)) {
       errors.push(
-        "CONCIERGE_ENV=development is not allowed on staging/production or taxsimba.co.uk hosts.",
+        "CONCIERGE_ENV=development is not allowed on staging/production/preview or taxsimba.co.uk hosts.",
       );
     }
-    if (settings.conciergeForceMockLlm) {
-      errors.push(
-        "CONCIERGE_FORCE_MOCK_LLM must be false on staging/production.",
-      );
+    if (settings.conciergeForceMockLlm && settings.conciergeEnv === "production") {
+      errors.push("CONCIERGE_FORCE_MOCK_LLM must be false on production.");
     }
-    if (!settings.openaiApiKey.trim()) {
-      errors.push("OPENAI_API_KEY is required on staging/production.");
+    if (
+      !settings.openaiApiKey.trim() &&
+      !settings.conciergeForceMockLlm
+    ) {
+      errors.push(
+        "OPENAI_API_KEY is required on staging/production/preview unless CONCIERGE_FORCE_MOCK_LLM is explicitly enabled for synthetic demos.",
+      );
     }
     if (settings.corsOrigins.includes("*")) {
-      errors.push("Wildcard CORS is not allowed on staging/production.");
+      errors.push("Wildcard CORS is not allowed on staging/production/preview.");
     }
-  } else if (settings.conciergeEnv === "development" && looksCustomerHost) {
-    errors.push("Customer host detected with development env.");
+    if (settings.corsOrigins.includes("null")) {
+      errors.push("Opaque CORS origin 'null' is not allowed on staging/production/preview.");
+    }
+    if (
+      settings.isProductionLike &&
+      settings.corsOrigins.some((o) => /localhost|127\.0\.0\.1/i.test(o)) &&
+      !["1", "true"].includes(
+        String(process.env.CONCIERGE_ALLOW_DEV_CORS || "").toLowerCase(),
+      )
+    ) {
+      errors.push(
+        "Localhost CORS origins are not allowed on externally accessible environments without CONCIERGE_ALLOW_DEV_CORS=true.",
+      );
+    }
   }
 
   if (
@@ -61,7 +81,7 @@ export function validateProductionLikeBoot(
   const enforce =
     opts.enforce !== undefined
       ? opts.enforce
-      : envEnforce || settings.isProductionLike;
+      : envEnforce || settings.isProductionLike || published;
 
   return {
     ok: enforce ? errors.length === 0 : true,

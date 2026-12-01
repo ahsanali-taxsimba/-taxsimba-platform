@@ -70,12 +70,15 @@ describe("secure workspace handoff", () => {
       })
       .expect(200);
     expect(chat.body.reply).toBeTruthy();
+    const owner = chat.body.session_owner_token as string;
 
     const created = await request(app)
       .post("/api/v1/sessions/handoff")
+      .set("X-Simba-Owner-Token", owner || "")
       .send({
         session_id: "handoff-http-1",
         draft: "Do I need MTD?",
+        session_owner_token: owner,
       })
       .expect(201);
     expect(created.body.handoff_token).toMatch(/^[a-f0-9]{64}$/);
