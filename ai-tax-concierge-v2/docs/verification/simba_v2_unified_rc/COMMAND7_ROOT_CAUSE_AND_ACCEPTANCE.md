@@ -1,6 +1,7 @@
 # Command 7 — Root cause correction & independent acceptance
 
-**Tested tip:**   
+**Tested tip (live suites):** `7696921660ce383e2c867812f536991d68a62843`  
+**Docs pin tip:** see branch HEAD after this report pin  
 **PR:** https://github.com/ahsanali-taxsimba/-taxsimba-platform/pull/47  
 **Production model:** unchanged (`gpt-4o-mini`)  
 **Merge / production deploy:** not performed  
@@ -14,9 +15,9 @@
 |---|---|
 | `5a2b1e8` | Command 6 functional tip (money parsing + held-out stress + evidence) |
 | `4cb8a92` | Docs-only follow-up pinning Command 6 staging report SHA onto `5a2b1e8` |
-| Command 7 tip | This corrective release — **all Command 7 live evidence corresponds to this tip** |
+| `7696921` | Command 7 functional tip — **all Command 7 live OpenAI evidence corresponds to this commit** |
 
-Relationship: `4cb8a92` = `5a2b1e8` + one docs line. CI was green on both. Command 7 supersedes them as the RC head under test.
+Relationship: `4cb8a92` = `5a2b1e8` + one docs line. Command 7 live regression/fresh suites were executed against the tree committed as `7696921`. Later docs-only pins do not change runtime behaviour.
 
 ---
 
