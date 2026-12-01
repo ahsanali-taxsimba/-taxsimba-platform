@@ -226,9 +226,15 @@ export const JourneyAdvanceSchema = z.object({
 });
 
 export const AnalyticsTrackSchema = z.object({
-  session_id: z.string(),
-  event: z.string().regex(/^[a-z0-9_]+$/),
-  meta: z.record(z.unknown()).default({}),
+  session_id: z.string().min(1).max(128),
+  event: z.string().regex(/^[a-z0-9_]{1,64}$/),
+  meta: z
+    .record(z.unknown())
+    .default({})
+    .refine(
+      (m) => Object.keys(m).length <= 12,
+      "meta may contain at most 12 keys",
+    ),
 });
 
 export const SessionDeleteSchema = z.object({

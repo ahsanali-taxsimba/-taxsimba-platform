@@ -36,6 +36,7 @@ import type {
   QuarantineItem,
   WatchlistConfig,
 } from "./types.js";
+import { containedJsonPath } from "../../security/safe_id.js";
 
 function loadWatchlist(): WatchlistConfig {
   const p = path.join(DATA_DIR, "config", "hmrc_watchlist.json");
@@ -111,7 +112,7 @@ export function listQuarantine(status?: string): QuarantineItem[] {
 }
 
 function persistQuarantine(item: QuarantineItem): void {
-  writeJson(path.join(runtimePaths.hmrcQuarantine(), `${item.id}.json`), item);
+  writeJson(containedJsonPath(runtimePaths.hmrcQuarantine(), item.id), item);
 }
 
 function blockFacts(state: HmrcState, ids: string[]): void {
@@ -430,7 +431,7 @@ export function approveQuarantine(
   opts?: { accountant_note?: string; fact_patches?: Partial<KnowledgeFact>[] },
 ): PublishedOverlay {
   ensureRuntimeDirs();
-  const qPath = path.join(runtimePaths.hmrcQuarantine(), `${quarantineId}.json`);
+  const qPath = containedJsonPath(runtimePaths.hmrcQuarantine(), quarantineId);
   if (!existsSync(qPath)) throw new Error(`Quarantine item not found: ${quarantineId}`);
   const item = readJson<QuarantineItem>(qPath, null as unknown as QuarantineItem);
   if (item.status !== "quarantined") {
@@ -485,7 +486,7 @@ export function approveQuarantine(
 }
 
 export function rejectQuarantine(quarantineId: string, note?: string): QuarantineItem {
-  const qPath = path.join(runtimePaths.hmrcQuarantine(), `${quarantineId}.json`);
+  const qPath = containedJsonPath(runtimePaths.hmrcQuarantine(), quarantineId);
   if (!existsSync(qPath)) throw new Error(`Quarantine item not found: ${quarantineId}`);
   const item = readJson<QuarantineItem>(qPath, null as unknown as QuarantineItem);
   item.status = "rejected";

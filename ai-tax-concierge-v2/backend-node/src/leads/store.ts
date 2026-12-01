@@ -47,9 +47,19 @@ function maxLeads(): number {
   return Number.isFinite(n) && n >= 1 ? Math.floor(n) : 2000;
 }
 
+function dailyMaxLeads(): number {
+  const n = Number(process.env.CONCIERGE_LEADS_DAILY_MAX || 200);
+  return Number.isFinite(n) && n >= 1 ? Math.floor(n) : 200;
+}
+
 function retentionDays(): number {
   const n = Number(process.env.CONCIERGE_LEADS_RETENTION_DAYS || 90);
   return Number.isFinite(n) && n >= 7 ? n : 90;
+}
+
+function startOfUtcDayMs(now = Date.now()): number {
+  const d = new Date(now);
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
 }
 
 function leadsDir(): string {
@@ -230,6 +240,22 @@ export async function captureLead(
         "Enquiry storage is at capacity. Please email info@taxsimba.co.uk and a teammate will help — your message was not discarded silently.",
       code: "leads_capacity",
       statusCode: 503,
+    };
+  }
+
+  const dayStart = startOfUtcDayMs();
+  const todayCount = index.filter((l) => {
+    const ts = Date.parse(l.created_at);
+    return Number.isFinite(ts) && ts >= dayStart;
+  }).length;
+  if (todayCount >= dailyMaxLeads()) {
+    saveIndex(index);
+    return {
+      ok: false,
+      error:
+        "Enquiry intake has reached today's safe limit. Please email info@taxsimba.co.uk and a teammate will help.",
+      code: "leads_daily_quota",
+      statusCode: 429,
     };
   }
 

@@ -7,6 +7,7 @@ import {
   JourneyStartSchema,
 } from "../models/schemas.js";
 import {
+  chatGlobalLimiter,
   chatIpLimiter,
   chatSessionLimiter,
 } from "../security/ratelimit.js";
@@ -30,6 +31,7 @@ export function journeysRouter(): Router {
       try {
         const body = req.body as ReturnType<typeof JourneyStartSchema.parse>;
         chatIpLimiter.check(req.ip || "unknown");
+        chatGlobalLimiter.check("chat-global");
         const { sessions, engine } = req.app.locals as AppLocals;
         const { issuedToken } = authorizeSessionAccess(
           sessions,
@@ -57,6 +59,7 @@ export function journeysRouter(): Router {
       try {
         const body = req.body as ReturnType<typeof JourneyAdvanceSchema.parse>;
         chatIpLimiter.check(req.ip || "unknown");
+        chatGlobalLimiter.check("chat-global");
         const { sessions, engine } = req.app.locals as AppLocals;
         const { issuedToken } = authorizeSessionAccess(
           sessions,

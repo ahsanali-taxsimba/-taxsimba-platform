@@ -6,7 +6,11 @@ import {
   leadsDiskStats,
   listLeads,
 } from "../leads/store.js";
-import { leadsIpLimiter, publicApiLimiter } from "../security/ratelimit.js";
+import {
+  leadsGlobalLimiter,
+  leadsIpLimiter,
+  publicApiLimiter,
+} from "../security/ratelimit.js";
 import { readOwnerToken, assertSessionOwner } from "../sessions/ownership.js";
 import { sessionStore } from "../sessions/store.js";
 import { zodValidate } from "./validate.js";
@@ -27,6 +31,7 @@ function limitPublic(req: Request, _res: Response, next: NextFunction) {
   try {
     publicApiLimiter.check(req.ip || "unknown");
     leadsIpLimiter.check(req.ip || "unknown");
+    leadsGlobalLimiter.check("leads-global");
     next();
   } catch (err) {
     next(err);
