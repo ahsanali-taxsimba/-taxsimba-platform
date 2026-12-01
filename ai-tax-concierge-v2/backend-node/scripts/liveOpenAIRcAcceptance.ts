@@ -18,9 +18,25 @@ import { randomUUID } from "node:crypto";
 import { performance } from "node:perf_hooks";
 
 import { buildLlmAdapter } from "../src/adapters/factory.js";
+import { OpenAIAdapter } from "../src/adapters/llm_openai.js";
 import { ConversationalEngine } from "../src/ai/conversational_engine.js";
 import { createSettings } from "../src/config/settings.js";
 import { SessionStore } from "../src/sessions/store.js";
+
+/** Rough list prices USD / 1M tokens for spend guard (non-production estimate). */
+const PRICE: Record<string, { in: number; out: number }> = {
+  "gpt-4o-mini": { in: 0.15, out: 0.6 },
+  "gpt-4o": { in: 2.5, out: 10 },
+};
+
+function estimateUsd(model: string, promptTokens: number, completionTokens: number): number {
+  const base = model.startsWith("gpt-4o-mini")
+    ? PRICE["gpt-4o-mini"]
+    : model.startsWith("gpt-4o")
+      ? PRICE["gpt-4o"]
+      : PRICE["gpt-4o-mini"];
+  return (promptTokens / 1e6) * base.in + (completionTokens / 1e6) * base.out;
+}
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const OUT_DIR = path.join(
@@ -204,14 +220,22 @@ async function main() {
   });
   const llm = buildLlmAdapter(settings);
   if (llm.mode !== "openai") {
-    blocked(`Adapter mode is ${llm.mode}, expected openai`);
+    blocked(`Adapter mode is ${llm.mode}, expected openai — refusing mock fallback`);
+  }
+  if (!(llm instanceof OpenAIAdapter)) {
+    blocked("Expected OpenAIAdapter instance — refusing mock fallback");
   }
 
+  const maxSpend = Number(process.env.MAX_TEST_SPEND_USD || "10");
   const sessions = new SessionStore();
   const engine = new ConversationalEngine({ llm, settings, sessions });
   const model = settings.openaiModel;
   const results: Record<string, unknown>[] = [];
   let failures = 0;
+  let promptTokens = 0;
+  let completionTokens = 0;
+  let prevPrompt = 0;
+  let prevCompletion = 0;
 
   for (const journey of JOURNEYS) {
     const sessionId = `live-rc-${journey.id}-${randomUUID().slice(0, 8)}`;
@@ -234,6 +258,25 @@ async function main() {
         journeyOk = false;
         failures += 1;
       }
+      if (res.llm_mode !== "openai") {
+        blocked("Response llm_mode is not openai — refusing mock fallback");
+      }
+      const snap = llm.usageSnapshot();
+      const pNow = Number(snap.prompt_tokens_used_today || 0);
+      const cNow = Number(snap.completion_tokens_used_today || 0);
+      const dPrompt = Math.max(0, pNow - prevPrompt);
+      const dCompletion = Math.max(0, cNow - prevCompletion);
+      prevPrompt = pNow;
+      prevCompletion = cNow;
+      promptTokens = pNow;
+      completionTokens = cNow;
+      const spend = estimateUsd(model, promptTokens, completionTokens);
+      if (spend > maxSpend) {
+        blocked(
+          `Spend guard: estimated $${spend.toFixed(4)} exceeds MAX_TEST_SPEND_USD=${maxSpend}`,
+        );
+      }
+
       turnRows.push({
         message: turn.message,
         ok,
@@ -246,6 +289,7 @@ async function main() {
         })),
         trace: res.trace || null,
         llm_mode: res.llm_mode,
+        tokens_delta: { prompt: dPrompt, completion: dCompletion },
       });
       history.push({ role: "user", content: turn.message });
       history.push({ role: "assistant", content: reply });
@@ -259,6 +303,7 @@ async function main() {
     });
   }
 
+  const spendUsd = estimateUsd(model, promptTokens, completionTokens);
   const report = {
     status: failures ? "FAIL" : "PASS",
     failures,
@@ -267,6 +312,14 @@ async function main() {
     commit_hint: process.env.SIMBA_GIT_SHA || process.env.GIT_SHA || null,
     timestamp: new Date().toISOString(),
     openai_called_required: true,
+    usage_approx: {
+      prompt_tokens: promptTokens,
+      completion_tokens: completionTokens,
+      total_tokens: promptTokens + completionTokens,
+      estimated_usd: Number(spendUsd.toFixed(6)),
+      max_spend_usd: maxSpend,
+      adapter_snapshot: llm.usageSnapshot(),
+    },
     journeys: results,
     note: "Sanitised live acceptance. Do not treat mock Vitest as substitute.",
   };

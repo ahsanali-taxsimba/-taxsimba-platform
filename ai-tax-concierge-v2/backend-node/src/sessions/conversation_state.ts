@@ -102,10 +102,27 @@ export function updateFactsFromUtterance(
 
   if (/\b(property|rental|landlord|rent)\b/i.test(lower)) {
     if (!next.income_sources.includes("property")) next.income_sources.push("property");
+    // Require an explicit £ amount — never treat tax-year digits (e.g. 2024-25) as income.
     const m = utterance.match(
-      /(?:rent|property|rental)[^\d£]{0,24}£?\s*([\d,]+(?:\.\d+)?)/i,
+      /(?:rent|property|rental)[^£]{0,40}£\s*([\d,]+(?:\.\d+)?)/i,
     );
-    if (m) next.property_gross_gbp = Number(m[1].replace(/,/g, ""));
+    const m2 = utterance.match(
+      /£\s*([\d,]+(?:\.\d+)?)\s*(?:rental|property|rent)\b/i,
+    );
+    const raw = m?.[1] || m2?.[1];
+    if (raw) next.property_gross_gbp = Number(raw.replace(/,/g, ""));
+  }
+
+  // Explicit GBP correction without repeating the income label (e.g. "Sorry — £41,000 instead").
+  if (
+    /\b(instead|correction|correct that|actually|i meant|not £)/i.test(lower) &&
+    next.income_sources.includes("property")
+  ) {
+    const corr = utterance.match(/£\s*([\d,]+(?:\.\d+)?)/);
+    if (corr) {
+      const n = Number(corr[1].replace(/,/g, ""));
+      if (Number.isFinite(n) && n >= 1000) next.property_gross_gbp = n;
+    }
   }
 
   if (

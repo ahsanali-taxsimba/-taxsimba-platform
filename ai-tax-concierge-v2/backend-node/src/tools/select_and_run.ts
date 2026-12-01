@@ -154,17 +154,18 @@ export function runToolsForTurn(
       amount = Number((tradingAmt[1] || tradingAmt[2] || "").replace(/,/g, ""));
     } else if (explicitQual) {
       amount = Number(explicitQual[1].replace(/,/g, ""));
-    } else if (
-      facts.trading_turnover_gbp != null ||
-      facts.property_gross_gbp != null
-    ) {
-      amount =
-        (facts.trading_turnover_gbp || 0) + (facts.property_gross_gbp || 0);
     } else if (!/\bpaye\b|\bsalary\b|\bemployment\b/i.test(lower)) {
+      // Prefer an explicit £ amount in THIS message over possibly stale facts.
       const amountMatch = message.match(/£\s*([\d,]+)/);
-      amount = amountMatch
-        ? Number(amountMatch[1].replace(/,/g, ""))
-        : null;
+      if (amountMatch) {
+        amount = Number(amountMatch[1].replace(/,/g, ""));
+      } else if (
+        facts.trading_turnover_gbp != null ||
+        facts.property_gross_gbp != null
+      ) {
+        amount =
+          (facts.trading_turnover_gbp || 0) + (facts.property_gross_gbp || 0);
+      }
     }
 
     const basis = parseBasisYear(message) || facts.tax_year;

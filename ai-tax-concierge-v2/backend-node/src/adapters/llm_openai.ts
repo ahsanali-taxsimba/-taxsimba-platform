@@ -30,6 +30,8 @@ export class OpenAIAdapter implements LLMAdapter {
   private readonly maxTokens: number;
   private readonly dailyTokenBudget: number;
   private tokensUsedToday = 0;
+  private promptTokensUsedToday = 0;
+  private completionTokensUsedToday = 0;
   private budgetDay: string;
   private readonly apiKeyFingerprint: string;
 
@@ -57,6 +59,8 @@ export class OpenAIAdapter implements LLMAdapter {
     if (today !== this.budgetDay) {
       this.budgetDay = today;
       this.tokensUsedToday = 0;
+      this.promptTokensUsedToday = 0;
+      this.completionTokensUsedToday = 0;
     }
   }
 
@@ -73,9 +77,22 @@ export class OpenAIAdapter implements LLMAdapter {
     }
   }
 
-  private trackUsage(usage?: { total_tokens?: number } | null): void {
+  private trackUsage(
+    usage?: {
+      total_tokens?: number;
+      prompt_tokens?: number;
+      completion_tokens?: number;
+    } | null,
+  ): void {
+    if (usage?.prompt_tokens) this.promptTokensUsedToday += usage.prompt_tokens;
+    if (usage?.completion_tokens) {
+      this.completionTokensUsedToday += usage.completion_tokens;
+    }
     if (usage?.total_tokens) {
       this.tokensUsedToday += usage.total_tokens;
+    } else {
+      this.tokensUsedToday =
+        this.promptTokensUsedToday + this.completionTokensUsedToday;
     }
   }
 
@@ -84,6 +101,8 @@ export class OpenAIAdapter implements LLMAdapter {
     return {
       model: this.model,
       tokens_used_today: this.tokensUsedToday,
+      prompt_tokens_used_today: this.promptTokensUsedToday,
+      completion_tokens_used_today: this.completionTokensUsedToday,
       daily_token_budget: this.dailyTokenBudget,
       llm_mode: "openai",
       api_key_fingerprint: this.apiKeyFingerprint,

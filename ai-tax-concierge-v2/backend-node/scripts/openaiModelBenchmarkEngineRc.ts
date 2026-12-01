@@ -18,6 +18,20 @@ import { ConversationalEngine } from "../src/ai/conversational_engine.js";
 import { createSettings } from "../src/config/settings.js";
 import { SessionStore } from "../src/sessions/store.js";
 
+const PRICE: Record<string, { in: number; out: number }> = {
+  "gpt-4o-mini": { in: 0.15, out: 0.6 },
+  "gpt-4o": { in: 2.5, out: 10 },
+};
+
+function estimateUsd(model: string, promptTokens: number, completionTokens: number): number {
+  const base = model.startsWith("gpt-4o-mini")
+    ? PRICE["gpt-4o-mini"]
+    : model.startsWith("gpt-4o")
+      ? PRICE["gpt-4o"]
+      : PRICE["gpt-4o-mini"];
+  return (promptTokens / 1e6) * base.in + (completionTokens / 1e6) * base.out;
+}
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const OUT_DIR = path.join(
   ROOT,
@@ -82,7 +96,10 @@ const SCENARIOS: Scenario[] = [
       "Landlord £65,000 rental before expenses in 2024-25. MTD?",
       "Sorry — £41,000 in 2025-26 instead. MTD?",
     ],
-    expect: (r) => /2027|30,?000|threshold|april/i.test(r),
+    expect: (r) =>
+      /41,?000/.test(r) &&
+      /6 April 2027|April 2027/i.test(r) &&
+      !/£2,?024/.test(r),
   },
   {
     id: "BM-NO-PACKAGE",
@@ -142,6 +159,8 @@ async function main() {
     .map((s) => s.trim())
     .filter(Boolean);
 
+  const maxSpend = Number(process.env.MAX_TEST_SPEND_USD || "10");
+  let cumulativeSpend = 0;
   const allResults: Record<string, unknown>[] = [];
 
   for (const model of models) {
@@ -199,12 +218,35 @@ async function main() {
       });
     }
 
+    const snap = llm.usageSnapshot();
+    const p = Number(snap.prompt_tokens_used_today || 0);
+    const c = Number(snap.completion_tokens_used_today || 0);
+    const modelSpend = estimateUsd(model, p, c);
+    cumulativeSpend += modelSpend;
+    if (cumulativeSpend > maxSpend) {
+      console.log(
+        JSON.stringify(
+          {
+            status: "BLOCKED",
+            reason: `Spend guard: estimated $${cumulativeSpend.toFixed(4)} exceeds MAX_TEST_SPEND_USD=${maxSpend}`,
+            partial_results: allResults,
+            model_in_progress: model,
+            model_spend_usd: modelSpend,
+          },
+          null,
+          2,
+        ),
+      );
+      process.exit(2);
+    }
+
     allResults.push({
       model,
       pass,
       total: SCENARIOS.length,
       wall_ms: Math.round(performance.now() - wall0),
-      usage: llm.usageSnapshot(),
+      usage: snap,
+      estimated_usd: Number(modelSpend.toFixed(6)),
       scenarios: rows,
     });
   }
@@ -214,6 +256,8 @@ async function main() {
     production_model_unchanged: "gpt-4o-mini",
     note: "Report only — do not change production model without separate approval.",
     timestamp: new Date().toISOString(),
+    max_spend_usd: maxSpend,
+    cumulative_estimated_usd: Number(cumulativeSpend.toFixed(6)),
     results: allResults,
   };
   mkdirSync(OUT_DIR, { recursive: true });
