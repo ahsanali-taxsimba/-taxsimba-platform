@@ -1,9 +1,9 @@
 branch=release/simba-unified-v2-final
 github_branch_url=https://github.com/ahsanali-taxsimba/-taxsimba-platform/tree/release/simba-unified-v2-final
 source_pr=47
-source_pr_branch=cursor/simba-v2-unified-rc-6522
-freeze_source_sha=e7284ccb0d5bb2710d972a7ef5332e259f977304
-release_tip=85de17ef9e02b7229e6e17ee05f5273e1135e782
+command14_pr=49
+command14_merge=8ea00ed6dc01ff1e0a0debbeacb39eeb65596908
+authorised_deployment_sha=8ea00ed6dc01ff1e0a0debbeacb39eeb65596908
 toxel_start_here=TOXEL_START_HERE.md
 model=gpt-4o-mini
 authorised_for=staging_acceptance_only

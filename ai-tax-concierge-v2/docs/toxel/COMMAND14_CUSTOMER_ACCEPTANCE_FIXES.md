@@ -54,11 +54,25 @@ Passing automated tests alone does **not** constitute customer acceptance. Physi
 
 ---
 
+## Purchase journey verification (browser)
+
+Verified live (2026-12-01):
+
+| Step | Result |
+|---|---|
+| SA packages visible with prices | **Yes** on `https://www.taxsimba.co.uk/pricing` |
+| MTD / Simbian packages visible | **Yes** on `https://www.taxsimba.co.uk/making-tax-digital` |
+| Soft SKU shells (`/packages/smart`, `/self-assessment-simple`, …) | Not used — generic/empty or 404 |
+| Register `?role=SA` / `?role=MTD` | Form loads; **SKU not preserved** into checkout |
+| Per-SKU Stripe checkout URL | **Not found** on public site |
+
+SIMBA cards therefore open Pricing (SA) or Making Tax Digital (MTD) and instruct the customer to select the **named** package. A service-page HTTP 200 alone is not treated as purchase completion.
+
 ## Remaining limitations / Toxel retest
 
 1. Confirm deployed API + widget SHA match the new approved release tip (digest).  
 2. Physical device: question fully below header on iPhone Safari / Android Chrome.  
-3. Click every package **Get started** button on staging embed → must open `/self-assessment` or `/making-tax-digital` (200 with content), not soft SKU shells.  
-4. Asim still reviews tax/package suitability (lowest-tier vs multi-income edge cases).  
-5. Per-SKU checkout is still not a separate live Stripe URL — family pages + register remain the verified journey.  
+3. Click every package **Get started** on staging embed → Pricing (SA) or Making Tax Digital (MTD); select named package; continue Register.  
+4. Asim still reviews tax/package suitability.  
+5. Website gap: register does not preserve package SKU — TaxSimba site change required for true one-click purchase.  
 6. Production still **NO** until staging acceptance, devices, Asim, owner approval.
