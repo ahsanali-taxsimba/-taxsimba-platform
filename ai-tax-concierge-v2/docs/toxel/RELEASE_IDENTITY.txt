@@ -1,5 +1,5 @@
 branch=cursor/simba-v2-unified-rc-6522
-commit=c05705962d643ce3cb27cfcd789298c56a3999db
-functional_commit=d6be014
+commit=ed1e51ed40b109e27809ae665bc5159914b99a31
+functional_commit=d6be014752567241e5a9fbca5360def612c3d9a4
 pr=47
 model=gpt-4o-mini
