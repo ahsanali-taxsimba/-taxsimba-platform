@@ -1,6 +1,6 @@
 # Command 6 — Staging readiness & evidence report
 
-**RC tip:** see git tip after Command 6 commit  
+**RC tip:** `5a2b1e8e568e2182eebcded3b95020f1ee27c425`  
 **PR:** https://github.com/ahsanali-taxsimba/-taxsimba-platform/pull/47  
 **Production model:** unchanged (`gpt-4o-mini`)  
 **Merge / production deploy:** not performed  
