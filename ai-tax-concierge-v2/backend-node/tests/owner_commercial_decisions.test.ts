@@ -209,7 +209,8 @@ describe("owner commercial decisions — controlled approval", () => {
     );
     expect(sole.packages).toHaveLength(1);
     expect(sole.packages[0]?.code).toBe("SA_SIMPLE");
-    expect(sole.packages[0]?.registration_path).toBe("/self-assessment");
+    expect(sole.packages[0]?.registration_path).toBe("/pricing");
+    expect(sole.packages[0]?.choose_url).toBe("https://www.taxsimba.co.uk/pricing");
 
     const cisNoAsk = recommendForMessage(
       "I am a CIS subcontractor needing Self Assessment",

@@ -48,8 +48,8 @@ html, body {
   padding: calc(8px + var(--sp-safe-t)) 12px 8px;
   border-bottom: 1px solid var(--sp-line);
   background: var(--sp-white);
-  position: sticky;
-  top: 0;
+  /* Flex sibling of the scroll body — do not overlay conversation content. */
+  position: relative;
   z-index: 5;
 }
 .sp-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -87,9 +87,15 @@ html, body {
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
-  padding: 12px 14px 18px;
-  scroll-padding-top: 12px;
+  padding: 16px 14px 18px;
+  scroll-padding-top: 24px;
   background: linear-gradient(180deg, #f7faf8 0%, #fff 42%);
+}
+.sp-turn-anchor {
+  scroll-margin-top: 20px;
+}
+.sp-bubble.user {
+  scroll-margin-top: 20px;
 }
 
 .sp-intro {

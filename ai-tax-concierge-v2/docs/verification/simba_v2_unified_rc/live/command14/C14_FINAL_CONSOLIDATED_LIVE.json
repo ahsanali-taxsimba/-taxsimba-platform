@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-01T20:08:27.401Z",
+  "turns": [
+    {
+      "msg": "I earned £51,000 in 2025/26. Do I need Making Tax Digital?",
+      "reply": "Happy to help — I need one key fact before deciding. Is that figure PAYE employment salary, self-employment turnover, property rent before expenses, or a mix — and which tax year?",
+      "packages": [],
+      "reason": "income_type_missing"
+    },
+    {
+      "msg": "That is self-employment turnover before expenses.",
+      "reply": "Since your self-employment turnover is £51,000 in the 2025-26 tax year, you will need to comply with Making Tax Digital (MTD) for Income Tax. MTD applies to those with more than £30,000 qualifying income starting from 6 April 2027. \n\nWould you like to know more about the MTD requirements or how to get started?",
+      "packages": [],
+      "reason": "llm_tool_loop:rounds=1:finish=stop"
+    },
+    {
+      "msg": "Which Self Assessment package should I get?",
+      "reply": "Based on what you shared, the approved option is **Self Assessment Simple** at £119 (per tax year) — Confirm VAT treatment on checkout. Lowest Self Assessment price that usually fits straightforward / single simple income situations. Name, price, package ID (SA_SIMPLE) and continue link all come from the TaxSimba catalogue. Open https://www.taxsimba.co.uk/pricing, select **Self Assessment Simple** (£119), then contin",
+      "packages": [
+        {
+          "code": "SA_SIMPLE",
+          "name": "Self Assessment Simple",
+          "price": 119,
+          "url": "https://www.taxsimba.co.uk/pricing"
+        }
+      ],
+      "reason": "authoritative_package_card"
+    },
+    {
+      "msg": "I earn £60,000 PAYE salary only in 2025/26. Do I need MTD?",
+      "reply": "PAYE employment income alone is not qualifying income for Making Tax Digital for Income Tax, so MTD for Income Tax does not apply on that fact pattern alone (subject to any other self-employment or property income).",
+      "packages": [],
+      "reason": "deterministic_tool:mtd_qualifying_income"
+    }
+  ]
+}

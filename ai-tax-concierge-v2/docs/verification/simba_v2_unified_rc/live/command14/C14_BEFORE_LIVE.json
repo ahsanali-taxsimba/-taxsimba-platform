@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-12-01T19:45:00Z",
+  "branch_deployed_by_toxel": "release/simba-unified-v2-final",
+  "freeze_sha_at_defect_report": "59bf0c29ec602f9c80ef5d4ec1bb46474814a861",
+  "model": "gpt-4o-mini",
+  "note": "Independent live OpenAI reproduction before Command 14 corrections",
+  "turns": [
+    {
+      "msg": "I earned £51,000 in 2025/26. Do I need Making Tax Digital?",
+      "reply": "Qualifying gross income of £51,000 in 2025-26 is more than £30,000, so MTD for Income Tax normally starts from 6 April 2027...",
+      "packages": [],
+      "reason": "deterministic_tool:mtd_qualifying_income",
+      "defect": "Assumed self-employment / QI from bare earned total"
+    },
+    {
+      "msg": "I am self-employed with that turnover. Which Self Assessment package should I get?",
+      "reply": "I recommend the **Self Assessment Smart** package at £149...",
+      "packages": [
+        {
+          "code": "SA_SIMPLE",
+          "name": "Self Assessment Simple",
+          "price": 119,
+          "url": "https://www.taxsimba.co.uk/self-assessment"
+        }
+      ],
+      "reason": "llm_tool_loop:rounds=1:finish=stop",
+      "defect": "Text Smart £149 vs card Simple £119"
+    },
+    {
+      "msg": "The Get started package link goes to a 404 page",
+      "reply": "I apologise... [Self Assessment Packages](https://www.taxsimba.co.uk/self-assessment)...",
+      "packages": [
+        {
+          "code": "SA_SIMPLE",
+          "name": "Self Assessment Simple",
+          "price": 119,
+          "url": "https://www.taxsimba.co.uk/self-assessment"
+        }
+      ],
+      "reason": "llm_tool_loop:rounds=1:finish=stop",
+      "defect": "Repeated package card instead of suppressing sales after broken-link report"
+    }
+  ],
+  "url_probe": {
+    "verified_content_200": [
+      "https://www.taxsimba.co.uk/self-assessment",
+      "https://www.taxsimba.co.uk/making-tax-digital"
+    ],
+    "soft_generic_or_empty_sku_shells": [
+      "https://www.taxsimba.co.uk/self-assessment-simple",
+      "https://www.taxsimba.co.uk/self-assessment-smart",
+      "https://www.taxsimba.co.uk/sa-simple",
+      "https://www.taxsimba.co.uk/simbian-comply",
+      "https://www.taxsimba.co.uk/packages/smart"
+    ],
+    "hard_404": ["https://www.taxsimba.co.uk/packages/simple", "https://www.taxsimba.co.uk/packages/smart"]
+  }
+}

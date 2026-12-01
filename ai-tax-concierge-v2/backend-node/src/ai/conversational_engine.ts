@@ -10,11 +10,15 @@ import {
 } from "./prompts.js";
 import {
   answerInclusionsQuestion,
+  authoritativePackageReply,
   limitPackageCodes,
   recommendForMessage,
+  reportsBrokenPackageLink,
+  scrubInventedPackageUrls,
   toPackageCards,
   visitorDeclinesSales,
   wantsPackageComparison,
+  wantsServiceRecommendation,
 } from "./recommendations.js";
 import { AnalyticsRecorder } from "../analytics/events.js";
 import { getSettings, type Settings } from "../config/settings.js";
@@ -362,13 +366,25 @@ export class ConversationalEngine {
       }
     } else if (
       mtdToolOk &&
-      !(
-        /\bpaye\b|\bsalary\b/i.test(request.message) &&
-        /\brental|property|trading|self[- ]employ|turnover/i.test(request.message)
-      )
+      (Boolean(
+        (mtdToolOk.data as { paye_excluded?: boolean } | undefined)
+          ?.paye_excluded,
+      ) ||
+        (!policyClarify &&
+          !(
+            ambiguous?.handled &&
+            ambiguous.prefer_over_eligibility_probe
+          ) &&
+          !(
+            /\bpaye\b|\bsalary\b/i.test(request.message) &&
+            /\brental|property|trading|self[- ]employ|turnover/i.test(
+              request.message,
+            )
+          )))
     ) {
-      // Mixed PAYE + property/trading: prefer existing eligibility narrative
-      // so PAYE exclusion and rental figures both appear clearly.
+      // PAYE-only MTD exclusion is definitive and must beat SA employment
+      // clarifiers. Otherwise never beat income-type clarification.
+      // Mixed PAYE + property/trading: prefer eligibility narrative path.
       reply = formatToolReply([mtdToolOk]);
       confidence = "high";
       trace = {
@@ -482,6 +498,19 @@ export class ConversationalEngine {
         ...trace,
         path: "tool_compose",
         reason: `general_tax_info:${generalTaxInfo.topic}`,
+      };
+    } else if (reportsBrokenPackageLink(request.message)) {
+      reply =
+        "Thanks for flagging that — I will not repeat the same package card. " +
+        "Use the verified package pages: https://www.taxsimba.co.uk/pricing (Self Assessment) " +
+        "and https://www.taxsimba.co.uk/making-tax-digital (Simbian / MTD). " +
+        "Select the named package on that page, then continue registration on TaxSimba. " +
+        "I do not invent per-SKU checkout URLs. If a button still fails, use WhatsApp, Enquiry or Book Advice below.";
+      confidence = "high";
+      trace = {
+        ...trace,
+        path: "service_model",
+        reason: "broken_package_link",
       };
     } else if (policyClarify) {
       // Decision-policy clarification must beat SA/MTD eligibility assertions
@@ -699,7 +728,7 @@ export class ConversationalEngine {
       }
     }
 
-    reply = scrubCustomerReply(reply);
+    reply = scrubInventedPackageUrls(scrubCustomerReply(reply));
 
     let { packages, calculators, follow_ups: followUps } =
       recommendForMessage(
@@ -712,11 +741,13 @@ export class ConversationalEngine {
     const historyDecline = (request.history || []).some(
       (m) => m.role === "user" && visitorDeclinesSales(m.content || ""),
     );
+    const brokenLink = reportsBrokenPackageLink(request.message);
     const declineSales =
       visitorDeclinesSales(request.message) ||
       historyDecline ||
       policy.facts.declinedPaidHelp ||
-      facts.declined_packages;
+      facts.declined_packages ||
+      brokenLink;
     const arithmeticOrPureCalc = toolResults.some((t) =>
       ["arithmetic_sum", "uk_income_tax", "class4_ni", "combined_it_class4"].includes(
         t.tool_id,
@@ -786,14 +817,15 @@ export class ConversationalEngine {
       calculators = [];
     }
 
-    // Mock mode: only when the customer explicitly asked which/cheapest package —
-    // never override MTD eligibility or other deterministic tax answers.
+    // Authoritative package reply (mock + live): answer text, card name, price,
+    // package ID and choose_url must come from one catalogue recommendation.
     const explicitPrimaryPackageAsk =
+      wantsServiceRecommendation(request.message) &&
       /\b(which|recommend|cheapest|suitable|best)\b/i.test(request.message) &&
       /\b(package|plan)\b/i.test(request.message);
     if (
-      this.llm.mode === "mock" &&
       !declineSales &&
+      !brokenLink &&
       packages.length === 1 &&
       explicitPrimaryPackageAsk &&
       !wantsPackageComparison(request.message) &&
@@ -804,26 +836,22 @@ export class ConversationalEngine {
       !mtdOps &&
       !supportQ &&
       !onboardingQ &&
-      !existingClientQ
+      !existingClientQ &&
+      trace.reason !== "deterministic_tool:mtd_qualifying_income" &&
+      !String(trace.reason || "").startsWith("deterministic_tool:")
     ) {
-      const p = packages[0]!;
-      const price = Number(p.price_gbp);
-      const priceLabel = Number.isInteger(price)
-        ? `£${price}`
-        : `£${price.toFixed(2)}`;
-      const signup =
-        p.choose_url ||
-        (p.registration_path
-          ? `https://www.taxsimba.co.uk${p.registration_path}`
-          : "https://www.taxsimba.co.uk/register");
-      reply =
-        `Based on what you shared, the lowest suitable approved option is ${p.name} at ${priceLabel}` +
-        `${p.billing ? ` (${p.billing})` : ""}${p.vat_note ? ` — ${p.vat_note}` : ""}. ` +
-        `${p.recommendation_reason || ""} ` +
-        `After you choose it: create an account, verify email, select the package, pay on TaxSimba, then use your dashboard for accountant-led onboarding. ` +
-        `Signup: ${signup}. ` +
-        `Say if you would like a comparison instead — I will not push every package.`;
+      reply = authoritativePackageReply(packages);
       confidence = "high";
+      trace = {
+        ...trace,
+        path: "service_model",
+        reason: "authoritative_package_card",
+      };
+    }
+
+    if (brokenLink) {
+      packages = [];
+      calculators = [];
     }
 
     this.persist(

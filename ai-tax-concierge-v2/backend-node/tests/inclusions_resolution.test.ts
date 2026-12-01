@@ -115,7 +115,8 @@ describe("inclusions resolution — Simbian names + owner decisions", () => {
 
   it("package_cards_expose_registration_paths_with_approved_inclusions", () => {
     const cards = toPackageCards(["SA_SIMPLE", "MTD_STARTER"]);
-    expect(cards[0].registration_path).toBe("/self-assessment");
+    expect(cards[0].registration_path).toBe("/pricing");
+    expect(cards[0].choose_url).toBe("https://www.taxsimba.co.uk/pricing");
     expect(cards[1].name).toBe("Simbian Comply");
     expect(cards[1].registration_path).toBe("/making-tax-digital");
     expect(Array.isArray(cards[1].inclusions)).toBe(true);
