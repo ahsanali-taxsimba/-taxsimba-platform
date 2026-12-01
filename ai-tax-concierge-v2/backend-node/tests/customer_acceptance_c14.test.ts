@@ -66,11 +66,12 @@ describe("Command 14 customer acceptance", () => {
       const p = r.packages![0]!;
       expect(p.code).toBe("SA_SMART");
       expect(p.price_gbp).toBe(149);
-      expect(p.choose_url).toBe("https://www.taxsimba.co.uk/self-assessment");
+      expect(p.choose_url).toBe("https://www.taxsimba.co.uk/pricing");
       expect(r.reply).toContain("Self Assessment Smart");
       expect(r.reply).toContain("£149");
       expect(r.reply).toContain("SA_SMART");
       expect(r.reply).toContain(p.choose_url!);
+      expect(r.reply).toMatch(/select \*\*Self Assessment Smart\*\*/i);
       expect(r.reply).not.toMatch(/Self Assessment Simple|£119/);
       expect(r.response_trace?.reason || r.trace?.reason).toBe(
         "authoritative_package_card",
@@ -80,15 +81,13 @@ describe("Command 14 customer acceptance", () => {
 
   it("uses only verified live package destinations (no soft-404 SKU paths)", () => {
     for (const code of ["SA_SIMPLE", "SA_SMART", "SA_ELITE"]) {
-      expect(verifiedPackageDestination(code).path).toBe("/self-assessment");
+      expect(verifiedPackageDestination(code).path).toBe("/pricing");
     }
     for (const code of ["MTD_STARTER", "MTD_GROWTH", "MTD_COMPLETE"]) {
       expect(verifiedPackageDestination(code).path).toBe("/making-tax-digital");
     }
     const cards = toPackageCards(["SA_SMART", "MTD_STARTER"]);
-    expect(cards[0]!.choose_url).toBe(
-      "https://www.taxsimba.co.uk/self-assessment",
-    );
+    expect(cards[0]!.choose_url).toBe("https://www.taxsimba.co.uk/pricing");
     expect(cards[1]!.choose_url).toBe(
       "https://www.taxsimba.co.uk/making-tax-digital",
     );
@@ -99,6 +98,40 @@ describe("Command 14 customer acceptance", () => {
     ).toBe(
       "Open https://www.taxsimba.co.uk/self-assessment or https://www.taxsimba.co.uk/making-tax-digital",
     );
+  });
+
+  it("answers PAYE-only MTD without assuming self-employment", async () => {
+    const engine = new ConversationalEngine({ llm: new MockLLMAdapter() });
+    const r = await engine.handle({
+      session_id: "c14-paye-mtd",
+      message:
+        "I earn £51,000 PAYE salary only in 2025/26. Do I need Making Tax Digital?",
+    });
+    expect(r.reply).toMatch(/PAYE|qualifying income|does not apply/i);
+    expect(r.reply).not.toMatch(/6 April 2027/);
+    expect(r.response_trace?.reason || r.trace?.reason).toBe(
+      "deterministic_tool:mtd_qualifying_income",
+    );
+  });
+
+  it("covers rental, mixed, turnover-vs-profit and occupation variants", async () => {
+    const engine = new ConversationalEngine({ llm: new MockLLMAdapter() });
+    const rental = await engine.handle({
+      session_id: "c14-rent",
+      message: "I have rental income of £35,000 gross in 2025/26. Do I need MTD?",
+    });
+    expect(rental.reply).toMatch(/6 April 2027/);
+    const profit = await engine.handle({
+      session_id: "c14-profit",
+      message:
+        "Sole trader profit £18,000 but turnover £42,000 in 2025/26. Do I need MTD?",
+    });
+    expect(profit.reply).toMatch(/£42,000|6 April 2027/);
+    const qi2425 = await engine.handle({
+      session_id: "c14-qi2425",
+      message: "My qualifying income was £55,000 in 2024/25. Do I need MTD?",
+    });
+    expect(qi2425.reply).toMatch(/6 April 2026/);
   });
 
   it("suppresses package cards when the customer reports a broken purchase link", async () => {
@@ -137,6 +170,6 @@ describe("Command 14 customer acceptance", () => {
     expect(text).toContain("Self Assessment Simple");
     expect(text).toContain("£119");
     expect(text).toContain("SA_SIMPLE");
-    expect(text).toContain("https://www.taxsimba.co.uk/self-assessment");
+    expect(text).toContain("https://www.taxsimba.co.uk/pricing");
   });
 });

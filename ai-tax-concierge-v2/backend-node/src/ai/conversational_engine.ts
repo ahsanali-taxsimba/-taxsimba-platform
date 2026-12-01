@@ -366,19 +366,25 @@ export class ConversationalEngine {
       }
     } else if (
       mtdToolOk &&
-      !policyClarify &&
-      !(
-        ambiguous?.handled &&
-        ambiguous.prefer_over_eligibility_probe
-      ) &&
-      !(
-        /\bpaye\b|\bsalary\b/i.test(request.message) &&
-        /\brental|property|trading|self[- ]employ|turnover/i.test(request.message)
-      )
+      (Boolean(
+        (mtdToolOk.data as { paye_excluded?: boolean } | undefined)
+          ?.paye_excluded,
+      ) ||
+        (!policyClarify &&
+          !(
+            ambiguous?.handled &&
+            ambiguous.prefer_over_eligibility_probe
+          ) &&
+          !(
+            /\bpaye\b|\bsalary\b/i.test(request.message) &&
+            /\brental|property|trading|self[- ]employ|turnover/i.test(
+              request.message,
+            )
+          )))
     ) {
-      // Mixed PAYE + property/trading: prefer existing eligibility narrative
-      // so PAYE exclusion and rental figures both appear clearly.
-      // Never beat income-type clarification with an MTD tool conclusion.
+      // PAYE-only MTD exclusion is definitive and must beat SA employment
+      // clarifiers. Otherwise never beat income-type clarification.
+      // Mixed PAYE + property/trading: prefer eligibility narrative path.
       reply = formatToolReply([mtdToolOk]);
       confidence = "high";
       trace = {
@@ -496,10 +502,10 @@ export class ConversationalEngine {
     } else if (reportsBrokenPackageLink(request.message)) {
       reply =
         "Thanks for flagging that — I will not repeat the same package card. " +
-        "TaxSimba’s verified Self Assessment page is https://www.taxsimba.co.uk/self-assessment " +
-        "and Making Tax Digital is https://www.taxsimba.co.uk/making-tax-digital. " +
-        "I do not invent package deep-links or checkout URLs. " +
-        "If a button still fails, use the WhatsApp, Enquiry or Book Advice options below and the team can help you continue.";
+        "Use the verified package pages: https://www.taxsimba.co.uk/pricing (Self Assessment) " +
+        "and https://www.taxsimba.co.uk/making-tax-digital (Simbian / MTD). " +
+        "Select the named package on that page, then continue registration on TaxSimba. " +
+        "I do not invent per-SKU checkout URLs. If a button still fails, use WhatsApp, Enquiry or Book Advice below.";
       confidence = "high";
       trace = {
         ...trace,

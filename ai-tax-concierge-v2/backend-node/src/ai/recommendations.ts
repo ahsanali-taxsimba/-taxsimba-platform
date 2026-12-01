@@ -44,6 +44,7 @@ export function verifiedPackageDestination(code: string): {
 } {
   const c = String(code || "");
   if (c.startsWith("MTD_")) {
+    // Live MTD page shows Simbian package cards + Get started → register?role=MTD.
     return {
       path: "/making-tax-digital",
       choose_url: "https://www.taxsimba.co.uk/making-tax-digital",
@@ -55,9 +56,13 @@ export function verifiedPackageDestination(code: string): {
       choose_url: "https://www.taxsimba.co.uk/tax-consultation-advice",
     };
   }
+  // Live pricing page shows SA Simple/Smart/Elite with prices. Family
+  // /self-assessment alone is insufficient for a purchase journey start.
+  // Note: TaxSimba register SPA does not yet preserve SKU into checkout —
+  // customer must select the named package on-site after Get started.
   return {
-    path: "/self-assessment",
-    choose_url: "https://www.taxsimba.co.uk/self-assessment",
+    path: "/pricing",
+    choose_url: "https://www.taxsimba.co.uk/pricing",
   };
 }
 
@@ -80,9 +85,9 @@ export function authoritativePackageReply(packages: PackageCard[]): string {
     `${primary.billing ? ` (${primary.billing})` : ""}` +
     `${primary.vat_note ? ` — ${primary.vat_note}` : ""}. ` +
     `${primary.recommendation_reason || ""} ` +
-    `Name, price, package ID (${primary.code}) and purchase page all come from the TaxSimba catalogue. ` +
-    `Open the verified page to continue: ${url}. ` +
-    `If a button ever fails, use WhatsApp, Enquiry or Book Advice below — I will not invent checkout URLs.`
+    `Name, price, package ID (${primary.code}) and continue link all come from the TaxSimba catalogue. ` +
+    `Open ${url}, select **${primary.name}** (${priceLabel}), then continue registration on TaxSimba. ` +
+    `I will not invent per-SKU checkout URLs. If a button fails, use WhatsApp, Enquiry or Book Advice below.`
   );
 }
 const EXISTING_CLIENT =
