@@ -8,7 +8,7 @@ Source of truth: consolidated PR [#47](https://github.com/ahsanali-taxsimba/-tax
 |---|---|
 | **Release branch** | `release/simba-unified-v2-final` |
 | **Application freeze SHA (PR #47 tip)** | `e7284ccb0d5bb2710d972a7ef5332e259f977304` |
-| **Release tip SHA (this branch, docs+evidence)** | `6885c04d32e7d1e4b50770a4f84671ad6d47b225` |
+| **Authorised release tip SHA** | `85de17ef9e02b7229e6e17ee05f5273e1135e782` |
 | **GitHub branch URL** | https://github.com/ahsanali-taxsimba/-taxsimba-platform/tree/release/simba-unified-v2-final |
 | **Production model** | `gpt-4o-mini` (**do not change**) |
 | **Product** | SIMBA — Your Digital Tax Assistant |
