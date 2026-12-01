@@ -4,13 +4,15 @@
 
 ## Architecture
 
-SIMBA remains a **hybrid** conversational system:
+SIMBA remains a **hybrid / governed** conversational system (principal architecture review):
 
-- **OpenAI** handles natural language, multi-turn context, corrections, and soft guidance.  
+- **OpenAI** handles residual natural language, multi-turn context, corrections, and soft guidance when the cascade does not short-circuit.  
 - **Deterministic tools / decision policy / general_tax_info** remain authoritative for eligibility, calculations, verified pricing, and educational HMRC-grounded topics.  
-- OpenAI-bypass routes are justified when inventing an answer would be unsafe (tax math, MTD thresholds, catalogue prices, ops).  
+- OpenAI-bypass routes are **justified** for tax calc, MTD QI, SA/MTD definitive eligibility, catalogue pricing, consult honesty, existing-client routing, and clarifiers that refuse unsafe obligation conclusions.  
+- API failure is **fail-closed** (503 / safe stop) — does not invent tax advice.  
+- No test-ID-keyed hardcoded golden answers in production `src/`.
 
-Residual risk: over-clarification can still appear on edge personas; flagged for Asim rather than silenced by test-specific hardcoding.
+Residual architecture risks (not silent): cascade/regex order sensitivity; soft eligibility paths; parallel money parsers; narrow injection signatures; mild package follow-up nudges; LLM outage UX is hard-error rather than offline essay. Edge over-clarification is flagged for **Asim**, not silenced by test-specific hardcoding.
 
 ## Customer intelligence (50 fresh journeys)
 
@@ -26,7 +28,15 @@ Soft misses are **not** treated as automatic approval.
 
 ## CX / scroll
 
-Workspace (`concierge.js`) and chat panel share **question-near-top** behaviour. Generation-time `scrollIntoView({block:'end'})` removed. Browser evidence: `userVisible=true`, `not_forced_to_bottom=true`, `manual_scroll_respected=true` at mobile 390×844. Physical device retest required.
+Workspace (`concierge.js`) and chat panel share **question-near-top** behaviour. Generation-time `scrollIntoView({block:'end'})` removed.
+
+| Evidence | Result |
+|---|---|
+| Automated Chromium (puppeteer) @ 390×844 | `userVisible=true`, `not_forced_to_bottom=true`, `manual_scroll_respected=true` |
+| Static contracts | No `scrollIntoView({block:'end'})` on generation path |
+| Interactive desktop GUI probe | **Blocked by test-environment UI input issue** — not treated as an app defect; does **not** replace physical device sign-off |
+
+**Blocker for production:** Toxel must repeat scroll/CX checks on physical iPhone, Android, and desktop browsers.
 
 ## Security
 
