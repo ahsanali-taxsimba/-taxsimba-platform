@@ -1,6 +1,7 @@
 branch=cursor/simba-v2-unified-rc-6522
 pr=47
-tip_commit=e45d58f59c285e67c89832958afd626b4541c7c8
+docs_tip=3d24e67c84f34ee0247db7d9ff546e225c535e05
+functional_tip_reviewed=e45d58f59c285e67c89832958afd626b4541c7c8
 functional_command11=d6be014752567241e5a9fbca5360def612c3d9a4
 security_command10_ancestor=84d2b93
 security_command8_ancestor=e49a9c6

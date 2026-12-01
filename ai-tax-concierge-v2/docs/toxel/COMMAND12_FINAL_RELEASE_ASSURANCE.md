@@ -4,7 +4,8 @@
 **Mode:** Read-only assurance — **no code changes, no merge, no deploy, no model change** in this command’s review findings.  
 **PR:** [#47](https://github.com/ahsanali-taxsimba/-taxsimba-platform/pull/47)  
 **Branch:** `cursor/simba-v2-unified-rc-6522`  
-**Exact tip SHA reviewed:** `e45d58f59c285e67c89832958afd626b4541c7c8`  
+**Functional tip SHA reviewed:** `e45d58f59c285e67c89832958afd626b4541c7c8`  
+**Docs tip after this assurance commit:** `3d24e67` (documentation only — no application code delta)  
 **Functional Command 11 SHA (ancestor):** `d6be014752567241e5a9fbca5360def612c3d9a4`  
 **Security Command 10 SHA (ancestor):** `84d2b932…` / Command 8 `e49a9c6…` (both ancestors of tip)  
 **Production model:** `gpt-4o-mini` (unchanged)
