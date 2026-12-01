@@ -1,0 +1,6 @@
+{
+  "status": "BLOCKED",
+  "reason": "OPENAI_API_KEY missing or empty",
+  "timestamp": "2026-12-01T01:57:23.488Z",
+  "note": "Mock tests are not live AI evidence."
+}
