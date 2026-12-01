@@ -1,6 +1,6 @@
 # Command 7 — Root cause correction & independent acceptance
 
-**Tested tip:** (pin after push)  
+**Tested tip:**   
 **PR:** https://github.com/ahsanali-taxsimba/-taxsimba-platform/pull/47  
 **Production model:** unchanged (`gpt-4o-mini`)  
 **Merge / production deploy:** not performed  
