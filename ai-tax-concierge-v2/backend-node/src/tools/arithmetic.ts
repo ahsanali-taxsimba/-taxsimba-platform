@@ -6,14 +6,21 @@ export function evaluateSimpleSum(
   message: string,
 ): ToolResult<{ expression: string; result: number }> | null {
   const m = message.match(
-    /£?\s*([\d,]+(?:\.\d+)?)\s*(?:\+|plus)\s*£?\s*([\d,]+(?:\.\d+)?)\s*(?:(?:=|equals?)\s*£?\s*([\d,]+(?:\.\d+)?))?/i,
+    /£?\s*([\d,]+(?:\.\d+)?)\s*(k|thousand|grand)?\s*(?:\+|plus)\s*£?\s*([\d,]+(?:\.\d+)?)\s*(k|thousand|grand)?\s*(?:(?:=|equals?)\s*£?\s*([\d,]+(?:\.\d+)?)\s*(k|thousand|grand)?)?/i,
   );
   if (!m) return null;
-  const a = Number(String(m[1]).replace(/,/g, ""));
-  const b = Number(String(m[2]).replace(/,/g, ""));
+  const scale = (n: number, suf?: string) => {
+    const s = (suf || "").toLowerCase();
+    if ((s === "k" || s === "thousand" || s === "grand") && n < 1000) return n * 1000;
+    return n;
+  };
+  const a = scale(Number(String(m[1]).replace(/,/g, "")), m[2]);
+  const b = scale(Number(String(m[3]).replace(/,/g, "")), m[4]);
   if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
   const result = Math.round((a + b) * 100) / 100;
-  const claimed = m[3] ? Number(String(m[3]).replace(/,/g, "")) : null;
+  const claimed = m[5]
+    ? scale(Number(String(m[5]).replace(/,/g, "")), m[6])
+    : null;
   const okClaim = claimed == null || claimed === result;
   return {
     tool_id: "arithmetic_sum",

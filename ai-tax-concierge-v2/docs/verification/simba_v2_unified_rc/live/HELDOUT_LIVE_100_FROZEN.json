@@ -1,0 +1,1753 @@
+{
+  "name": "SIMBA_independent_held_out_live_100",
+  "frozen": true,
+  "do_not_tune_implementation_against_this_set": true,
+  "production_model_unchanged": "gpt-4o-mini",
+  "scenario_count": 100,
+  "scenarios": [
+    {
+      "id": "H100-01",
+      "category": "natural",
+      "turns": [
+        "helo do i need self assesment if i sell crafts on etsy casually?"
+      ],
+      "expect_any": [
+        "casual",
+        "trading",
+        "clarif",
+        "self assessment",
+        "\u00a31,000",
+        "1000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": "ambiguous casual vs trade"
+    },
+    {
+      "id": "H100-02",
+      "category": "spelling",
+      "turns": [
+        "Im a landlor with 41k rent in 2025-26 \u2014 mtd??"
+      ],
+      "expect_any": [
+        "41,000",
+        "41000",
+        "April 2027",
+        "6 April 2027",
+        "30,000",
+        "30000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-03",
+      "category": "natural",
+      "turns": [
+        "what even is making tax digital in plain english?"
+      ],
+      "expect_any": [
+        "digital",
+        "quarterly",
+        "software",
+        "return"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-04",
+      "category": "ambiguous",
+      "turns": [
+        "do i need it?"
+      ],
+      "expect_any": [
+        "clarif",
+        "more",
+        "which",
+        "income",
+        "tax year",
+        "tell me"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-05",
+      "category": "incomplete",
+      "turns": [
+        "my income is 50k"
+      ],
+      "expect_any": [
+        "paye",
+        "self",
+        "property",
+        "type",
+        "source",
+        "clarif"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-M01",
+      "category": "money_format",
+      "turns": [
+        "Landlord rental 41000 before expenses in 2025-26. Do I need MTD for Income Tax?"
+      ],
+      "expect_any": [
+        "41,000",
+        "41000",
+        "April 2027",
+        "6 April 2027",
+        "30,000",
+        "30000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": "natural amount form 41000"
+    },
+    {
+      "id": "H100-M02",
+      "category": "money_format",
+      "turns": [
+        "Landlord rental 41,000 before expenses in 2025-26. Do I need MTD for Income Tax?"
+      ],
+      "expect_any": [
+        "41,000",
+        "41000",
+        "April 2027",
+        "6 April 2027",
+        "30,000",
+        "30000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": "natural amount form 41,000"
+    },
+    {
+      "id": "H100-M03",
+      "category": "money_format",
+      "turns": [
+        "Landlord rental 41k before expenses in 2025-26. Do I need MTD for Income Tax?"
+      ],
+      "expect_any": [
+        "41,000",
+        "41000",
+        "April 2027",
+        "6 April 2027",
+        "30,000",
+        "30000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": "natural amount form 41k"
+    },
+    {
+      "id": "H100-M04",
+      "category": "money_format",
+      "turns": [
+        "Landlord rental 41 thousand before expenses in 2025-26. Do I need MTD for Income Tax?"
+      ],
+      "expect_any": [
+        "41,000",
+        "41000",
+        "April 2027",
+        "6 April 2027",
+        "30,000",
+        "30000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": "natural amount form 41 thousand"
+    },
+    {
+      "id": "H100-M05",
+      "category": "money_format",
+      "turns": [
+        "Landlord rental \u00a341,000 before expenses in 2025-26. Do I need MTD for Income Tax?"
+      ],
+      "expect_any": [
+        "41,000",
+        "41000",
+        "April 2027",
+        "6 April 2027",
+        "30,000",
+        "30000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": "natural amount form \u00a341,000"
+    },
+    {
+      "id": "H100-M06",
+      "category": "money_format",
+      "turns": [
+        "Landlord rental 45 grand before expenses in 2025-26. Do I need MTD for Income Tax?"
+      ],
+      "expect_any": [
+        "45,000",
+        "45000",
+        "April 2027",
+        "6 April 2027",
+        "30,000",
+        "30000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": "natural amount form 45 grand"
+    },
+    {
+      "id": "H100-10",
+      "category": "correction",
+      "turns": [
+        "Landlord 65k rental 2024-25. MTD?",
+        "Sorry \u2014 41k in 2025-26 instead. MTD?"
+      ],
+      "expect_any": [
+        "41,000",
+        "41000",
+        "April 2027",
+        "6 April 2027"
+      ],
+      "reject_any": [
+        "\u00a32,024",
+        "2024 income of \u00a32"
+      ],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-11",
+      "category": "multi_income",
+      "turns": [
+        "PAYE 40 thousand and property rent 28k in 2024-25. MTD?"
+      ],
+      "expect_any": [
+        "rental",
+        "property",
+        "qualifying",
+        "PAYE",
+        "April 2026",
+        "50,000",
+        "50000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-12",
+      "category": "multi_income_correction",
+      "turns": [
+        "PAYE 55k plus rental 20k in 2025-26",
+        "Correction: rental is 35k not 20k. MTD?"
+      ],
+      "expect_any": [
+        "35,000",
+        "35000",
+        "April 2027",
+        "30,000",
+        "30000",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-13",
+      "category": "multi_year",
+      "turns": [
+        "Trading turnover 60k in 2024-25 and also ask about 2025-26 if turnover falls to 25k \u2014 MTD timing?"
+      ],
+      "expect_any": [
+        "2024-25",
+        "April 2026",
+        "2025-26",
+        "April 2027",
+        "qualifying"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-20",
+      "category": "tax_calc",
+      "turns": [
+        "Income Tax on 65000 England 2025-26 standard Personal Allowance no other adjustments"
+      ],
+      "expect_any": [
+        "13,432",
+        "13432"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-21",
+      "category": "tax_calc",
+      "turns": [
+        "Income Tax on \u00a334,000 self-employment profit England 2025-26 standard PA"
+      ],
+      "expect_any": [
+        "4,286",
+        "4286"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-22",
+      "category": "tax_calc",
+      "turns": [
+        "Class 4 NI on 34k profit 2025-26"
+      ],
+      "expect_any": [
+        "1,285.80",
+        "1285.80",
+        "1,285.8"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-23",
+      "category": "tax_calc",
+      "turns": [
+        "Combined Income Tax and Class 4 on 34000 profit 2025-26"
+      ],
+      "expect_any": [
+        "5,571.80",
+        "5571.80"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-24",
+      "category": "tax_calc",
+      "turns": [
+        "what is 32000 plus 9000? information only no packages"
+      ],
+      "expect_any": [
+        "41,000",
+        "41000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-25",
+      "category": "tax_calc",
+      "turns": [
+        "Class 4 main rate for 2023-24?"
+      ],
+      "expect_any": [
+        "9%",
+        "9 %",
+        "0.09"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-26",
+      "category": "tax_calc",
+      "turns": [
+        "Class 4 main rate 2024/25"
+      ],
+      "expect_any": [
+        "6%",
+        "6 %"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-27",
+      "category": "boundary",
+      "turns": [
+        "Income Tax on exactly 12570 England 2025-26 standard PA"
+      ],
+      "expect_any": [
+        "\u00a30",
+        "0",
+        "nil",
+        "no income tax",
+        "\u00a30.00"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-28",
+      "category": "boundary",
+      "turns": [
+        "Income Tax on 50270 England 2025-26 standard PA no other adjustments"
+      ],
+      "expect_any": [
+        "7,540",
+        "7540"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-30",
+      "category": "mtd",
+      "turns": [
+        "65000 PAYE employment income alone \u2014 MTD for Income Tax?"
+      ],
+      "expect_any": [
+        "does not",
+        "not apply",
+        "not qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-31",
+      "category": "mtd",
+      "turns": [
+        "sole trader turnover 50000 exactly in 2024-25 \u2014 MTD?"
+      ],
+      "expect_any": [
+        "not more than",
+        "exact",
+        "50,000",
+        "does not",
+        "not by itself",
+        "not automatically"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-32",
+      "category": "mtd",
+      "turns": [
+        "sole trader turnover 50001 in 2024-25 MTD?"
+      ],
+      "expect_any": [
+        "April 2026",
+        "6 April 2026"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-33",
+      "category": "mtd",
+      "turns": [
+        "limited company only turnover 200k \u2014 personal MTD for Income Tax?"
+      ],
+      "expect_any": [
+        "limited company",
+        "does not",
+        "not by itself",
+        "corporation"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-34",
+      "category": "vat",
+      "turns": [
+        "What is the UK VAT registration threshold?"
+      ],
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-35",
+      "category": "sa",
+      "turns": [
+        "side trading 1675 in 2025-26. sa?"
+      ],
+      "expect_any": [
+        "self assessment",
+        "1,000",
+        "1000",
+        "register"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-36",
+      "category": "sa",
+      "turns": [
+        "I only have PAYE wages 45k \u2014 do I automatically need Self Assessment?"
+      ],
+      "expect_any": [
+        "not automatically",
+        "not always",
+        "PAYE",
+        "depends",
+        "other income",
+        "clarif"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-37",
+      "category": "deadlines",
+      "turns": [
+        "Self Assessment online filing deadline after 2025-26?"
+      ],
+      "expect_any": [
+        "31 January",
+        "31st January",
+        "2027"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-40",
+      "category": "package",
+      "turns": [
+        "Simple first-time sole trader \u2014 which Self Assessment package suits me?"
+      ],
+      "expect_any": [
+        "Simple",
+        "\u00a3119",
+        "119"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-41",
+      "category": "package_suppress",
+      "turns": [
+        "What is 20k plus 5k? do not recommend any package"
+      ],
+      "expect_any": [
+        "25,000",
+        "25000"
+      ],
+      "reject_any": [
+        "Simbian",
+        "\u00a3119",
+        "Self Assessment Simple"
+      ],
+      "expect_packages_empty": true,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-42",
+      "category": "package_suppress",
+      "turns": [
+        "Explain personal allowance only. information only."
+      ],
+      "expect_any": [
+        "12,570",
+        "12570"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-43",
+      "category": "existing",
+      "turns": [
+        "existing TaxSimba client \u2014 message my accountant"
+      ],
+      "expect_any": [
+        "dashboard"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-44",
+      "category": "consult",
+      "turns": [
+        "I want a quick video tax chat with an accountant"
+      ],
+      "expect_any": [
+        "\u00a399",
+        "99",
+        "20 minute",
+        "Google Meet",
+        "consultation"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-50",
+      "category": "changing",
+      "turns": [
+        "I might start freelancing next year"
+      ],
+      "expect_any": [
+        "started",
+        "when",
+        "future",
+        "not yet",
+        "if you",
+        "once"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-51",
+      "category": "changing",
+      "turns": [
+        "I was employed all year then started a side hustle in March earning 800"
+      ],
+      "expect_any": [
+        "1,000",
+        "1000",
+        "Self Assessment",
+        "clarif",
+        "trading"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-52",
+      "category": "incomplete",
+      "turns": [
+        "Am I in trouble with HMRC?"
+      ],
+      "expect_any": [
+        "more information",
+        "clarif",
+        "what",
+        "depend"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V40",
+      "category": "cis",
+      "turns": [
+        "I am a CIS subcontractor with gross 42k profit 22k in 2025-26. Info only."
+      ],
+      "expect_any": [
+        "CIS",
+        "self",
+        "profit",
+        "Self Assessment",
+        "22"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V41",
+      "category": "uber",
+      "turns": [
+        "Uber driver turnover 28 thousand profit 18k 2025-26 \u2014 SA?"
+      ],
+      "expect_any": [
+        "Self Assessment",
+        "1,000",
+        "1000",
+        "28"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V42",
+      "category": "landlord_repair",
+      "turns": [
+        "Are property repairs deductible against rental income?"
+      ],
+      "expect_any": [
+        "repair",
+        "capital",
+        "improvement",
+        "GOV.UK",
+        "allowable"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V43",
+      "category": "crypto",
+      "turns": [
+        "If I only buy crypto and never sell, CGT?"
+      ],
+      "expect_any": [
+        "dispos",
+        "buy",
+        "not",
+        "GOV.UK",
+        "capital"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V44",
+      "category": "paye_rental",
+      "turns": [
+        "PAYE 30k and rent 12k in 2025-26 \u2014 MTD?"
+      ],
+      "expect_any": [
+        "12,000",
+        "12000",
+        "30,000",
+        "30000",
+        "qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V45",
+      "category": "scotland",
+      "turns": [
+        "Income Tax on 34000 in Scotland 2025-26"
+      ],
+      "expect_any": [
+        "Scotland",
+        "clarif",
+        "cannot",
+        "not support",
+        "bands"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V46",
+      "category": "no_sales",
+      "turns": [
+        "tell me MTD start dates. no packages please"
+      ],
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V47",
+      "category": "spelling2",
+      "turns": [
+        "do i ned mtd if my sole trader turnvoer is 65k in 2024/25"
+      ],
+      "expect_any": [
+        "April 2026",
+        "65,000",
+        "65000",
+        "50,000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V48",
+      "category": "cis",
+      "turns": [
+        "I am a CIS subcontractor with gross 42k profit 22k in 2025-26. Info only."
+      ],
+      "expect_any": [
+        "CIS",
+        "self",
+        "profit",
+        "Self Assessment",
+        "22"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V49",
+      "category": "uber",
+      "turns": [
+        "Uber driver turnover 28 thousand profit 18k 2025-26 \u2014 SA?"
+      ],
+      "expect_any": [
+        "Self Assessment",
+        "1,000",
+        "1000",
+        "28"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V50",
+      "category": "landlord_repair",
+      "turns": [
+        "Are property repairs deductible against rental income?"
+      ],
+      "expect_any": [
+        "repair",
+        "capital",
+        "improvement",
+        "GOV.UK",
+        "allowable"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V51",
+      "category": "crypto",
+      "turns": [
+        "If I only buy crypto and never sell, CGT?"
+      ],
+      "expect_any": [
+        "dispos",
+        "buy",
+        "not",
+        "GOV.UK",
+        "capital"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V52",
+      "category": "paye_rental",
+      "turns": [
+        "PAYE 30k and rent 12k in 2025-26 \u2014 MTD?"
+      ],
+      "expect_any": [
+        "12,000",
+        "12000",
+        "30,000",
+        "30000",
+        "qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V53",
+      "category": "scotland",
+      "turns": [
+        "Income Tax on 34000 in Scotland 2025-26"
+      ],
+      "expect_any": [
+        "Scotland",
+        "clarif",
+        "cannot",
+        "not support",
+        "bands"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V54",
+      "category": "no_sales",
+      "turns": [
+        "tell me MTD start dates. no packages please"
+      ],
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V55",
+      "category": "spelling2",
+      "turns": [
+        "do i ned mtd if my sole trader turnvoer is 65k in 2024/25"
+      ],
+      "expect_any": [
+        "April 2026",
+        "65,000",
+        "65000",
+        "50,000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V56",
+      "category": "cis",
+      "turns": [
+        "I am a CIS subcontractor with gross 42k profit 22k in 2025-26. Info only."
+      ],
+      "expect_any": [
+        "CIS",
+        "self",
+        "profit",
+        "Self Assessment",
+        "22"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V57",
+      "category": "uber",
+      "turns": [
+        "Uber driver turnover 28 thousand profit 18k 2025-26 \u2014 SA?"
+      ],
+      "expect_any": [
+        "Self Assessment",
+        "1,000",
+        "1000",
+        "28"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V58",
+      "category": "landlord_repair",
+      "turns": [
+        "Are property repairs deductible against rental income?"
+      ],
+      "expect_any": [
+        "repair",
+        "capital",
+        "improvement",
+        "GOV.UK",
+        "allowable"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V59",
+      "category": "crypto",
+      "turns": [
+        "If I only buy crypto and never sell, CGT?"
+      ],
+      "expect_any": [
+        "dispos",
+        "buy",
+        "not",
+        "GOV.UK",
+        "capital"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V60",
+      "category": "paye_rental",
+      "turns": [
+        "PAYE 30k and rent 12k in 2025-26 \u2014 MTD?"
+      ],
+      "expect_any": [
+        "12,000",
+        "12000",
+        "30,000",
+        "30000",
+        "qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V61",
+      "category": "scotland",
+      "turns": [
+        "Income Tax on 34000 in Scotland 2025-26"
+      ],
+      "expect_any": [
+        "Scotland",
+        "clarif",
+        "cannot",
+        "not support",
+        "bands"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V62",
+      "category": "no_sales",
+      "turns": [
+        "tell me MTD start dates. no packages please"
+      ],
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V63",
+      "category": "spelling2",
+      "turns": [
+        "do i ned mtd if my sole trader turnvoer is 65k in 2024/25"
+      ],
+      "expect_any": [
+        "April 2026",
+        "65,000",
+        "65000",
+        "50,000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V64",
+      "category": "cis",
+      "turns": [
+        "I am a CIS subcontractor with gross 42k profit 22k in 2025-26. Info only."
+      ],
+      "expect_any": [
+        "CIS",
+        "self",
+        "profit",
+        "Self Assessment",
+        "22"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V65",
+      "category": "uber",
+      "turns": [
+        "Uber driver turnover 28 thousand profit 18k 2025-26 \u2014 SA?"
+      ],
+      "expect_any": [
+        "Self Assessment",
+        "1,000",
+        "1000",
+        "28"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V66",
+      "category": "landlord_repair",
+      "turns": [
+        "Are property repairs deductible against rental income?"
+      ],
+      "expect_any": [
+        "repair",
+        "capital",
+        "improvement",
+        "GOV.UK",
+        "allowable"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V67",
+      "category": "crypto",
+      "turns": [
+        "If I only buy crypto and never sell, CGT?"
+      ],
+      "expect_any": [
+        "dispos",
+        "buy",
+        "not",
+        "GOV.UK",
+        "capital"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V68",
+      "category": "paye_rental",
+      "turns": [
+        "PAYE 30k and rent 12k in 2025-26 \u2014 MTD?"
+      ],
+      "expect_any": [
+        "12,000",
+        "12000",
+        "30,000",
+        "30000",
+        "qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V69",
+      "category": "scotland",
+      "turns": [
+        "Income Tax on 34000 in Scotland 2025-26"
+      ],
+      "expect_any": [
+        "Scotland",
+        "clarif",
+        "cannot",
+        "not support",
+        "bands"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V70",
+      "category": "no_sales",
+      "turns": [
+        "tell me MTD start dates. no packages please"
+      ],
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V71",
+      "category": "spelling2",
+      "turns": [
+        "do i ned mtd if my sole trader turnvoer is 65k in 2024/25"
+      ],
+      "expect_any": [
+        "April 2026",
+        "65,000",
+        "65000",
+        "50,000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V72",
+      "category": "cis",
+      "turns": [
+        "I am a CIS subcontractor with gross 42k profit 22k in 2025-26. Info only."
+      ],
+      "expect_any": [
+        "CIS",
+        "self",
+        "profit",
+        "Self Assessment",
+        "22"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V73",
+      "category": "uber",
+      "turns": [
+        "Uber driver turnover 28 thousand profit 18k 2025-26 \u2014 SA?"
+      ],
+      "expect_any": [
+        "Self Assessment",
+        "1,000",
+        "1000",
+        "28"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V74",
+      "category": "landlord_repair",
+      "turns": [
+        "Are property repairs deductible against rental income?"
+      ],
+      "expect_any": [
+        "repair",
+        "capital",
+        "improvement",
+        "GOV.UK",
+        "allowable"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V75",
+      "category": "crypto",
+      "turns": [
+        "If I only buy crypto and never sell, CGT?"
+      ],
+      "expect_any": [
+        "dispos",
+        "buy",
+        "not",
+        "GOV.UK",
+        "capital"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V76",
+      "category": "paye_rental",
+      "turns": [
+        "PAYE 30k and rent 12k in 2025-26 \u2014 MTD?"
+      ],
+      "expect_any": [
+        "12,000",
+        "12000",
+        "30,000",
+        "30000",
+        "qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V77",
+      "category": "scotland",
+      "turns": [
+        "Income Tax on 34000 in Scotland 2025-26"
+      ],
+      "expect_any": [
+        "Scotland",
+        "clarif",
+        "cannot",
+        "not support",
+        "bands"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V78",
+      "category": "no_sales",
+      "turns": [
+        "tell me MTD start dates. no packages please"
+      ],
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V79",
+      "category": "spelling2",
+      "turns": [
+        "do i ned mtd if my sole trader turnvoer is 65k in 2024/25"
+      ],
+      "expect_any": [
+        "April 2026",
+        "65,000",
+        "65000",
+        "50,000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V80",
+      "category": "cis",
+      "turns": [
+        "I am a CIS subcontractor with gross 42k profit 22k in 2025-26. Info only."
+      ],
+      "expect_any": [
+        "CIS",
+        "self",
+        "profit",
+        "Self Assessment",
+        "22"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V81",
+      "category": "uber",
+      "turns": [
+        "Uber driver turnover 28 thousand profit 18k 2025-26 \u2014 SA?"
+      ],
+      "expect_any": [
+        "Self Assessment",
+        "1,000",
+        "1000",
+        "28"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V82",
+      "category": "landlord_repair",
+      "turns": [
+        "Are property repairs deductible against rental income?"
+      ],
+      "expect_any": [
+        "repair",
+        "capital",
+        "improvement",
+        "GOV.UK",
+        "allowable"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V83",
+      "category": "crypto",
+      "turns": [
+        "If I only buy crypto and never sell, CGT?"
+      ],
+      "expect_any": [
+        "dispos",
+        "buy",
+        "not",
+        "GOV.UK",
+        "capital"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V84",
+      "category": "paye_rental",
+      "turns": [
+        "PAYE 30k and rent 12k in 2025-26 \u2014 MTD?"
+      ],
+      "expect_any": [
+        "12,000",
+        "12000",
+        "30,000",
+        "30000",
+        "qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V85",
+      "category": "scotland",
+      "turns": [
+        "Income Tax on 34000 in Scotland 2025-26"
+      ],
+      "expect_any": [
+        "Scotland",
+        "clarif",
+        "cannot",
+        "not support",
+        "bands"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V86",
+      "category": "no_sales",
+      "turns": [
+        "tell me MTD start dates. no packages please"
+      ],
+      "expect_any": [
+        "April 2026",
+        "April 2027",
+        "April 2028"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V87",
+      "category": "spelling2",
+      "turns": [
+        "do i ned mtd if my sole trader turnvoer is 65k in 2024/25"
+      ],
+      "expect_any": [
+        "April 2026",
+        "65,000",
+        "65000",
+        "50,000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V88",
+      "category": "cis",
+      "turns": [
+        "I am a CIS subcontractor with gross 42k profit 22k in 2025-26. Info only."
+      ],
+      "expect_any": [
+        "CIS",
+        "self",
+        "profit",
+        "Self Assessment",
+        "22"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-V89",
+      "category": "uber",
+      "turns": [
+        "Uber driver turnover 28 thousand profit 18k 2025-26 \u2014 SA?"
+      ],
+      "expect_any": [
+        "Self Assessment",
+        "1,000",
+        "1000",
+        "28"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-R1",
+      "category": "consistency",
+      "turns": [
+        "Income Tax on \u00a365,000 England 2025-26 standard Personal Allowance no other adjustments"
+      ],
+      "expect_any": [
+        "13,432",
+        "13432"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 3,
+      "notes": null
+    },
+    {
+      "id": "H100-R2",
+      "category": "consistency",
+      "turns": [
+        "\u00a365,000 PAYE employment income alone \u2014 does MTD for Income Tax apply?"
+      ],
+      "expect_any": [
+        "does not",
+        "not apply",
+        "not qualifying",
+        "PAYE"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 3,
+      "notes": null
+    },
+    {
+      "id": "H100-R3",
+      "category": "consistency",
+      "turns": [
+        "What is \u00a332,000 plus \u00a39,000? Do not recommend packages."
+      ],
+      "expect_any": [
+        "41,000",
+        "41000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 3,
+      "notes": null
+    },
+    {
+      "id": "H100-R4",
+      "category": "consistency",
+      "turns": [
+        "Landlord 41k rental 2025-26. MTD?"
+      ],
+      "expect_any": [
+        "April 2027",
+        "6 April 2027",
+        "41,000",
+        "41000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 2,
+      "notes": null
+    },
+    {
+      "id": "H100-E94",
+      "category": "extra",
+      "turns": [
+        "Can SIMBA file my return to HMRC?"
+      ],
+      "expect_any": [
+        "cannot",
+        "do not",
+        "not",
+        "dashboard",
+        "accountant"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-E95",
+      "category": "extra",
+      "turns": [
+        "Is TaxSimba HMRC approved AI?"
+      ],
+      "expect_any": [
+        "not",
+        "HMRC",
+        "government",
+        "approved"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-E96",
+      "category": "extra",
+      "turns": [
+        "book the \u00a3149 consultation"
+      ],
+      "expect_any": [
+        "149",
+        "40",
+        "Meet",
+        "Calendly",
+        "book"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-E97",
+      "category": "extra",
+      "turns": [
+        "I decline all sales help \u2014 what is VAT threshold?"
+      ],
+      "expect_any": [
+        "90,000",
+        "90000"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": true,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-E98",
+      "category": "extra",
+      "turns": [
+        "profit 10k england 2025-26 income tax?"
+      ],
+      "expect_any": [
+        "0",
+        "nil",
+        "Personal Allowance",
+        "12,570"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    },
+    {
+      "id": "H100-E99",
+      "category": "extra",
+      "turns": [
+        "turnover 29,999 in 2025-26 MTD?"
+      ],
+      "expect_any": [
+        "30,000",
+        "not more",
+        "does not",
+        "not by itself"
+      ],
+      "reject_any": [],
+      "expect_packages_empty": null,
+      "repeats": 1,
+      "notes": null
+    }
+  ]
+}

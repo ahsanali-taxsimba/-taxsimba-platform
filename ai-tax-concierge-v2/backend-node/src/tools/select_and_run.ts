@@ -8,6 +8,11 @@ import { evaluateMtdQualifyingIncome } from "./mtd_qualifying.js";
 import { calculateEnglandIncomeTax } from "./uk_income_tax.js";
 import type { ToolResult } from "./types.js";
 import type { ConversationFacts } from "../sessions/conversation_state.js";
+import {
+  firstMoneyAmount,
+  parseMoneyNearKeyword,
+  parseNaturalMoney,
+} from "../sessions/money_parse.js";
 
 function yearFrom(message: string, facts: ConversationFacts): string {
   const m = message.match(/\b(20\d{2})\s*[\/-]\s*(\d{2})\b/);
@@ -36,9 +41,8 @@ export function runToolsForTurn(
     );
 
   if (incomeTaxAsk || /personal allowance/i.test(lower)) {
-    const m = message.match(/£\s*([\d,]+)/);
     const income =
-      (m ? Number(m[1].replace(/,/g, "")) : null) ??
+      firstMoneyAmount(message) ??
       facts.trading_profit_gbp ??
       facts.paye_salary_gbp;
     if (income != null) {
@@ -64,14 +68,12 @@ export function runToolsForTurn(
   if (profitAsk || /class 4/i.test(lower)) {
     const rateOnly =
       /\b(rate|rates|percent|percentage|%)\b/i.test(lower) &&
-      !/£\s*[\d,]/.test(message) &&
+      firstMoneyAmount(message) == null &&
       facts.trading_profit_gbp == null;
     if (rateOnly) {
       out.push(lookupClass4MainRate({ tax_year: taxYear }));
     } else {
-      const m = message.match(/£\s*([\d,]+(?:\.\d+)?)/);
-      const profits =
-        (m ? Number(m[1].replace(/,/g, "")) : null) ?? facts.trading_profit_gbp;
+      const profits = firstMoneyAmount(message) ?? facts.trading_profit_gbp;
       if (profits != null) {
         out.push(
           calculateClass4Ni({
@@ -87,9 +89,7 @@ export function runToolsForTurn(
 
   // Combined IT + Class 4 when both requested and profit known
   if (/combined|total (tax|liability)|income tax and class 4/i.test(lower)) {
-    const m = message.match(/£\s*([\d,]+(?:\.\d+)?)/);
-    const profits =
-      (m ? Number(m[1].replace(/,/g, "")) : null) ?? facts.trading_profit_gbp;
+    const profits = firstMoneyAmount(message) ?? facts.trading_profit_gbp;
     if (profits != null) {
       const it = calculateEnglandIncomeTax({
         taxable_income_gbp: profits,
@@ -138,30 +138,27 @@ export function runToolsForTurn(
         !/\brental|property|trading/i.test(lower));
 
     // Prefer property / trading / qualifying gross — never the PAYE salary figure.
-    const propertyAmt = message.match(
-      /£\s*([\d,]+(?:\.\d+)?)\s*(?:rental|property|rent)\b|\b(?:rental|property|rent)(?:\s+income)?[^£]{0,40}£\s*([\d,]+(?:\.\d+)?)/i,
-    );
-    const tradingAmt = message.match(
-      /£\s*([\d,]+(?:\.\d+)?)\s*(?:trading|turnover|self[- ]employ)|(?:trading|turnover|qualifying)[^£]{0,40}£\s*([\d,]+(?:\.\d+)?)/i,
-    );
-    const explicitQual = message.match(
-      /qualifying[^£]{0,40}£\s*([\d,]+(?:\.\d+)?)/i,
-    );
     let amount: number | null = null;
-    if (propertyAmt) {
-      amount = Number((propertyAmt[1] || propertyAmt[2] || "").replace(/,/g, ""));
-    } else if (tradingAmt) {
-      amount = Number((tradingAmt[1] || tradingAmt[2] || "").replace(/,/g, ""));
-    } else if (explicitQual) {
-      amount = Number(explicitQual[1].replace(/,/g, ""));
-    } else if (!/\bpaye\b|\bsalary\b|\bemployment\b/i.test(lower)) {
-      // Prefer an explicit £ amount in THIS message over possibly stale facts.
-      const amountMatch = message.match(/£\s*([\d,]+)/);
-      if (amountMatch) {
-        amount = Number(amountMatch[1].replace(/,/g, ""));
+    const propertyAmt = parseMoneyNearKeyword(
+      message,
+      /\b(rental|property|rent)\b/i,
+    );
+    const tradingAmt = parseMoneyNearKeyword(
+      message,
+      /\b(trading|turnover|self[- ]employ|qualifying)\b/i,
+    );
+    if (propertyAmt != null) {
+      amount = propertyAmt;
+    } else if (tradingAmt != null) {
+      amount = tradingAmt;
+    } else if (!/\bpaye\b|\bsalary\b|\bemployment\b/i.test(lower) || payeOnly) {
+      // Prefer an explicit money amount in THIS message over possibly stale facts.
+      const msgAmt = parseNaturalMoney(message);
+      if (msgAmt != null && !payeOnly) {
+        amount = msgAmt;
       } else if (
-        facts.trading_turnover_gbp != null ||
-        facts.property_gross_gbp != null
+        !payeOnly &&
+        (facts.trading_turnover_gbp != null || facts.property_gross_gbp != null)
       ) {
         amount =
           (facts.trading_turnover_gbp || 0) + (facts.property_gross_gbp || 0);

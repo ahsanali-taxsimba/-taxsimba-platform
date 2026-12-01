@@ -2,6 +2,12 @@
  * Authoritative conversation facts for SIMBA — newest corrections win.
  */
 
+import {
+  firstMoneyAmount,
+  parseMoneyNearKeyword,
+  parseNaturalMoney,
+} from "./money_parse.js";
+
 export type ConversationFacts = {
   occupation?: string | null;
   income_sources: string[];
@@ -25,13 +31,6 @@ export function emptyFacts(): ConversationFacts {
     notes: [],
     updated_at: new Date().toISOString(),
   };
-}
-
-function parseGbp(text: string): number | null {
-  const m = text.match(/£\s*([\d,]+(?:\.\d+)?)/);
-  if (!m) return null;
-  const n = Number(m[1].replace(/,/g, ""));
-  return Number.isFinite(n) ? n : null;
 }
 
 function parseTaxYear(text: string): string | null {
@@ -74,59 +73,67 @@ export function updateFactsFromUtterance(
   if (/\bpaye\b|\bemployment\b|\bsalary\b|\bmain job\b/i.test(lower)) {
     if (!next.income_sources.includes("paye")) next.income_sources.push("paye");
     const amt =
-      parseGbp(utterance.match(/(?:paye|salary|main job)[^\d£]{0,20}£?\s*([\d,]+)/i)?.[0] || "") ??
-      (/paye|salary|main job/i.test(lower) ? parseGbp(utterance) : null);
+      parseMoneyNearKeyword(utterance, /\b(paye|salary|employment|main job)\b/i) ??
+      (/paye|salary|main job/i.test(lower) ? firstMoneyAmount(utterance) : null);
     if (amt != null) next.paye_salary_gbp = amt;
   }
 
-  if (/\bside\b|\bself[- ]?employ|trading|sole trader|turnover|freelance/i.test(lower)) {
+  if (/\bside\b|\bself[- ]?employ|trading|sole trader|turnover|freelance|uber|cis\b/i.test(lower)) {
     if (!next.income_sources.includes("self_employment")) {
       next.income_sources.push("self_employment");
     }
-    const side = utterance.match(/side[^\d£]{0,24}£?\s*([\d,]+(?:\.\d+)?)/i);
-    const turn = utterance.match(
-      /(?:turnover|trading income|self[- ]?employ(?:ed|ment)?(?: income)?)[^\d£]{0,24}£?\s*([\d,]+(?:\.\d+)?)/i,
-    );
-    const amt = side
-      ? Number(side[1].replace(/,/g, ""))
-      : turn
-        ? Number(turn[1].replace(/,/g, ""))
-        : null;
-    if (amt != null && Number.isFinite(amt)) next.trading_turnover_gbp = amt;
+    const amt =
+      parseMoneyNearKeyword(
+        utterance,
+        /\b(side|turnover|trading|self[- ]?employ(?:ed|ment)?|freelance|sole trader)\b/i,
+      ) ?? null;
+    if (amt != null) next.trading_turnover_gbp = amt;
   }
 
   if (/\bprofit\b/i.test(lower)) {
-    const m = utterance.match(/profit[^\d£]{0,20}£?\s*([\d,]+(?:\.\d+)?)/i);
-    if (m) next.trading_profit_gbp = Number(m[1].replace(/,/g, ""));
+    const amt = parseMoneyNearKeyword(utterance, /\bprofit\b/i);
+    if (amt != null) next.trading_profit_gbp = amt;
   }
 
   if (/\b(property|rental|landlord|rent)\b/i.test(lower)) {
     if (!next.income_sources.includes("property")) next.income_sources.push("property");
-    // Require an explicit £ amount — never treat tax-year digits (e.g. 2024-25) as income.
-    const m = utterance.match(
-      /(?:rent|property|rental)[^£]{0,40}£\s*([\d,]+(?:\.\d+)?)/i,
+    const amt = parseMoneyNearKeyword(
+      utterance,
+      /\b(rent|rental|property|landlord)\b/i,
     );
-    const m2 = utterance.match(
-      /£\s*([\d,]+(?:\.\d+)?)\s*(?:rental|property|rent)\b/i,
-    );
-    const raw = m?.[1] || m2?.[1];
-    if (raw) next.property_gross_gbp = Number(raw.replace(/,/g, ""));
+    if (amt != null) next.property_gross_gbp = amt;
   }
 
-  // Explicit GBP correction without repeating the income label (e.g. "Sorry — £41,000 instead").
+  // Explicit monetary correction without repeating the income label.
   if (
-    /\b(instead|correction|correct that|actually|i meant|not £)/i.test(lower) &&
-    next.income_sources.includes("property")
+    /\b(instead|correction|correct that|actually|i meant|not\b.*\b(was|were)|change (that|it) to)\b/i.test(
+      lower,
+    )
   ) {
-    const corr = utterance.match(/£\s*([\d,]+(?:\.\d+)?)/);
-    if (corr) {
-      const n = Number(corr[1].replace(/,/g, ""));
-      if (Number.isFinite(n) && n >= 1000) next.property_gross_gbp = n;
+    const corr = parseNaturalMoney(utterance);
+    if (corr != null && corr >= 100) {
+      if (next.income_sources.includes("property") || /\b(property|rental|rent|landlord)\b/i.test(lower)) {
+        next.property_gross_gbp = corr;
+      } else if (
+        next.income_sources.includes("self_employment") ||
+        /\b(profit|turnover|trading|self[- ]employ|uber|cis)\b/i.test(lower)
+      ) {
+        if (/\bprofit\b/i.test(lower)) next.trading_profit_gbp = corr;
+        else next.trading_turnover_gbp = corr;
+      } else if (next.income_sources.includes("paye") || /\bpaye|salary\b/i.test(lower)) {
+        next.paye_salary_gbp = corr;
+      } else if (next.property_gross_gbp != null) {
+        next.property_gross_gbp = corr;
+      } else if (next.trading_profit_gbp != null) {
+        next.trading_profit_gbp = corr;
+      } else if (next.trading_turnover_gbp != null) {
+        next.trading_turnover_gbp = corr;
+      }
     }
   }
 
   if (
-    /\b(don't|do not|dont)\s+(want|need).*(package|recommend|sales)|no\s+packages|stop\s+recommend/i.test(
+    /\b(don't|do not|dont)\s+(want|need).*(package|recommend|sales)|no\s+packages|stop\s+recommend|information only|do not recommend/i.test(
       lower,
     )
   ) {
