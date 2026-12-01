@@ -1,10 +1,11 @@
-# Toxel / owner — SIMBA Unified RC handover (PR #47)
+# Toxel / owner — SIMBA Unified RC handover
 
-**Start here on mobile GitHub:** open  
-[COMMAND12_FINAL_RELEASE_ASSURANCE.md](./COMMAND12_FINAL_RELEASE_ASSURANCE.md)
+**Authorised staging branch:** [`release/simba-unified-v2-final`](https://github.com/ahsanali-taxsimba/-taxsimba-platform/tree/release/simba-unified-v2-final)  
+**Start here on mobile GitHub:** [TOXEL_START_HERE.md](./TOXEL_START_HERE.md)
 
 | Document | Purpose |
 |---|---|
+| [TOXEL_START_HERE.md](./TOXEL_START_HERE.md) | **Single entrypoint** — branch, SHA, deploy, checklists, blockers |
 | [COMMAND12_FINAL_RELEASE_ASSURANCE.md](./COMMAND12_FINAL_RELEASE_ASSURANCE.md) | Final PASS/FAIL/PARTIAL matrix + gate decisions |
 | [COMMAND11_TOXEL_RELEASE_HANDOVER.md](./COMMAND11_TOXEL_RELEASE_HANDOVER.md) | Deploy, env names, checklists, blockers |
 | [COMMAND11_CHECKLISTS.md](./COMMAND11_CHECKLISTS.md) | Device / Asim / staging / production checklists |

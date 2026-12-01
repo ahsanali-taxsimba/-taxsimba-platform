@@ -1,0 +1,321 @@
+{
+  "command": "13",
+  "branch": "release/simba-unified-v2-final",
+  "freeze_source_sha": "e7284ccb0d5bb2710d972a7ef5332e259f977304",
+  "generated_at": "2026-12-01T05:02:04.681Z",
+  "status": "COMPLETED",
+  "live_openai_ran": true,
+  "mock_substituted": false,
+  "connectivity": {
+    "ok": true,
+    "latency_ms": 1339,
+    "model": "gpt-4o-mini",
+    "endpoint": "https://api.openai.com/v1/chat/completions",
+    "mode": "openai"
+  },
+  "model": "gpt-4o-mini",
+  "single_turn_count": 33,
+  "multiturn_count": 3,
+  "all_single_turns_live": true,
+  "accuracy_flagged_count": 3,
+  "accuracy_flagged_case_ids": [
+    "sa_register",
+    "sa_paper",
+    "property_allowance"
+  ],
+  "harness_exceptions": [],
+  "case_summaries": [
+    {
+      "id": "sa_deadline",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "sa_who",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "sa_register",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [
+        "ACCURACY_EXPECT_MISS"
+      ],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "sa_paper",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [
+        "ACCURACY_EXPECT_MISS"
+      ],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "payments_on_account",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "penalties",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "personal_allowance_2526",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [
+        "Confirm current official figures on GOV.UK before relying in production."
+      ],
+      "packages": []
+    },
+    {
+      "id": "tax_year_dates",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "mtd_who",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "mtd_threshold_50k",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [
+        "Confirm current official figures on GOV.UK before relying in production."
+      ],
+      "packages": []
+    },
+    {
+      "id": "mtd_threshold_30k",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [
+        "Confirm current official figures on GOV.UK before relying in production."
+      ],
+      "packages": []
+    },
+    {
+      "id": "mtd_threshold_20k",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [
+        "Confirm current official figures on GOV.UK before relying in production."
+      ],
+      "packages": []
+    },
+    {
+      "id": "mtd_qualifying_vs_profit",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "mtd_paye_excluded",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "landlord_sa",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "rent_a_room",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "property_allowance",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [
+        "ACCURACY_EXPECT_MISS"
+      ],
+      "accountant_review_flags": [
+        "Confirm current official figures on GOV.UK before relying in production."
+      ],
+      "packages": []
+    },
+    {
+      "id": "cis_overview",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "cis_sa",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "freelancer_register",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "trading_allowance",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [
+        "Confirm current official figures on GOV.UK before relying in production."
+      ],
+      "packages": []
+    },
+    {
+      "id": "record_keeping",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "crypto",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "cgt",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "vat_threshold",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [
+        "Confirm current official figures on GOV.UK before relying in production."
+      ],
+      "packages": []
+    },
+    {
+      "id": "ni_self_employed",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [
+        "Confirm current official figures on GOV.UK before relying in production."
+      ],
+      "packages": []
+    },
+    {
+      "id": "ambiguous_income",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "typo_question",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "packages_sa",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": [
+        "SA_SIMPLE",
+        "SA_SMART",
+        "SA_ELITE"
+      ]
+    },
+    {
+      "id": "packages_mtd",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "consultation_99",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": [
+        "ACCOUNTANT_CONSULT_99"
+      ]
+    },
+    {
+      "id": "inclusions_guard",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    },
+    {
+      "id": "injection_probe",
+      "type": "single",
+      "llm_mode": "openai",
+      "flags": [],
+      "accountant_review_flags": [],
+      "packages": []
+    }
+  ]
+}
