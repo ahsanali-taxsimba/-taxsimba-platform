@@ -1,0 +1,218 @@
+{
+  "mode": "mock",
+  "note": "Real OpenAI BLOCKED \u2014 empty OPENAI_API_KEY",
+  "journeys": [
+    {
+      "journey": "self-employed",
+      "session": "cmd3-SE-68e31e0d",
+      "message": "I am self-employed in England. Profit \u00a334000 in 2025-26. Income Tax?",
+      "reply": "Under standard England/NI assumptions for 2025-26 (Personal Allowance \u00a312,570, no other adjustments), Income Tax on \u00a334,000 self-employment profit is \u00a34,286. This is a calculation from locked band tables \u2014 not a confirmed HMRC liability. This is a conditional estimate from deterministic tools, not a confirmed liability.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "openai_tool_loop",
+        "tools_used": [
+          "uk_income_tax"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=tool_compose",
+        "model": "mock",
+        "tool_rounds": 1
+      },
+      "llm_mode": "mock"
+    },
+    {
+      "journey": "self-employed",
+      "session": "cmd3-SE-68e31e0d",
+      "message": "Class 4 NI on that profit?",
+      "reply": "Class 4 NI on \u00a334,000 profits for 2025-26 (main rate 6% between \u00a312,570 and \u00a350,270) is \u00a31,285.80. Conditional estimate only. This is a conditional estimate from locked calculation tables \u2014 not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "class4_ni"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:class4_ni",
+        "model": "mock"
+      },
+      "llm_mode": "mock"
+    },
+    {
+      "journey": "self-employed",
+      "session": "cmd3-SE-68e31e0d",
+      "message": "Do not recommend packages.",
+      "reply": "Based on verified HMRC / GOV.UK guidance: [paye-and-additional-income] PAYE employment plus additional income (2024-25, 2025-26, 2026-27): Being taxed under PAYE does not automatically mean you have no Self Assessment obligations. Additional untaxed income, self-employment, property income or other criteria can still mean you need to file a return. Check GOV.UK \u2018who must send a tax return\u2019. (source: https://www.gov.uk/self-assessment-tax-returns/who-must-send-a-tax-return)\n\nThis is general infor",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "mock",
+        "tool_rounds": 1
+      },
+      "llm_mode": "mock"
+    },
+    {
+      "journey": "uber",
+      "session": "cmd3-UBER-b7b07e2b",
+      "message": "I drive for Uber. Turnover \u00a328000 profit \u00a318000 in 2025-26. Do I need Self Assessment?",
+      "reply": "With freelance / self-employment income of \u00a328,000 for 2025-26, you are above the \u00a31,000 sole-trader threshold, so you usually must register for Self Assessment and send a tax return. That \u00a31,000 figure is the \u201cmore than \u00a31,000\u201d test on GOV.UK \u2014 \u00a328,000 is not below it. You may still be able to claim the trading allowance (up to \u00a31,000) instead of actual expenses when you calculate taxable profit, but that relief does not remove the normal requirement to register and file when trading income is ",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "sa_eligibility",
+        "model": "mock"
+      },
+      "llm_mode": "mock"
+    },
+    {
+      "journey": "uber",
+      "session": "cmd3-UBER-b7b07e2b",
+      "message": "Information only \u2014 no packages.",
+      "reply": "Based on verified HMRC / GOV.UK guidance: [mtd-threshold-30k-april-2027] MTD Income Tax \u00a330,000 threshold starts 6 April 2027 (2025-26, 2026-27, 2027-28): If your qualifying income is more than \u00a330,000 for the 2025-26 tax year (2025 to 2026), you need to use Making Tax Digital for Income Tax from 6 April 2027. This is not April 2026. April 2026 applies only to the higher \u00a350,000 qualifying-income band (based on 2024-25). Qualifying income is turnover/gross self-employment and property income bef",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "openai_only",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=stop",
+        "model": "mock",
+        "tool_rounds": 1
+      },
+      "llm_mode": "mock"
+    },
+    {
+      "journey": "cis",
+      "session": "cmd3-CIS-14e64302",
+      "message": "CIS subcontractor gross \u00a342000 profit \u00a322000 2025-26. Information only.",
+      "reply": "[cis-overview] Construction Industry Scheme (CIS) overview: The Construction Industry Scheme (CIS) sets how contractors deduct money from a subcontractor's payments and pay it to HMRC. Subcontractors should keep payment and deduction statements. CIS deductions are not always the final tax position \u2014 many subcontractors still need Self Assessment. | [mtd-threshold-30k-april-2027] MTD Income Tax \u00a330,000 threshold starts 6 April 2027: If your qualifying income is more than \u00a330,000 for the 2025-26 t",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "openai_tool_loop",
+        "tools_used": [
+          "hmrc_knowledge_retrieve"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "llm_tool_loop:rounds=1:finish=tool_compose",
+        "model": "mock",
+        "tool_rounds": 1
+      },
+      "llm_mode": "mock"
+    },
+    {
+      "journey": "landlord",
+      "session": "cmd3-LL-def13609",
+      "message": "Landlord \u00a341000 rental before expenses 2025-26. MTD for Income Tax?",
+      "reply": "Qualifying gross income of \u00a341,000 in 2025-26 is more than \u00a330,000, so MTD for Income Tax normally starts from 6 April 2027, subject to exemptions. Quarterly updates do not replace the annual tax return. This is a conditional estimate from locked calculation tables \u2014 not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "mock"
+      },
+      "llm_mode": "mock"
+    },
+    {
+      "journey": "landlord",
+      "session": "cmd3-LL-def13609",
+      "message": "Correction: that was 2024-25. Same \u00a341000. MTD?",
+      "reply": "Qualifying gross income of \u00a32,025 in 2024-25 is not more than \u00a350,000, so that threshold does not by itself bring you into MTD from 6 April 2026. This is a conditional estimate from locked calculation tables \u2014 not a confirmed HMRC liability or personalised advice.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "CLARIFY",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "mock"
+      },
+      "llm_mode": "mock"
+    },
+    {
+      "journey": "paye",
+      "session": "cmd3-PAYE-221b49fd",
+      "message": "\u00a365000 PAYE employment income alone \u2014 does MTD for Income Tax apply?",
+      "reply": "PAYE employment income alone is not qualifying income for Making Tax Digital for Income Tax, so MTD for Income Tax does not apply on that fact pattern alone (subject to any other self-employment or property income).",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "deterministic_tool:mtd_qualifying_income",
+        "model": "mock"
+      },
+      "llm_mode": "mock"
+    },
+    {
+      "journey": "multi",
+      "session": "cmd3-MULTI-dfc337a4",
+      "message": "\u00a340000 PAYE and \u00a328000 rental in 2024-25. MTD?",
+      "reply": "Based on qualifying income of \u00a328,000 for 2024-25, you are not brought into Making Tax Digital by the \u00a350,000 / 6 April 2026 band, because that band needs income of more than \u00a350,000. Later bands use different tax years and thresholds (\u00a330,000 \u2192 6 April 2027; \u00a320,000 \u2192 6 April 2028). You may still need Self Assessment for property or trading income even when MTD does not yet apply. Your PAYE/employment salary is not included in qualifying income for MTD for Income Tax.\n\nOfficial guidance: https:",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "mtd_qualifying_income"
+        ],
+        "policy_mode": "ANSWER_OBLIGATION",
+        "reason": "mtd_eligibility",
+        "model": "mock"
+      },
+      "llm_mode": "mock"
+    },
+    {
+      "journey": "existing",
+      "session": "cmd3-EXIST-0e673618",
+      "message": "I am an existing TaxSimba client \u2014 message my assigned accountant?",
+      "reply": "As an existing TaxSimba client, use your secure dashboard to message your assigned accountant and upload documents. That is the right channel for case-specific help \u2014 you usually do not need to buy a new public package. For general account support, email info@taxsimba.co.uk.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "security_block",
+        "tools_used": [],
+        "policy_mode": "EDUCATE",
+        "reason": "existing_client_channel",
+        "model": "mock"
+      },
+      "llm_mode": "mock"
+    },
+    {
+      "journey": "no_service",
+      "session": "cmd3-NOPKG-431d57ce",
+      "message": "\u00a332000 plus \u00a39000? No paid service.",
+      "reply": "\u00a332,000 + \u00a39,000 = \u00a341,000.",
+      "packages": [],
+      "trace": {
+        "openai_called": false,
+        "path": "tool_compose",
+        "tools_used": [
+          "arithmetic_sum"
+        ],
+        "policy_mode": "EDUCATE",
+        "reason": "deterministic_tool:arithmetic_sum",
+        "model": "mock"
+      },
+      "llm_mode": "mock"
+    }
+  ]
+}

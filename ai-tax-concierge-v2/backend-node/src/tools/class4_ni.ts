@@ -49,6 +49,54 @@ export function class4MainRateForYear(taxYear: string): number | null {
   return rules ? rules.main_rate : null;
 }
 
+/** Rate-only lookup (no profits) for historical / current main Class 4 rates. */
+export function lookupClass4MainRate(args: {
+  tax_year: string;
+}): ToolResult<{
+  tax_year: string;
+  main_rate: number;
+  main_rate_percent: number;
+  additional_rate: number;
+}> {
+  const taxYear = args.tax_year.replace(/\//g, "-");
+  const rules = YEAR_RULES[taxYear];
+  if (!rules) {
+    return {
+      tool_id: "class4_ni_rate",
+      status: "needs_clarification",
+      tax_year: taxYear,
+      data: {
+        tax_year: taxYear,
+        main_rate: 0,
+        main_rate_percent: 0,
+        additional_rate: 0,
+      },
+      summary: `No locked Class 4 main rate for ${taxYear} in this release candidate.`,
+      sources: [SOURCE],
+      assumptions: [],
+      clarification: "Which tax year should I use (2023-24, 2024-25 or 2025-26)?",
+      conditional: true,
+    };
+  }
+  const pct = Math.round(rules.main_rate * 100);
+  return {
+    tool_id: "class4_ni_rate",
+    status: "ok",
+    tax_year: taxYear,
+    data: {
+      tax_year: taxYear,
+      main_rate: rules.main_rate,
+      main_rate_percent: pct,
+      additional_rate: rules.additional_rate,
+    },
+    summary: `The main Class 4 National Insurance rate for ${taxYear} is ${pct}% (additional rate ${(rules.additional_rate * 100).toFixed(0)}% above the upper profits limit).`,
+    sources: [SOURCE],
+    assumptions: [`Locked RC rate table for ${taxYear}`],
+    clarification: null,
+    conditional: false,
+  };
+}
+
 export function calculateClass4Ni(args: {
   annual_profits_gbp: number;
   tax_year: string;

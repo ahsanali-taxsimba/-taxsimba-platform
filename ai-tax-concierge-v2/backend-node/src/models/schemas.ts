@@ -106,6 +106,7 @@ export type ResponseTrace = {
   policy_mode?: string | null;
   reason: string;
   model?: string | null;
+  tool_rounds?: number | null;
 };
 
 export type ChatResponse = {

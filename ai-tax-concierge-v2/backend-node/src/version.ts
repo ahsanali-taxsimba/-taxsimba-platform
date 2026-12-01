@@ -1,5 +1,5 @@
 /** SIMBA AI backend version — parity with Python app.__version__. */
-export const VERSION = "0.5.0-rc1";
+export const VERSION = "0.5.0-rc2";
 
 /** Build-time / runtime release identity (never secrets). */
 export function releaseIdentity(): {

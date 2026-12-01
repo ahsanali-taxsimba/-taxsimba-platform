@@ -23,6 +23,7 @@ export type ToolResult<T = Record<string, unknown>> = {
 export type ResponseTrace = {
   openai_called: boolean;
   path:
+    | "openai_tool_loop"
     | "openai_with_tools"
     | "openai_only"
     | "tool_compose"
@@ -35,4 +36,5 @@ export type ResponseTrace = {
   policy_mode?: string | null;
   reason: string;
   model?: string | null;
+  tool_rounds?: number | null;
 };

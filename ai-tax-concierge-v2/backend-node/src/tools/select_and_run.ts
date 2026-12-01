@@ -3,7 +3,7 @@
  */
 
 import { evaluateSimpleSum } from "./arithmetic.js";
-import { calculateClass4Ni } from "./class4_ni.js";
+import { calculateClass4Ni, lookupClass4MainRate } from "./class4_ni.js";
 import { evaluateMtdQualifyingIncome } from "./mtd_qualifying.js";
 import { calculateEnglandIncomeTax } from "./uk_income_tax.js";
 import type { ToolResult } from "./types.js";
@@ -62,16 +62,26 @@ export function runToolsForTurn(
   }
 
   if (profitAsk || /class 4/i.test(lower)) {
-    const m = message.match(/£\s*([\d,]+(?:\.\d+)?)/);
-    const profits =
-      (m ? Number(m[1].replace(/,/g, "")) : null) ?? facts.trading_profit_gbp;
-    if (profits != null) {
-      out.push(
-        calculateClass4Ni({
-          annual_profits_gbp: profits,
-          tax_year: taxYear,
-        }),
-      );
+    const rateOnly =
+      /\b(rate|rates|percent|percentage|%)\b/i.test(lower) &&
+      !/£\s*[\d,]/.test(message) &&
+      facts.trading_profit_gbp == null;
+    if (rateOnly) {
+      out.push(lookupClass4MainRate({ tax_year: taxYear }));
+    } else {
+      const m = message.match(/£\s*([\d,]+(?:\.\d+)?)/);
+      const profits =
+        (m ? Number(m[1].replace(/,/g, "")) : null) ?? facts.trading_profit_gbp;
+      if (profits != null) {
+        out.push(
+          calculateClass4Ni({
+            annual_profits_gbp: profits,
+            tax_year: taxYear,
+          }),
+        );
+      } else if (/\b(rate|rates)\b/i.test(lower)) {
+        out.push(lookupClass4MainRate({ tax_year: taxYear }));
+      }
     }
   }
 
