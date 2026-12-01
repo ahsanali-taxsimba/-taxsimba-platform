@@ -87,7 +87,8 @@ describe("final website catalogue reconciliation", () => {
       "https://www.taxsimba.co.uk",
     );
     expect(sa.packages[0].code).toBe("SA_SIMPLE");
-    expect(sa.packages[0].registration_path).toBe("/self-assessment");
+    expect(sa.packages[0].registration_path).toBe("/pricing");
+    expect(sa.packages[0].choose_url).toBe("https://www.taxsimba.co.uk/pricing");
     const mtd = recommendForMessage(
       "I am a landlord needing Making Tax Digital — lowest suitable plan?",
       null,

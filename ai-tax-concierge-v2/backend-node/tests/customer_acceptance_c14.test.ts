@@ -150,7 +150,7 @@ describe("Command 14 customer acceptance", () => {
       message: "The Get started package link goes to a 404 page",
     });
     expect(r.packages || []).toHaveLength(0);
-    expect(r.reply).toMatch(/self-assessment|making-tax-digital|WhatsApp|Enquiry/i);
+    expect(r.reply).toMatch(/pricing|making-tax-digital|WhatsApp|Enquiry/i);
     expect(r.reply).not.toMatch(/Self Assessment Simple at £119/);
   });
 
