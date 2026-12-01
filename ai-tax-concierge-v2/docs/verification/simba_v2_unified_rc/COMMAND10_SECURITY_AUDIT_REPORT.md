@@ -3,7 +3,7 @@
 **Product:** SIMBA (AI Tax Concierge V2, Node)  
 **PR:** #47 (`cursor/simba-v2-unified-rc-6522`)  
 **Scope:** Isolated non-production RC only — no merge, no production deploy, no public publish  
-**Tested commit:** *(set to tip SHA after Command 10 push)*  
+**Tested commit:** `9ca0eed26a8d58f65c03fd22fe80bf6dd389746b`  
 
 ---
 
