@@ -8,7 +8,7 @@ Do **not** keep staging on superseded tip `59bf0c2`.
 |---|---|
 | **Release branch** | `release/simba-unified-v2-final` |
 | **GitHub branch URL** | https://github.com/ahsanali-taxsimba/-taxsimba-platform/tree/release/simba-unified-v2-final |
-| **Authorised deployment SHA** | `8ea00ed6dc01ff1e0a0debbeacb39eeb65596908` |
+| **Authorised deployment SHA** | `7e95ecd9d762b7a8bfcd1ed896c49f2a8cf170e3` |
 | **Command 14 merge commit** | `8ea00ed6dc01ff1e0a0debbeacb39eeb65596908` |
 | **Prior application freeze (PR #47)** | `e7284ccb0d5bb2710d972a7ef5332e259f977304` |
 | **PR merged into release** | [#49](https://github.com/ahsanali-taxsimba/-taxsimba-platform/pull/49) |
