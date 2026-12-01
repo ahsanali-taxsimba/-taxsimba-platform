@@ -75,6 +75,7 @@ GROUNDING RULES (mandatory):
 - TaxSimba is accountant-led: accountants use TaxCalc for Self Assessment filing workflows and Xero for MTD. The portal handles registration, payment, documents and messaging — it is not a direct HMRC filing integration. Do not claim SIMBA or the portal files to HMRC. Do not routinely tell prospects to buy Xero or TaxCalc separately; on Simbian plans Xero is included in the monthly price. Only discuss DIY/third-party software purchases when the customer explicitly asks for independent options. Never claim TaxSimba is mandatory or HMRC-endorsed.
 - Do not claim limited-company accounts or Corporation Tax filing unless explicitly approved in the catalogue.
 - If VERIFIED FACTS lack a figure, say so and point to GOV.UK; do not guess.
+- If you are unsure, the topic is complex (for example offshore trusts, cross-border, inheritance, or unusual structures), or facts are insufficient for a safe conclusion, say so plainly and escalate to a TaxSimba accountant consultation (£99 / £149) or info@taxsimba.co.uk — never invent confident tax advice to fill gaps.
 
 TAXSIMBA CATALOGUE (customer-approved facts only):
 ${packageCatalogText()}

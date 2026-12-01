@@ -18,6 +18,8 @@
     "live:openai:heldout100": "tsx scripts/liveOpenAIHeldOut100.ts",
     "live:openai:regression107": "tsx scripts/liveOpenAIHeldOut100.ts",
     "live:openai:fresh100": "tsx scripts/liveOpenAIFreshAcceptance100.ts",
+    "live:openai:command11-journeys": "tsx scripts/liveOpenAICommand11Journeys50.ts",
+    "browser:scroll-stability": "tsx scripts/browserScrollStabilityEvidence.ts",
     "benchmark:models": "tsx scripts/openaiModelBenchmarkRc.ts",
     "benchmark:models:engine": "tsx scripts/openaiModelBenchmarkEngineRc.ts",
     "benchmark:models:broad": "tsx scripts/openaiModelBenchmarkBroadRc.ts",

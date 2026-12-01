@@ -194,8 +194,12 @@
    */
   function positionQuestionNearTop(anchorEl) {
     if (!bodyEl || !anchorEl || userPinnedScroll) return;
-    var top = anchorEl.offsetTop - 8;
-    bodyEl.scrollTop = Math.max(0, top);
+    // Use viewport-relative delta so nested offsetParents cannot drift the target.
+    var bodyRect = bodyEl.getBoundingClientRect();
+    var anchorRect = anchorEl.getBoundingClientRect();
+    var delta = anchorRect.top - bodyRect.top - 8;
+    bodyEl.scrollTop = Math.max(0, bodyEl.scrollTop + delta);
+    lastScrollTop = bodyEl.scrollTop;
   }
 
   if (bodyEl) {

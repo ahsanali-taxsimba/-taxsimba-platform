@@ -106,7 +106,7 @@ export function updateFactsFromUtterance(
 
   // Explicit monetary correction without repeating the income label.
   if (
-    /\b(instead|correction|correct that|actually|i meant|not\b.*\b(was|were)|change (that|it) to)\b/i.test(
+    /\b(instead|correction|correct that|actually|i meant|sorry|not\b.*\b(was|were)|change (that|it) to)\b/i.test(
       lower,
     )
   ) {
@@ -133,7 +133,7 @@ export function updateFactsFromUtterance(
   }
 
   if (
-    /\b(don't|do not|dont)\s+(want|need).*(package|recommend|sales)|no\s+packages|stop\s+recommend|information only|do not recommend/i.test(
+    /\b(don't|do not|dont)\s+(want|need).*(package|recommend|sales)|no\s+packages|not\s+packages|stop\s+recommend|information only|do not recommend/i.test(
       lower,
     )
   ) {

@@ -45,7 +45,10 @@
     busy: false,
     view: "welcome",
     panel: "chat",
-    stickToBottom: true,
+    /** When true, preserve the customer's reading position (never force to bottom). */
+    userPinnedScroll: false,
+    lastScrollTop: 0,
+    lastQuestionEl: null,
   };
 
   function nearBottom(el, threshold = 80) {
@@ -63,7 +66,7 @@
       btn.hidden = true;
       btn.textContent = "Jump to latest";
       btn.addEventListener("click", () => {
-        state.stickToBottom = true;
+        state.userPinnedScroll = false;
         scrollChatToBottom(true);
       });
       els.body.appendChild(btn);
@@ -74,31 +77,36 @@
   function updateJumpControl() {
     const btn = ensureJumpControl();
     if (!btn || !els.body) return;
-    btn.hidden = state.stickToBottom || nearBottom(els.body, 100);
+    // Show only when the customer has scrolled away from the latest content.
+    btn.hidden = !state.userPinnedScroll || nearBottom(els.body, 100);
   }
 
+  /**
+   * Place the latest user question near the top of the conversation viewport.
+   * Never jump to the end of a long answer during/after generation.
+   */
+  function positionQuestionNearTop(anchorEl) {
+    if (!els.body || !anchorEl || state.userPinnedScroll) return;
+    // Viewport-relative delta — keeps the question near the top after layout changes.
+    const bodyRect = els.body.getBoundingClientRect();
+    const anchorRect = anchorEl.getBoundingClientRect();
+    const delta = anchorRect.top - bodyRect.top - 8;
+    els.body.scrollTop = Math.max(0, els.body.scrollTop + delta);
+    state.lastScrollTop = els.body.scrollTop;
+    updateJumpControl();
+  }
+
+  /** Explicit "Jump to latest" only — never called during answer generation. */
   function scrollChatToBottom(force = false) {
     if (!els.body) return;
-    if (!force && !state.stickToBottom) {
+    if (!force) {
       updateJumpControl();
       return;
     }
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        const last = els.body.lastElementChild;
-        if (last && typeof last.scrollIntoView === "function") {
-          try {
-            last.scrollIntoView({ block: "end", behavior: "auto" });
-          } catch (_) {
-            els.body.scrollTop = els.body.scrollHeight;
-          }
-        } else {
-          els.body.scrollTop = els.body.scrollHeight;
-        }
-        state.stickToBottom = true;
-        updateJumpControl();
-      });
-    });
+    els.body.scrollTop = els.body.scrollHeight;
+    state.userPinnedScroll = false;
+    state.lastScrollTop = els.body.scrollTop;
+    updateJumpControl();
   }
 
   const els = {
@@ -425,8 +433,10 @@
     row.className = "ts-msg user";
     row.innerHTML = `<div class="ts-bubble">${escapeHtml(text)}</div>`;
     els.body.appendChild(row);
-    state.stickToBottom = true;
-    scrollChatToBottom(true);
+    state.userPinnedScroll = false;
+    state.lastQuestionEl = row;
+    positionQuestionNearTop(row);
+    return row;
   }
 
   function typing() {
@@ -440,7 +450,8 @@
       `<span class="ts-typing-dot" aria-hidden="true"></span>` +
       `<span>Preparing a reply…</span></div>`;
     els.body.appendChild(row);
-    scrollChatToBottom(true);
+    // Keep reading position on the question — do not scroll to typing indicator.
+    if (state.lastQuestionEl) positionQuestionNearTop(state.lastQuestionEl);
   }
 
   function clearTyping() {
@@ -564,8 +575,8 @@
 
     wrap.innerHTML = html;
     els.body.appendChild(wrap);
-    state.stickToBottom = true;
-    scrollChatToBottom(true);
+    // Keep the question near the top; never force-scroll to the end of long answers.
+    if (state.lastQuestionEl) positionQuestionNearTop(state.lastQuestionEl);
     announce("New SIMBA reply");
   }
 
@@ -643,7 +654,7 @@
     err.setAttribute("role", "alert");
     err.innerHTML = `${escapeHtml(message)} <button type="button" class="ts-follow" data-retry="1">Retry</button>`;
     els.body.appendChild(err);
-    scrollChatToBottom(true);
+    if (state.lastQuestionEl) positionQuestionNearTop(state.lastQuestionEl);
   }
 
   async function sendChat(message, extra = {}) {
@@ -912,8 +923,13 @@
         });
       }
     });
-    state.stickToBottom = true;
-    scrollChatToBottom(true);
+    // Restore without yanking the customer to the bottom mid-read.
+    state.userPinnedScroll = false;
+    const firstUser = els.body.querySelector(".ts-msg.user");
+    if (firstUser) {
+      state.lastQuestionEl = firstUser;
+      positionQuestionNearTop(firstUser);
+    }
     announce("Conversation restored from chat");
   }
 
@@ -954,7 +970,15 @@
       els.body.addEventListener(
         "scroll",
         () => {
-          state.stickToBottom = nearBottom(els.body, 80);
+          const st = els.body.scrollTop;
+          if (Math.abs(st - state.lastScrollTop) > 8) {
+            // Customer moved reading position — never override until Jump to latest.
+            state.userPinnedScroll = true;
+          }
+          state.lastScrollTop = st;
+          if (nearBottom(els.body, 48)) {
+            state.userPinnedScroll = false;
+          }
           updateJumpControl();
         },
         { passive: true }
@@ -967,7 +991,11 @@
           "--simba-vvh",
           `${Math.round(vv.height)}px`
         );
-        if (state.stickToBottom) scrollChatToBottom(true);
+        // Keyboard / orientation changes: re-assert question-near-top only when
+        // the customer has not manually scrolled away. Never force to bottom.
+        if (!state.userPinnedScroll && state.lastQuestionEl) {
+          positionQuestionNearTop(state.lastQuestionEl);
+        }
       };
       window.visualViewport.addEventListener("resize", onViewport);
       window.visualViewport.addEventListener("scroll", onViewport);
