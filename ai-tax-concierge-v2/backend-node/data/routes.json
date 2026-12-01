@@ -1,6 +1,6 @@
 {
   "version": "2026-11-simba-v3",
-  "disclaimer": "Route statuses verified by public HTTP title checks on taxsimba.co.uk on 2026-11-13. live_verified = distinctive page title confirmed. soft_or_generic = HTTP 200 but generic title / unconfirmed destination. stub = not confirmed.",
+  "disclaimer": "Route statuses verified by public HTTP checks on taxsimba.co.uk. live_verified = distinctive content confirmed. soft_or_generic = HTTP 200 but generic shell / unconfirmed destination (do not use as package CTAs). stub = not confirmed. Soft paths such as /self-assessment-simple, /sa-smart, /packages/smart and /simbian-comply must not be used as purchase links — use /self-assessment and /making-tax-digital.",
   "base_url_status": "configurable",
   "routes": [
     {"id": "home", "label": "Home", "path": "/", "status": "live_verified", "topics": ["general"]},

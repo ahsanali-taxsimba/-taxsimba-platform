@@ -87,10 +87,11 @@
    */
   function positionQuestionNearTop(anchorEl) {
     if (!els.body || !anchorEl || state.userPinnedScroll) return;
-    // Viewport-relative delta — keeps the question near the top after layout changes.
+    // Full question starts below fixed header chrome — generous top inset.
     const bodyRect = els.body.getBoundingClientRect();
     const anchorRect = anchorEl.getBoundingClientRect();
-    const delta = anchorRect.top - bodyRect.top - 8;
+    const topInset = 20;
+    const delta = anchorRect.top - bodyRect.top - topInset;
     els.body.scrollTop = Math.max(0, els.body.scrollTop + delta);
     state.lastScrollTop = els.body.scrollTop;
     updateJumpControl();

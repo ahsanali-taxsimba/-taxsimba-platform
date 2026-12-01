@@ -68,4 +68,16 @@ describe("Command 11 scroll viewport stability", () => {
     expect(chatCss).toContain("overscroll-behavior: contain");
     expect(conciergeCss).toContain("overscroll-behavior: contain");
   });
+
+  it("keeps the full question below header chrome with scroll margin + inset", () => {
+    const chatJs = read("js/chat-panel.js");
+    const conciergeJs = read("js/concierge.js");
+    const chatCss = read("css/chat-panel.css");
+    expect(chatJs).toContain("topInset = 20");
+    expect(conciergeJs).toContain("topInset = 20");
+    expect(chatCss).toContain("scroll-margin-top: 20px");
+    expect(chatCss).toContain("scroll-padding-top: 24px");
+    expect(chatCss).toMatch(/\.sp-header[\s\S]*position:\s*relative/);
+  });
 });
+

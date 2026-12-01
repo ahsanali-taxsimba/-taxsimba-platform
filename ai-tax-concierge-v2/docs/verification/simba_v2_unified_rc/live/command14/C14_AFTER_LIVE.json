@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-12-01T19:48:35.209Z",
+  "model": "gpt-4o-mini",
+  "turns": [
+    {
+      "msg": "I earned £51,000 in 2025/26. Do I need Making Tax Digital?",
+      "reply": "Happy to help — I need one key fact before deciding. Is that figure PAYE employment salary, self-employment turnover, property rent before expenses, or a mix — and which tax year?",
+      "packages": [],
+      "reason": "income_type_missing"
+    },
+    {
+      "msg": "That £51,000 is self-employment turnover before expenses.",
+      "reply": "Since your self-employment turnover of £51,000 in 2025-26 exceeds the £30,000 threshold, you will need to comply with Making Tax Digital (MTD) for Income Tax starting from 6 April 2027. This means you'll need to keep digital records and submit quarterly updates, although these do not replace your annual tax return.\n\nFor more details, you can check the official guidance [here](https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax). \n\nDo you have any ot",
+      "packages": [],
+      "reason": "llm_tool_loop:rounds=2:finish=stop"
+    },
+    {
+      "msg": "Which Self Assessment package should I get?",
+      "reply": "Based on what you shared, the approved option is **Self Assessment Simple** at £119 (per tax year) — Confirm VAT treatment on checkout. Lowest Self Assessment price that usually fits straightforward / single simple income situations. Name, price, package ID (SA_SIMPLE) and purchase page all come from the TaxSimba catalogue. Open the verified page to continue: https://www.taxsimba.co.uk/self-assessment. If a button ever fails, use WhatsApp, Enquiry or Book Advice below — I will not invent checkou",
+      "packages": [
+        {
+          "code": "SA_SIMPLE",
+          "name": "Self Assessment Simple",
+          "price": 119,
+          "url": "https://www.taxsimba.co.uk/self-assessment"
+        }
+      ],
+      "reason": "authoritative_package_card"
+    },
+    {
+      "msg": "The Get started package link goes to a 404 page",
+      "reply": "Thanks for flagging that — I will not repeat the same package card. TaxSimba’s verified Self Assessment page is https://www.taxsimba.co.uk/self-assessment and Making Tax Digital is https://www.taxsimba.co.uk/making-tax-digital. I do not invent package deep-links or checkout URLs. If a button still fails, use the WhatsApp, Enquiry or Book Advice options below and the team can help you continue.",
+      "packages": [],
+      "reason": "broken_package_link"
+    },
+    {
+      "msg": "Made about 62k last tax year 2025/26 — am I in MTD?",
+      "reply": "Happy to help — I need one key fact before deciding. Is that figure PAYE employment salary, self-employment turnover, property rent before expenses, or a mix — and which tax year?",
+      "packages": [],
+      "reason": "income_type_missing"
+    },
+    {
+      "msg": "I'm a freelance designer with a few income streams. Recommend a package.",
+      "reply": "Based on what you shared, the approved option is **Self Assessment Simple** at £119 (per tax year) — Confirm VAT treatment on checkout. Lowest Self Assessment price that usually fits straightforward / single simple income situations. Name, price, package ID (SA_SIMPLE) and purchase page all come from the TaxSimba catalogue. Open the verified page to continue: https://www.taxsimba.co.uk/self-assess",
+      "packages": [
+        {
+          "code": "SA_SIMPLE",
+          "price": 119,
+          "url": "https://www.taxsimba.co.uk/self-assessment"
+        }
+      ],
+      "reason": "authoritative_package_card"
+    }
+  ]
+}

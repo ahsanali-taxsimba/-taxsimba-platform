@@ -321,7 +321,7 @@ export function extractMtdEligibilityInput(
       lower,
     );
   const bareEarnOnly =
-    /\bi earn\b/i.test(lower) &&
+    /\bi (earn|earned|make|made|get|got)\b/i.test(lower) &&
     !hasTradingOrProperty &&
     !statedAsQualifying &&
     !explicitBandQuestion;

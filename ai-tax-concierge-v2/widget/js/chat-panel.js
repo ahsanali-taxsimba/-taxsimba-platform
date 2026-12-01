@@ -194,10 +194,12 @@
    */
   function positionQuestionNearTop(anchorEl) {
     if (!bodyEl || !anchorEl || userPinnedScroll) return;
-    // Use viewport-relative delta so nested offsetParents cannot drift the target.
+    // Keep the full question below the fixed header / safe area — never tuck
+    // the first line under chrome. Use a generous top inset inside the body.
     var bodyRect = bodyEl.getBoundingClientRect();
     var anchorRect = anchorEl.getBoundingClientRect();
-    var delta = anchorRect.top - bodyRect.top - 8;
+    var topInset = 20;
+    var delta = anchorRect.top - bodyRect.top - topInset;
     bodyEl.scrollTop = Math.max(0, bodyEl.scrollTop + delta);
     lastScrollTop = bodyEl.scrollTop;
   }

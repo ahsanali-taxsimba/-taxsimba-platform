@@ -152,16 +152,21 @@ export function runToolsForTurn(
     } else if (tradingAmt != null) {
       amount = tradingAmt;
     } else if (!/\bpaye\b|\bsalary\b|\bemployment\b/i.test(lower) || payeOnly) {
-      // Prefer an explicit money amount in THIS message over possibly stale facts.
-      const msgAmt = parseNaturalMoney(message);
-      if (msgAmt != null && !payeOnly) {
-        amount = msgAmt;
-      } else if (
+      // Never treat a bare unlabelled total (“I earned £X”) as qualifying income.
+      // Require trading/property/QI labels in this message, or established facts.
+      const labelledInMessage =
+        /\b(qualifying income|\bqi\b|turnover|gross|before expenses|self[- ]employ|sole trader|trading|freelance|rental|property|rent)\b/i.test(
+          lower,
+        );
+      if (
         !payeOnly &&
         (facts.trading_turnover_gbp != null || facts.property_gross_gbp != null)
       ) {
         amount =
           (facts.trading_turnover_gbp || 0) + (facts.property_gross_gbp || 0);
+      } else if (labelledInMessage && !payeOnly) {
+        const msgAmt = parseNaturalMoney(message);
+        if (msgAmt != null) amount = msgAmt;
       }
     }
 

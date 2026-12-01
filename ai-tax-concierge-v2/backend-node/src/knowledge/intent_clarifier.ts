@@ -432,11 +432,11 @@ export function answerAmbiguousIntent(
     };
   }
 
-  // Bare "I earn £X" without income-type
+  // Bare "I earn/earned £X" without income-type (present or past tense)
   if (
     !hasIncomeType(lower) &&
-    (/^i (earn|make|get)\s*£?\s*[\d,]+k?\b/.test(lower) ||
-      /i (earn|make)\s*£?\s*[\d,]+/.test(lower))
+    (/^i (earn|earned|make|made|get|got)\s*£?\s*[\d,]+k?\b/.test(lower) ||
+      /i (earn|earned|make|made|get|got)\s*£?\s*[\d,]+/.test(lower))
   ) {
     return {
       handled: true,
