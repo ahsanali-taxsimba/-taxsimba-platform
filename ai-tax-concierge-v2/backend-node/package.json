@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc -p tsconfig.build.json",
-    "start": "node --import tsx src/server.ts",
+    "start": "CONCIERGE_ENV=preview SIMBA_PUBLISHED_PREVIEW=1 HOST=0.0.0.0 CONCIERGE_FORCE_MOCK_LLM=${CONCIERGE_FORCE_MOCK_LLM:-true} node --import tsx src/server.ts",
     "start:dist": "node dist/server.js",
     "start:dev": "node --import tsx src/server.ts",
     "start:preview": "CONCIERGE_ENV=preview SIMBA_PUBLISHED_PREVIEW=1 HOST=0.0.0.0 node --import tsx src/server.ts",
